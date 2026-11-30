@@ -129,3 +129,10 @@ export function storeFaq({
   }
   return faq;
 }
+
+/**
+ * A category page with fewer stores than this is too thin to stand as a search result (Search Console showed
+ * Travel with one store and Sports with two as "discovered – not indexed"). It stays on the site for shoppers,
+ * but is noindex and left out of the sitemap until it has more stores.
+ */
+export const MIN_INDEXED_CATEGORY_STORES = 3;

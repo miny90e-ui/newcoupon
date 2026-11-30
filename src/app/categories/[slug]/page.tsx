@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { couponCardInclude, getSavedIds, listedStoreWhere, liveCouponWhere } from "@/lib/queries";
 import { getSession } from "@/lib/session";
 import { monthYear, siteUrl } from "@/lib/utils";
+import { MIN_INDEXED_CATEGORY_STORES } from "@/lib/seo";
 import { CouponCard } from "@/components/coupon-card";
 import { CouponReveal } from "@/components/coupon-reveal";
 import { StoreTile } from "@/components/store-tile";
@@ -16,7 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const cat = await db.category.findUnique({
     where: { slug },
-    select: { name: true, stores: { where: listedStoreWhere, select: { name: true }, orderBy: { featured: "desc" }, take: 4 } },
+    select: {
+      name: true,
+      stores: { where: listedStoreWhere, select: { name: true }, orderBy: { featured: "desc" }, take: 4 },
+      _count: { select: { stores: { where: listedStoreWhere } } },
+    },
   });
   if (!cat) return {};
   // Naming the stores lets the description match searches for them, not only for the category.
@@ -31,6 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${cat.name} Coupons & Promo Codes — ${monthYear()}`,
     description: `Verified coupon codes, promo codes and deals from ${which}, checked every week.`,
     alternates: { canonical: `/categories/${slug}` },
+    // Too few stores to be worth a search result yet; links on it are still followed.
+    ...(cat._count.stores < MIN_INDEXED_CATEGORY_STORES && { robots: { index: false, follow: true } }),
   };
 }
 
