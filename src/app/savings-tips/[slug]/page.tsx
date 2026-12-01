@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowRight, BadgeCheck, CheckCircle2, Gift, Info, ListChecks, ListOrdered, type LucideIcon, Star, Truck, Wrench } from "lucide-react";
-import { savingsPost, type SavingsPost } from "@/lib/savings-posts";
+import { CheckCircle2, ListChecks, type LucideIcon, Wrench } from "lucide-react";
+import { savingsPost } from "@/lib/savings-posts";
 import { CHECKLIST, TIPS, TROUBLESHOOT } from "@/config/savings-guides";
-import { STORE_FACTS, liveWays } from "@/config/store-facts";
-import { PostCard, PostImage, PostMeta, Sticker, TONE_CYCLE, postLabel, postTone } from "@/components/savings-post-card";
-import { ReviewSummary } from "@/components/shopper-reviews";
+import { PostCard, PostImage, PostMeta, TONE_CYCLE, postLabel, postTone } from "@/components/savings-post-card";
 import { CouponHowTo } from "@/components/coupon-how-to";
-import { CouponReveal } from "@/components/coupon-reveal";
-import { RevealTrigger } from "@/components/reveal-trigger";
-import { savingsSlug } from "@/lib/seo";
-import { SITE_NAME, cn, formatDate, siteUrl } from "@/lib/utils";
+import { SITE_NAME, cn, siteUrl } from "@/lib/utils";
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ c?: string }> };
+type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await savingsPost((await params).slug);
@@ -51,159 +46,6 @@ function Panel({
       </h2>
       <div className="mt-3">{children}</div>
     </section>
-  );
-}
-
-/** The code as a coupon ticket: the saving on a gold stub, the offer and Get Code beside it. */
-function DealTicket({ post }: { post: SavingsPost }) {
-  const { store, coupon } = post;
-  if (!store || !coupon) return null;
-  // "10% OFF" shows as a big "10%" over "off"; a label like "FREE SHIP" shows as it is.
-  const off = /\s+off$/i.test(coupon.discountLabel ?? "");
-  const amount = coupon.discountLabel?.replace(/\s+off$/i, "");
-  return (
-    <div className="mt-5 flex overflow-hidden rounded-2xl bg-white text-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.6)]">
-      <div className="flex w-24 shrink-0 flex-col items-center justify-center bg-gold px-2 py-3 text-center sm:w-28">
-        <span className="text-[26px] font-extrabold leading-none tracking-tight sm:text-3xl">{amount ?? "Deal"}</span>
-        {off && <span className="mt-1 text-[11px] font-extrabold uppercase tracking-[0.2em]">off</span>}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5 border-l-2 border-dashed border-line p-3 sm:flex-row sm:items-center sm:p-4">
-        <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-1 text-xs font-bold text-brand">
-            <BadgeCheck className="size-3.5" aria-hidden />
-            {coupon.code ? "Code tested this week" : "Deal checked this week"}
-          </p>
-          <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug">{coupon.title}</p>
-        </div>
-        <RevealTrigger
-          couponId={coupon.id}
-          label={`${coupon.code ? "Get code" : "Get deal"}: ${store.name} — ${coupon.title}`}
-          className={cn("btn min-h-10 shrink-0 px-6 font-bold hover:brightness-110", postTone(post).solid)}
-        >
-          {coupon.code ? "Get Code" : "Get Deal"}
-        </RevealTrigger>
-      </div>
-    </div>
-  );
-}
-
-function DealArticle({ post }: { post: SavingsPost }) {
-  const { store, coupon, reviews } = post;
-  if (!store || !coupon) return null;
-  const tone = postTone(post);
-  const facts = STORE_FACTS[store.slug];
-  const ways = liveWays(facts);
-  const words = post.offer ?? coupon.title;
-  const offer = words.charAt(0).toLowerCase() + words.slice(1);
-  const cta = coupon.code ? "Get Code" : "Get Deal";
-  const steps = [
-    <>
-      Tap <strong>{cta}</strong> above. {store.name} opens in a new tab{coupon.code ? " and the code is shown here" : ""}.
-    </>,
-    ...(coupon.code
-      ? [
-          <>Copy the code and add what you want to your {store.name} cart.</>,
-          <>Paste it in the discount or promo code box at checkout and apply it.</>,
-        ]
-      : []),
-  ];
-  return (
-    <>
-      <p className="text-[15px] leading-relaxed text-body sm:text-base">
-        Right now you can get {offer} at {store.name}
-        {coupon.code ? (
-          <>
-            {" "}
-            with code <strong className="rounded bg-gold/40 px-1 font-mono text-ink">{coupon.code}</strong>. We tried it in {store.name}
-            &apos;s own cart, it applied, and we check it again every week.
-          </>
-        ) : (
-          "."
-        )}
-      </p>
-
-      <Panel icon={Star} title={`What shoppers say about ${store.name}`} className="bg-[#fff7d6]" iconClass="bg-gold text-ink">
-        {reviews ? (
-          <ReviewSummary reviews={reviews} />
-        ) : (
-          <p className="text-sm leading-relaxed text-body">
-            We couldn&apos;t find a review site with 10 or more reviews of {store.name} yet, so we don&apos;t show a rating. We&apos;ll add
-            one as soon as there is.
-          </p>
-        )}
-      </Panel>
-
-      <Panel icon={ListOrdered} title={coupon.code ? `How to use your ${store.name} code` : `How to get this ${store.name} deal`} className={tone.tint} iconClass={tone.solid}>
-        <ol className={cn("grid gap-2", steps.length > 1 && "sm:grid-cols-3")}>
-          {steps.map((step, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-3 rounded-xl bg-white/80 p-3 text-sm leading-relaxed text-body sm:flex-col sm:gap-2"
-            >
-              <span
-                className={cn("grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-extrabold", tone.solid)}
-              >
-                {i + 1}
-              </span>
-              <span>{step}</span>
-            </li>
-          ))}
-        </ol>
-      </Panel>
-
-      {coupon.description && (
-        <Panel icon={Info} title="Good to know" className="bg-[#e6ecee]" iconClass="bg-ink text-white">
-          <p className="text-[15px] leading-relaxed text-body">{coupon.description}</p>
-        </Panel>
-      )}
-
-      {ways.length > 0 && (
-        <Panel icon={Gift} title={`More ways to save at ${store.name}`} className="bg-[#fff7d6]" iconClass="bg-gold text-ink">
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {ways.map((w) => (
-              <li key={w.title} className="rounded-xl bg-white/80 p-3 text-sm leading-relaxed text-body">
-                <strong className="block text-ink">{w.title}</strong>
-                {/* The text also answers a FAQ question ("Yes: students get 15% off"); here it stands on its own. */}
-                {w.text.replace(/^Yes: (.)/, (_, c: string) => c.toUpperCase())}
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      )}
-
-      {(facts?.shipping || facts?.returns) && (
-        <Panel icon={Truck} title={`${store.name} shipping and returns`} className="bg-[#e6ecee]" iconClass="bg-ink text-white">
-          <dl className="grid gap-2 text-sm leading-relaxed text-body">
-            {facts.shipping && (
-              <div className="rounded-xl bg-white/80 p-3">
-                <dt className="font-bold text-ink">Shipping</dt>
-                <dd>{facts.shipping}</dd>
-              </div>
-            )}
-            {facts.returns && (
-              <div className="rounded-xl bg-white/80 p-3">
-                <dt className="font-bold text-ink">Returns</dt>
-                <dd>{facts.returns}</dd>
-              </div>
-            )}
-          </dl>
-          <p className="mt-2 text-xs text-muted">
-            From {store.name}&apos;s own shipping and return policies, checked {formatDate(new Date(`${facts.checked}T12:00:00Z`))}.
-          </p>
-        </Panel>
-      )}
-
-      <Link
-        href={`/stores/${store.slug}`}
-        className="group mt-6 flex items-center gap-3 rounded-2xl bg-ink p-4 text-white transition hover:bg-ink-soft"
-      >
-        <span className="min-w-0 flex-1">
-          <span className="block font-extrabold">All {store.name} promo codes</span>
-          <span className="block text-sm text-white/75">Every {store.name} coupon and deal we have, on one page.</span>
-        </span>
-        <ArrowRight className="size-5 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" aria-hidden />
-      </Link>
-    </>
   );
 }
 
@@ -275,16 +117,12 @@ function HowToGuide() {
   );
 }
 
-export default async function SavingsPostPage({ params, searchParams }: Props) {
-  const [{ slug }, { c }] = await Promise.all([params, searchParams]);
-  const found = await savingsPost(slug);
-  if (!found) {
-    // Articles used to live at /savings-tips/<store>-promo-code.
-    const old = slug.match(/^(.+)-promo-code$/);
-    if (old) permanentRedirect(`/savings-tips/${savingsSlug(old[1])}`);
-    notFound();
-  }
+export default async function SavingsPostPage({ params }: Props) {
+  const found = await savingsPost((await params).slug);
+  if (!found) notFound();
   const { post, related } = found;
+  // The deal articles were merged into the store pages; next.config.mjs redirects their addresses before this runs.
+  if (post.kind === "deal" && post.store) permanentRedirect(`/stores/${post.store.slug}`);
   const tone = postTone(post);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -323,11 +161,9 @@ export default async function SavingsPostPage({ params, searchParams }: Props) {
               <div>
                 <p className="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white ring-1 ring-white/20">
                   {postLabel(post)}
-                  {post.kind === "deal" && <span className="text-gold">&nbsp;· Verified {post.coupon?.code ? "code" : "deal"}</span>}
                 </p>
                 <h1 className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight text-white sm:text-[32px]">{post.title}</h1>
                 <PostMeta post={post} onDark className="mt-2" />
-                {post.kind === "deal" && <DealTicket post={post} />}
               </div>
               {post.image && (
                 <div className="relative order-first sm:order-none">
@@ -336,7 +172,6 @@ export default async function SavingsPostPage({ params, searchParams }: Props) {
                     wide
                     className="aspect-[2/1] w-full rounded-2xl shadow-[0_24px_48px_-16px_rgb(0_0_0/0.6)] ring-4 ring-white/20 sm:aspect-[4/3] sm:rotate-2"
                   />
-                  {post.kind === "deal" && <Sticker post={post} className="absolute -bottom-2.5 left-4 px-3 py-1.5 text-sm" />}
                 </div>
               )}
             </div>
@@ -347,7 +182,7 @@ export default async function SavingsPostPage({ params, searchParams }: Props) {
       <div className="bg-gradient-to-b from-brand-tint to-canvas">
         <div className="container-page py-6 sm:py-10">
           <article className="mx-auto max-w-3xl">
-            {post.kind === "deal" ? <DealArticle post={post} /> : post.slug === "ways-to-pay-less" ? <PayLessGuide /> : <HowToGuide />}
+            {post.slug === "ways-to-pay-less" ? <PayLessGuide /> : <HowToGuide />}
           </article>
 
           {related.length > 0 && (
@@ -366,7 +201,6 @@ export default async function SavingsPostPage({ params, searchParams }: Props) {
           )}
         </div>
       </div>
-      <CouponReveal couponId={c} />
     </>
   );
 }

@@ -12,12 +12,18 @@ const nextConfig = {
     serverActions: { bodySizeLimit: "5mb" },
   },
   async redirects() {
-    return OLD_HOSTS.map((host) => ({
-      source: "/:path*",
-      has: [{ type: "host", value: host }],
-      destination: `${MAIN_SITE}/:path*`,
-      permanent: true,
-    }));
+    return [
+      ...OLD_HOSTS.map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host", value: host }],
+        destination: `${MAIN_SITE}/:path*`,
+        permanent: true,
+      })),
+      // The per-store deal articles were merged into the store pages (2026-12-01): they repeated the store page's
+      // code, shipping and returns, and Google left most of them unindexed. Old and older article addresses go to the store.
+      { source: "/savings-tips/how-to-save-at-:store([a-z0-9-]+)", destination: "/stores/:store", permanent: true },
+      { source: "/savings-tips/:store([a-z0-9-]+)-promo-code", destination: "/stores/:store", permanent: true },
+    ];
   },
 };
 

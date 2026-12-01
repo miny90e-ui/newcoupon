@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, Flame } from "lucide-react";
+import { ChevronDown, Flame, Star } from "lucide-react";
 import { db } from "@/lib/db";
 import { couponCardInclude, getSavedIds, listedStoreWhere, liveCouponWhere } from "@/lib/queries";
 import { getSession } from "@/lib/session";
@@ -9,12 +9,13 @@ import { shopItems } from "@/lib/store-showcase";
 import { STORE_INTROS } from "@/config/store-intros";
 import { SHOPPER_REVIEWS } from "@/config/shopper-reviews";
 import { STORE_FACTS } from "@/config/store-facts";
-import { savingsSlug, storeFaq, storeHeading, storeMeta } from "@/lib/seo";
+import { storeFaq, storeHeading, storeMeta } from "@/lib/seo";
 import { formatDate, monthYear, siteUrl } from "@/lib/utils";
 import { StoreLogo } from "@/components/store-logo";
 import { CouponRow } from "@/components/coupon-row";
 import { CouponReveal } from "@/components/coupon-reveal";
 import { StoreTile } from "@/components/store-tile";
+import { ReviewSummary } from "@/components/shopper-reviews";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ c?: string; type?: string }> };
 
@@ -68,7 +69,8 @@ export default async function StorePage({ params, searchParams }: Props) {
   ]);
   const intro = STORE_INTROS[store.slug] ?? store.description;
   const facts = STORE_FACTS[store.slug];
-  const faq = storeFaq({ name: store.name, intro, offers, reviews: SHOPPER_REVIEWS[store.slug], facts });
+  const reviews = SHOPPER_REVIEWS[store.slug];
+  const faq = storeFaq({ name: store.name, intro, offers, reviews, facts });
 
   const nCodes = counts.find((x) => x.type === "CODE")?._count ?? 0;
   const nDeals = counts.find((x) => x.type === "DEAL")?._count ?? 0;
@@ -180,23 +182,19 @@ export default async function StorePage({ params, searchParams }: Props) {
             )}
           </div>
 
-          {/* Every store with a confirmed offer has a savings article; linking both ways passes visitors and ranking between them. */}
-          {offers.some((o) => o.discountLabel) && (
-            <Link
-              href={`/savings-tips/${savingsSlug(store.slug)}`}
-              className="group mt-5 flex items-center gap-3 rounded-2xl bg-brand-tint p-3.5 ring-1 ring-brand/15 transition hover:ring-brand/40 sm:p-4"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-white">
-                <BookOpen className="size-5" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-extrabold text-ink sm:text-base">How to save at {store.name}</span>
-                <span className="block text-xs text-body sm:text-sm">
-                  What the code takes off, how to use it{SHOPPER_REVIEWS[store.slug] ? " and how shoppers rate the store" : ""}.
+          {/* The ratings used to sit in a separate article per store; that article was merged into this page (2026-12-01). */}
+          {reviews && (
+            <section className="mt-8 rounded-2xl bg-[#fff7d6] p-4 ring-1 ring-black/5 sm:p-5" aria-labelledby="reviews-title">
+              <h2 id="reviews-title" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold text-ink">
+                  <Star className="size-4" aria-hidden />
                 </span>
-              </span>
-              <ArrowRight className="size-5 shrink-0 text-brand transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
+                What shoppers say about {store.name}
+              </h2>
+              <div className="mt-3">
+                <ReviewSummary reviews={reviews} />
+              </div>
+            </section>
           )}
 
           {expired.length > 0 && (

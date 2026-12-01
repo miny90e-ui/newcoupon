@@ -6,8 +6,9 @@ import { labelWords, savingsSlug } from "./seo";
 import { GUIDES } from "@/config/savings-guides";
 import { REVIEWS_CHECKED, SHOPPER_REVIEWS, type ShopperReviews } from "@/config/shopper-reviews";
 
-// The articles on /savings-tips: one deal article per store with a live code (built from the sheet data,
+// The cards on /savings-tips: one deal card per store with a live code (built from the sheet data,
 // the store's own product photos and the shopper ratings), plus the evergreen guides.
+// Deal cards lead to the store page: the per-store deal articles were merged into the store pages on 2026-12-01.
 
 export type SavingsPost = {
   slug: string;

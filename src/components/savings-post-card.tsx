@@ -92,13 +92,16 @@ function RatingPill({ post }: { post: SavingsPost }) {
   );
 }
 
+/** Where a card leads: a guide to its article, a deal to its store page (the deal articles were merged into the store pages). */
+export const postHref = (post: SavingsPost) => (post.kind === "deal" && post.store ? `/stores/${post.store.slug}` : `/savings-tips/${post.slug}`);
+
 /** The lead article: its photo beside a panel in the store's category colour. */
 export function FeaturedPost({ post }: { post: SavingsPost }) {
   const tone = postTone(post);
   const top = post.reviews?.sources[0];
   return (
     <Link
-      href={`/savings-tips/${post.slug}`}
+      href={postHref(post)}
       className="group grid overflow-hidden rounded-3xl bg-ink shadow-[0_24px_48px_-20px_rgb(15_46_51/0.55)] sm:grid-cols-[1.1fr_1fr]"
     >
       <div className="relative aspect-[2/1] overflow-hidden sm:aspect-auto sm:min-h-72">
@@ -144,7 +147,7 @@ export function PostCard({ post }: { post: SavingsPost }) {
   const tone = postTone(post);
   return (
     <Link
-      href={`/savings-tips/${post.slug}`}
+      href={postHref(post)}
       className="group flex h-full flex-col overflow-hidden rounded-2xl shadow-[var(--shadow-card)] ring-1 ring-black/5 transition duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
     >
       <div className={cn("relative aspect-[4/3] overflow-hidden bg-gradient-to-br", tone.stage)}>
