@@ -192,7 +192,7 @@ export default async function StorePage({ params, searchParams }: Props) {
                 What shoppers say about {store.name}
               </h2>
               <div className="mt-3">
-                <ReviewSummary reviews={reviews} />
+                <ReviewSummary reviews={reviews} storeWebsite={store.website} />
               </div>
             </section>
           )}
