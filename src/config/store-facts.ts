@@ -97,12 +97,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ways: [{ title: "Sets and Hot Sale", text: "DrLeo sells skincare sets, and its Hot Sale collection lists marked-down products." }],
   },
   "fang-nyc": {
-    checked: "2026-11-16",
+    checked: "2026-12-01",
     shipping:
       "Orders to the US, Canada, Mexico and the UK ship free over $150 and cost $10 below that, arriving in 2–8 business days. Worldwide express shipping is free over $250 and $15 below that. Orders are processed in 1–3 business days.",
     returns:
       "Unworn items with their tags can be returned within 14 days of the ship date, after emailing FANG first; underwear, swimwear and sale items can't be returned. In the US, FANG sends a return label and takes its cost out of the refund.",
-    ways: [{ title: "Sale", text: "FANG NYC keeps a Sale collection, and select styles were 20% off when we checked." }],
+    ways: [
+      {
+        title: "Newsletter coupon",
+        q: "Is there a FANG NYC discount for signing up?",
+        text: "Yes: FANG NYC's site offers 10% off for subscribing to its email list.",
+      },
+      { title: "Sale", text: "FANG NYC keeps a Sale collection of marked-down styles." },
+    ],
   },
   "godiva-s-secret": {
     checked: "2026-11-08",
