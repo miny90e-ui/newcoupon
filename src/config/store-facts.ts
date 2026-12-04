@@ -24,12 +24,17 @@ export type StoreFacts = {
 
 export const STORE_FACTS: Record<string, StoreFacts> = {
   "28pilates": {
-    checked: "2026-11-20",
+    checked: "2026-12-04",
     shipping:
       "28 Pilates ships only within the US, and shipping is free on every order. Orders are processed in 1–2 business days and arrive in about 5–7 business days by DHL or FedEx.",
     returns:
-      "US buyers can return a purchase within 30 days of receiving it, for any reason; email 28 Pilates first for instructions. Faulty or wrong items go back free; after a change of mind, the buyer pays the return shipping.",
-    ways: [{ title: "Black Friday sale", text: "When we checked on November 20, 28 Pilates' site advertised 70% off plus three free gifts.", until: "2026-11-30" }],
+      "US buyers can return an unused item in its original packaging within 30 days of receiving it; email 28 Pilates first for instructions. Faulty or wrong items go back free; after a change of mind, the buyer pays the return shipping.",
+    ways: [
+      {
+        title: "Classes trial",
+        text: "28 Pilates includes 30 days of its online classes free. After that the membership costs $39.99 a month unless you cancel, which you can do at any time from your account.",
+      },
+    ],
   },
   "6am-nutrition": {
     checked: "2026-11-16",
@@ -48,9 +53,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ways: [{ title: "Reward points", text: "All Naturell Healing runs a points program, and its site explains how to redeem points on an order." }],
   },
   "americas-favorite-toffee": {
-    checked: "2026-11-08",
-    returns: "Toffee is perishable, so Dave's Sweet Tooth doesn't take returns; gift cards can't be returned either.",
-    ways: [{ title: "Bundles and variety packs", text: "Dave's Sweet Tooth sells toffee bundles and variety packs, like a 12-flavor pack; several were on sale when we checked." }],
+    checked: "2026-12-04",
+    shipping:
+      "US orders over $50 ship free, as long as the total is still over $50 after a coupon code is applied; below that, the cost depends on weight and distance from Michigan. Orders usually ship the next day, except on weekends and holidays. Dave's Sweet Tooth also ships to Canada, without the free shipping offer.",
+    returns:
+      "Toffee is perishable, so Dave's Sweet Tooth doesn't take returns; gift cards can't be returned either. If the wrong product arrives, or the toffee arrives melted, email the store: it offers a refund or replacement, depending on the shipping method you chose.",
+    ways: [
+      { title: "Bundles and variety packs", text: "Dave's Sweet Tooth sells toffee bundles and variety packs, like a 12-flavor pack; several were on sale when we checked." },
+      { title: "Mailing list", text: "Dave's Sweet Tooth sends member-only deals to its mailing list." },
+    ],
   },
   "atk-gaming-gear": {
     checked: "2026-11-08",
@@ -158,10 +169,22 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   jennibag: {
-    checked: "2026-11-08",
-    shipping: "JenniBag charges one flat rate to ship anywhere in the world. Orders take 2–5 business days to reach the carrier.",
-    returns: "Undamaged items can be returned or exchanged within 30 days of purchase, and the buyer pays return shipping.",
-    ways: [{ title: "Email list", text: "JenniBag's newsletter sends subscriber-only offers." }],
+    checked: "2026-12-04",
+    shipping:
+      "JenniBag charges one flat rate to ship anywhere in the world. Orders take 2–5 business days to reach the carrier, then about 7–14 business days to the US and 10–14 to Canada and Europe. Import duties, if any, are the buyer's to pay.",
+    returns:
+      "Undamaged items in their original packaging can be returned or exchanged within 30 days of purchase, after emailing JenniBag, and the buyer pays return shipping. A damaged or faulty item has to be reported within 48 hours of delivery.",
+    ways: [
+      {
+        title: "Newsletter welcome code",
+        q: "Is there a JenniBag discount code for a first order?",
+        text: "Yes: JenniBag emails a welcome discount code when you sign up for its newsletter, and it announces seasonal sales to that list first.",
+      },
+      {
+        title: "Free gifts without a code",
+        text: "JenniBag says a free shoe bag is added to every order automatically, and Roller Edition orders get a free set of packing cubes as well.",
+      },
+    ],
   },
   "litlookz-studio": {
     checked: "2026-11-16",
@@ -183,9 +206,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "maestri-house": {
-    checked: "2026-11-08",
-    shipping: "Shipping is free on orders over $19.99 in the continental US, and delivery usually takes 2–5 business days.",
-    returns: "Products bought on maestrihouse.com can be returned within 30 days of delivery, and every Maestri House product has a 1-year warranty.",
+    checked: "2026-12-04",
+    shipping:
+      "Shipping is free on orders over $19.99 in the continental US, and delivery usually takes 2–5 business days. Maestri House also ships to Canada, at a cost based on weight, but not to Alaska, Hawaii or APO/FPO addresses.",
+    returns:
+      "Products bought on maestrihouse.com can be returned within 30 days of delivery, in their original condition and packaging; the buyer pays return shipping unless there's a quality problem. Every Maestri House product has a 1-year warranty.",
   },
   "matcha-sunday": {
     checked: "2026-11-08",
@@ -324,27 +349,31 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   trivita: {
-    checked: "2026-11-08",
+    checked: "2026-12-04",
     shipping: "Shipping is free on orders over $89, and orders are processed within 2 business days.",
     returns: "TriVita gives a full refund, minus shipping, if you're not satisfied within 60 days of the order date.",
     ways: [
       {
         title: "Premier Membership",
         q: "Does TriVita have a membership discount?",
-        text: "Yes: registering a free TriVita account makes you a Premier Member, which saves up to 30% on products.",
+        text: "Yes: registering a free TriVita account makes you a Premier Member. Each order then earns VitaPoints worth 20% of its listed price to spend at checkout, and subscriptions save an additional 10%.",
       },
-      { title: "Rewards and bundles", text: "TriVita also runs a rewards program and sells bundles of its best sellers." },
+      { title: "Refer a friend", text: "A friend you refer gets $30 off a first purchase of $50 or more, and you get $30 in VitaPoints." },
+      { title: "Bundles", text: "TriVita also sells its products in bundles." },
     ],
   },
   watchdives: {
-    checked: "2026-11-08",
+    checked: "2026-12-04",
     shipping:
-      "Watchdives ships to most countries. Most in-stock orders leave in 1–3 business days; postal shipping with taxes included takes 7–15 business days and express 4–6.",
+      "Watchdives ships to most countries. Most in-stock orders leave in 1–3 business days; postal shipping with taxes included usually takes 7–15 business days, express 4–6 and orders from a local warehouse 2–7.",
     returns:
-      "New products can be returned for a change of mind within 30 days of delivery, after Watchdives authorizes the return. Clearance and promotional items may have other terms.",
+      "New products can be returned for a change of mind within 30 days of delivery, unworn and with the bracelet not resized, after Watchdives authorizes the return. New Watchdives-branded watches include a 24-month limited warranty. Clearance and promotional items may have other terms.",
     ways: [
-      { title: "11.11 Global Watch Festival", text: "Watchdives' biggest sale of the year runs from October 31 to December 31, 2026.", until: "2026-12-31" },
-      { title: "Hot Sale", text: "The Hot Sale collection lists discounted watches." },
+      { title: "Deals & Offers", text: "Watchdives keeps a Deals & Offers page of its current limited-time offers, and a Hot Sale collection of discounted watches." },
+      {
+        title: "Pre-owned watches",
+        text: "Watchdives runs a pre-owned store with listings for US delivery. When we checked, selected pre-owned watches were 10% off when you buy two, 15% off for three and 20% off for four or more, with no code needed.",
+      },
     ],
   },
   "zuma-nutrition": {
