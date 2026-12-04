@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronDown, Flame, Star } from "lucide-react";
+import { ChevronDown, Flame, Gift, Star } from "lucide-react";
 import { db } from "@/lib/db";
 import { couponCardInclude, getSavedIds, listedStoreWhere, liveCouponWhere } from "@/lib/queries";
 import { getSession } from "@/lib/session";
 import { shopItems } from "@/lib/store-showcase";
 import { STORE_INTROS } from "@/config/store-intros";
 import { SHOPPER_REVIEWS } from "@/config/shopper-reviews";
-import { STORE_FACTS } from "@/config/store-facts";
+import { STORE_FACTS, liveWays } from "@/config/store-facts";
 import { storeFaq, storeHeading, storeMeta } from "@/lib/seo";
-import { formatDate, monthYear, siteUrl } from "@/lib/utils";
+import { cn, formatDate, monthYear, siteUrl } from "@/lib/utils";
 import { StoreLogo } from "@/components/store-logo";
 import { CouponRow } from "@/components/coupon-row";
 import { CouponReveal } from "@/components/coupon-reveal";
@@ -70,6 +70,8 @@ export default async function StorePage({ params, searchParams }: Props) {
   const intro = STORE_INTROS[store.slug] ?? store.description;
   const facts = STORE_FACTS[store.slug];
   const reviews = SHOPPER_REVIEWS[store.slug];
+  // Ways with a question are answered in the FAQ; the rest get their own section.
+  const ways = liveWays(facts).filter((w) => !w.q);
   const faq = storeFaq({ name: store.name, intro, offers, reviews, facts });
 
   const nCodes = counts.find((x) => x.type === "CODE")?._count ?? 0;
@@ -194,6 +196,25 @@ export default async function StorePage({ params, searchParams }: Props) {
               <div className="mt-3">
                 <ReviewSummary reviews={reviews} storeWebsite={store.website} />
               </div>
+            </section>
+          )}
+
+          {ways.length > 0 && (
+            <section className="mt-5 rounded-2xl bg-brand-tint p-4 ring-1 ring-black/5 sm:p-5" aria-labelledby="ways-title">
+              <h2 id="ways-title" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-white">
+                  <Gift className="size-4" aria-hidden />
+                </span>
+                More ways to save at {store.name}
+              </h2>
+              <ul className={cn("mt-3 grid gap-2", ways.length > 1 && "sm:grid-cols-2")}>
+                {ways.map((w) => (
+                  <li key={w.title} className="rounded-xl bg-surface p-3 text-sm leading-relaxed text-body">
+                    <strong className="block text-ink">{w.title}</strong>
+                    {w.text}
+                  </li>
+                ))}
+              </ul>
             </section>
           )}
 

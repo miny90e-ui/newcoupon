@@ -2,7 +2,8 @@
 // "student discount", "birthday discount", "discount code first order"), answered from each store's own
 // shipping policy, return policy and program pages, in our own words. Keyed by store slug.
 // Rule: only what the store's own pages say; a store whose page says nothing on a point leaves it out.
-// The store page turns these into FAQ answers; the savings article shows them as sections.
+// The store page shows all of these: shipping, returns and the ways with a question `q` as FAQ answers, the other ways
+// under "More ways to save".
 
 export type SaveWay = {
   /** Short name, e.g. "Student discount" */

@@ -1,7 +1,7 @@
 import type { ShopperReviews } from "@/config/shopper-reviews";
 import { liveWays, type StoreFacts } from "@/config/store-facts";
 
-// Search wording for store pages and their savings articles.
+// Search wording for store pages.
 // A store page answers "<store> discount code" (someone ready to buy); its article answers "how to save at <store>"
 // (someone still finding out). Promo code, coupon code and discount code mean the same thing to Google, so one
 // page per store targets all three and the article targets a different question, instead of both chasing one keyword.
@@ -11,7 +11,7 @@ import { liveWays, type StoreFacts } from "@/config/store-facts";
 
 type Offer = { code: string | null; discountLabel: string | null; title: string };
 
-/** The savings article for a store. Old addresses ended in "-promo-code"; the article page redirects them here. */
+/** The id of a store's card on /savings-tips. It was the address of the store's article, which now redirects to the store page. */
 export const savingsSlug = (storeSlug: string) => `how-to-save-at-${storeSlug}`;
 
 /** "10% OFF" → "10% Off", "FREE SHIP" → "Free Shipping". */
@@ -98,13 +98,13 @@ export function storeFaq({
   }
 
   const ship = offers.find(isFreeShipping);
-  if (ship) faq.push({ q: `Does ${name} offer free shipping?`, a: `Yes: ${ship.title.charAt(0).toLowerCase() + ship.title.slice(1)}.` });
-  else if (facts?.shipping) {
+  // The store's own policy says more than the offer's title (times, costs below the minimum), so it answers when we have it.
+  if (facts?.shipping) {
     faq.push({
       q: /free/i.test(facts.shipping) ? `Does ${name} offer free shipping?` : `How does ${name} shipping work?`,
       a: facts.shipping,
     });
-  }
+  } else if (ship) faq.push({ q: `Does ${name} offer free shipping?`, a: `Yes: ${ship.title.charAt(0).toLowerCase() + ship.title.slice(1)}.` });
 
   for (const w of liveWays(facts)) if (w.q) faq.push({ q: w.q, a: w.text });
 
