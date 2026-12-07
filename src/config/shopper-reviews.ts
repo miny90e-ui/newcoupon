@@ -15,28 +15,28 @@ export type ReviewSource = {
 
 export type ShopperReviews = { sources: ReviewSource[]; liked?: string; disliked?: string };
 
-export const REVIEWS_CHECKED = "2026-11-30";
+export const REVIEWS_CHECKED = "2026-12-07";
 
 /** Keyed by store slug, in the order shown. */
 export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   watchdives: {
-    sources: [{ site: "Trustpilot", rating: 4.8, count: 426, url: "https://www.trustpilot.com/review/watchdives.com" }],
+    sources: [{ site: "Trustpilot", rating: 4.8, count: 428, url: "https://www.trustpilot.com/review/watchdives.com" }],
     liked: "Watches that feel well finished for the price, careful packaging and helpful support. The latest reviews are almost all 5-star.",
   },
   "my-cluck-hut": {
-    sources: [{ site: "Judge.me", rating: 4.97, count: 3334, url: "https://judge.me/reviews/stores/mycluckhut.com" }],
+    sources: [{ site: "Judge.me", rating: 4.97, count: 3338, url: "https://judge.me/reviews/stores/mycluckhut.com" }],
     liked: "The soap bars are the most reviewed items, and each best-selling scent is rated 4.9 or higher.",
   },
   jennibag: {
     sources: [
-      { site: "Judge.me", rating: 4.84, count: 53290, url: "https://judge.me/reviews/stores/jennibag.com" },
-      { site: "Trustpilot", rating: 2.8, count: 418, url: "https://www.trustpilot.com/review/jennibag.com" },
+      { site: "Judge.me", rating: 4.84, count: 53399, url: "https://judge.me/reviews/stores/jennibag.com" },
+      { site: "Trustpilot", rating: 2.9, count: 420, url: "https://www.trustpilot.com/review/jennibag.com" },
     ],
     liked: "Fits under the seat as a personal item, so many travellers skip the carry-on fee.",
     disliked: "Recent Trustpilot reviews mention slow customer service and a zipper that broke early.",
   },
   "sodapup-true-dogs-llc": {
-    sources: [{ site: "Judge.me", rating: 4.86, count: 1069, url: "https://judge.me/reviews/stores/sodapup.com" }],
+    sources: [{ site: "Judge.me", rating: 4.86, count: 1085, url: "https://judge.me/reviews/stores/sodapup.com" }],
     liked: "Lick mats and slow-feeder trays, the best sellers, are rated 4.8 to 5 by buyers.",
   },
   comenii: {
@@ -45,7 +45,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Some buyers waited a long time for delivery or found returns hard.",
   },
   "atk-gaming-gear": {
-    sources: [{ site: "Trustpilot", rating: 4.2, count: 410, url: "https://www.trustpilot.com/review/atk.store" }],
+    sources: [{ site: "Trustpilot", rating: 4.2, count: 418, url: "https://www.trustpilot.com/review/atk.store" }],
     liked: "Very light mice, solid build and fair prices, with discounts through the year.",
     disliked: "Complaints about shipping delays and delivery costs.",
   },
@@ -60,10 +60,10 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
       },
       {
         site: "drleo.com",
-        product: "Salicylic Acid Drying Lotion",
-        rating: 4.7,
-        count: 347,
-        url: "https://drleo.com/products/encapsulated-salicylic-acid-drying-lotion-plus-20ml",
+        product: "Acne Buster",
+        rating: 4.9,
+        count: 25068,
+        url: "https://drleo.com/products/acne-buster",
       },
     ],
   },
@@ -73,7 +73,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
         site: "supremebeauty.com",
         product: "Carotone Clarifying Cream",
         rating: 4.9,
-        count: 87,
+        count: 89,
         url: "https://www.supremebeauty.com/products/natural-glow-carotone-clarifying-cream-choose-your-size",
       },
     ],
@@ -85,28 +85,24 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   },
   trivita: {
     sources: [
-      { site: "trivita.com", product: "Nopalea", rating: 4.7, count: 172, url: "https://www.trivita.com/products/nopalea" },
-      { site: "trivita.com", product: "Slow Dissolve Super B-12", rating: 4.8, count: 68, url: "https://www.trivita.com/products/slow-dissolve-super-b-12" },
+      { site: "trivita.com", product: "Nopalea", rating: 4.7, count: 174, url: "https://www.trivita.com/products/nopalea" },
+      { site: "trivita.com", product: "Slow Dissolve Super B-12", rating: 4.8, count: 69, url: "https://www.trivita.com/products/slow-dissolve-super-b-12" },
     ],
   },
   "matcha-sunday": {
-    sources: [{ site: "Judge.me", rating: 4.89, count: 160, url: "https://judge.me/reviews/stores/matchasunday.com" }],
+    sources: [{ site: "Judge.me", rating: 4.89, count: 162, url: "https://judge.me/reviews/stores/matchasunday.com" }],
     liked: "Buyers like the bright green colour and smooth, creamy taste, in drinks and in baking.",
-  },
-  "passion-4-health": {
-    sources: [{ site: "Judge.me", rating: 4.9, count: 1216, url: "https://judge.me/reviews/stores/passion4healthvitamins.com" }],
-    liked: "Long-time customers say the liquid multivitamin is easy to take and keep reordering it.",
   },
   lovful: {
     sources: [
-      { site: "Judge.me", rating: 4.91, count: 2024, url: "https://judge.me/reviews/stores/lovful.com" },
+      { site: "Judge.me", rating: 4.91, count: 2028, url: "https://judge.me/reviews/stores/lovful.com" },
       { site: "Trustpilot", rating: 2.7, count: 24, url: "https://www.trustpilot.com/review/lovful.com" },
     ],
     liked: "Buyers say the press-on nails look salon-made, fit well and last a long time.",
     disliked: "A few Trustpilot reviewers say promised free items were missing from their order.",
   },
   skymd: {
-    sources: [{ site: "tryskymd.com", product: "Daily Hydration", rating: 4.9, count: 2557, url: "https://tryskymd.com/products/hydration" }],
+    sources: [{ site: "tryskymd.com", product: "Daily Hydration", rating: 4.9, count: 2655, url: "https://tryskymd.com/products/hydration" }],
   },
   "6am-nutrition": {
     sources: [
@@ -148,13 +144,9 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Some orders took weeks to arrive or did not match the photos.",
   },
   gelshadow: {
-    sources: [{ site: "Trustpilot", rating: 2.3, count: 64, url: "https://www.trustpilot.com/review/gelshadow.com" }],
+    sources: [{ site: "Trustpilot", rating: 2.5, count: 65, url: "https://www.trustpilot.com/review/gelshadow.com" }],
     liked: "A few buyers got knives and slingshots for much less than elsewhere.",
     disliked: "Many reviews mention very slow delivery, wrong or missing items and slow replies.",
-  },
-  "28pilates": {
-    sources: [{ site: "Trustpilot", rating: 4.0, count: 463, url: "https://www.trustpilot.com/review/28pilates.com" }],
-    liked: "Members say the coaches and online classes are supportive and easy to follow, which helps them keep working out.",
   },
   "all-naturell-healing": {
     sources: [{ site: "Judge.me", rating: 4.89, count: 3411, url: "https://judge.me/reviews/stores/allnaturellhealing.com" }],
@@ -188,7 +180,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "One reviewer could not easily stop a subscription.",
   },
   "spinefitter-by-sissel": {
-    sources: [{ site: "Judge.me", rating: 4.59, count: 221, url: "https://judge.me/reviews/stores/spinefitter.com" }],
+    sources: [{ site: "Judge.me", rating: 4.59, count: 222, url: "https://judge.me/reviews/stores/spinefitter.com" }],
   },
   "cowboy-colostrum": {
     sources: [
@@ -196,14 +188,14 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
         site: "cowboycolostrum.com",
         product: "Nature's Gold Vanilla Colostrum",
         rating: 4.9,
-        count: 1818,
+        count: 1847,
         url: "https://cowboycolostrum.com/products/natures-gold-vanilla-colostrum",
       },
       {
         site: "cowboycolostrum.com",
         product: "Cowboy Starter Kit (Vanilla)",
         rating: 4.9,
-        count: 669,
+        count: 673,
         url: "https://cowboycolostrum.com/products/cowboy-starter-kit-vanilla",
       },
     ],
@@ -214,13 +206,13 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
         site: "impeccablechicken.shop",
         product: "Im'peccable Chicken Variety Bundle",
         rating: 4.0,
-        count: 921,
+        count: 924,
         url: "https://impeccablechicken.shop/products/impeccable-chicken-variety-bundle",
       },
     ],
   },
   "tarkine-athletics": {
-    sources: [{ site: "Judge.me", rating: 4.87, count: 2868, url: "https://judge.me/reviews/stores/tarkine.com" }],
+    sources: [{ site: "Judge.me", rating: 4.87, count: 2882, url: "https://judge.me/reviews/stores/tarkine.com" }],
   },
   "intense-oud": {
     sources: [{ site: "Trustpilot", rating: 3.0, count: 11, url: "https://www.trustpilot.com/review/www.intenseoud.com" }],
@@ -228,7 +220,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Others report wrong or late parcels and returns that were refused.",
   },
   ocoopa: {
-    sources: [{ site: "Trustpilot", rating: 1.9, count: 37, url: "https://www.trustpilot.com/review/ocoopa.com" }],
+    sources: [{ site: "Trustpilot", rating: 1.8, count: 38, url: "https://www.trustpilot.com/review/ocoopa.com" }],
     disliked: "Most recent reviews are about a fire-risk recall of some hand warmers and refunds that were slow or never came.",
   },
   "pj-paul-jones": {
@@ -236,7 +228,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Many reviewers say orders took weeks, arrived only in part or not at all, and emails went unanswered.",
   },
   "official-tymo-beauty": {
-    sources: [{ site: "Trustpilot", rating: 4.2, count: 5146, url: "https://www.trustpilot.com/review/tymobeauty.com" }],
+    sources: [{ site: "Trustpilot", rating: 4.2, count: 5214, url: "https://www.trustpilot.com/review/tymobeauty.com" }],
     liked: "Most reviewers say the hair tools are easy to use and leave hair smooth and straight in minutes.",
     disliked: "Some mention slow or lost parcels, hard-to-reach support and tools that stopped working.",
   },
