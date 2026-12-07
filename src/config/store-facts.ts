@@ -97,7 +97,6 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "Because colostrum is a food, only unopened bottles with the tamper seal intact can be returned. Email Cowboy Colostrum first for a return label; approved refunds go back to the original payment method within 10 business days.",
     ways: [
-      { title: "Black Friday sale", text: "When we checked on November 20, Cowboy Colostrum was taking 45% off sitewide, subscriptions included.", until: "2026-11-30" },
       { title: "Rewards", text: "Cowboy Colostrum runs its own rewards program." },
     ],
   },
@@ -165,7 +164,6 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "Unused, unopened items in their original packaging can be returned within 30 days of delivery; email Intense Oud first for a return label. Opened fragrances and oils can't be returned unless they arrived damaged.",
     ways: [
-      { title: "Black Friday sale", text: "When we checked on November 20, Intense Oud's site showed 25% off sitewide.", until: "2026-11-30" },
       { title: "Intense Rewards", text: "Intense Oud's Intense Rewards program gives points on every order that can be redeemed later." },
     ],
   },
@@ -384,7 +382,6 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "Unopened, sealed products can be returned within 30 days of the order for a refund of the product price; opened supplements and personal care can't. Email Zuma before sending anything back; the buyer pays return shipping unless Zuma sent the wrong item.",
     ways: [
-      { title: "Black Friday sale", text: "When we checked on November 20, Zuma's own banner offered 20% off sitewide with code BFCM20.", until: "2026-11-30" },
       {
         title: "Subscribe & save",
         text: "Zuma Nutrition's subscriptions save 10% on each order.",
