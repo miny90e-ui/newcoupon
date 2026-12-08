@@ -90,7 +90,7 @@ export function storeMeta({
   const heading = storeHeading(searchName ?? name, offers, codeWords);
   const title = hasCode && testedOn ? `${heading} (Tested ${shortMonth(testedOn)})` : `${heading} — ${shortMonth(new Date())}`;
   const topics = pageTopics(facts, reviews);
-  const also = topics.length ? ` Also here: ${name} ${list(topics)}.` : "";
+  const also = topics.length ? ` Also here: ${list(topics)}.` : "";
   const third = thirdWord.toLowerCase();
   // "Save $10 at X", "Get free shipping at X"
   const lead = !words ? "Save" : /\s+off$/i.test(words) ? `Save ${words.replace(/\s+off$/i, "")}` : `Get ${words.toLowerCase()}`;
@@ -147,7 +147,7 @@ export function storeFaq({
     const firstOrderWay = liveWays(facts).some((w) => w.q && /first/i.test(w.q));
     if (testedOn && code.discountLabel && !firstOrderWay) {
       faq.push({
-        q: `Is there a ${name} ${codeWords[0].toLowerCase()} code for a first order?`,
+        q: `Does ${name} have a ${codeWords[0].toLowerCase()} code for a first order?`,
         a: `Yes: the code on this page gives ${labelWords(code.discountLabel).toLowerCase()} and works on a first order. We tested it in a new ${name} cart on ${formatDate(testedOn)}.`,
       });
     }
