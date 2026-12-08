@@ -60,7 +60,7 @@ export function Footer() {
           <p>
             We may earn a commission when you shop through our links.{" "}
             <Link href="/disclosure" className="underline underline-offset-2 hover:text-white">
-              Learn more
+              Read our affiliate disclosure
             </Link>
           </p>
         </div>

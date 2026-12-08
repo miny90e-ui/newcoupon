@@ -1,5 +1,6 @@
 import type { ShopperReviews } from "@/config/shopper-reviews";
 import { liveWays, type StoreFacts } from "@/config/store-facts";
+import { formatDate } from "@/lib/utils";
 
 // Search wording for store pages.
 // A store page answers "<store> discount code" (someone ready to buy); its article answers "how to save at <store>"
@@ -70,12 +71,15 @@ export function storeFaq({
   offers,
   reviews,
   facts,
+  testedOn,
 }: {
   name: string;
   intro: string | null;
   offers: Offer[];
   reviews: ShopperReviews | undefined;
   facts?: StoreFacts;
+  /** The day the weekly check last tried this store's codes in its cart, if it did. */
+  testedOn?: Date | null;
 }) {
   const faq: { q: string; a: string }[] = [];
   const top = headlineOffer(offers);
@@ -124,7 +128,7 @@ export function storeFaq({
   if (code) {
     faq.push({
       q: `How often are ${name} codes checked?`,
-      a: `Every week. We fill a cart at ${name}, apply each code and note what it takes off, so the discount shown here is what the code really gives.`,
+      a: `Every week. We fill a cart at ${name}, apply each code and note what it takes off, so the discount shown here is what the code really gives.${testedOn ? ` The last check was on ${formatDate(testedOn)}.` : ""}`,
     });
   }
   return faq;

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
 import { siteUrl } from "@/lib/utils";
-import { listedStoreWhere } from "@/lib/queries";
+import { listedStoreWhere, liveCouponWhere } from "@/lib/queries";
 import { MIN_INDEXED_CATEGORY_STORES } from "@/lib/seo";
 import { STORE_FACTS } from "@/config/store-facts";
 import { GUIDES } from "@/config/savings-guides";
 import { REVIEWS_CHECKED, SHOPPER_REVIEWS } from "@/config/shopper-reviews";
+import { codeTestedOn } from "@/config/code-tests";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [stores, categories] = await Promise.all([
     db.store.findMany({
       where: listedStoreWhere,
-      select: { slug: true, updatedAt: true, coupons: { select: { updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 1 } },
+      select: {
+        slug: true,
+        updatedAt: true,
+        coupons: { where: liveCouponWhere(), select: { updatedAt: true, code: true, discountLabel: true, createdAt: true }, orderBy: { updatedAt: "desc" } },
+      },
     }),
     // A category with too few stores is a thin page (see MIN_INDEXED_CATEGORY_STORES).
     db.category.findMany({ select: { slug: true, _count: { select: { stores: { where: listedStoreWhere } } } } }),
@@ -30,11 +35,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 /**
  * When a store page last really changed: the store row, its newest coupon change, the day its shipping/returns facts
- * were checked, or the weekly ratings check (the page shows that date). Store rows alone were weeks behind the page,
+ * were checked, the weekly code test or the weekly ratings check (the page shows those dates). Store rows alone were weeks behind the page,
  * so Google had no reason to come back after intros, facts and codes changed.
  */
-function storeLastModified(s: { slug: string; updatedAt: Date; coupons: { updatedAt: Date }[] }) {
-  const dates = [s.updatedAt, s.coupons[0]?.updatedAt];
+function storeLastModified(s: {
+  slug: string;
+  updatedAt: Date;
+  coupons: { updatedAt: Date; code: string | null; discountLabel: string | null; createdAt: Date }[];
+}) {
+  const dates = [s.updatedAt, s.coupons[0]?.updatedAt, ...s.coupons.map((c) => codeTestedOn(s.slug, c))];
   const checked = STORE_FACTS[s.slug]?.checked;
   if (checked) dates.push(new Date(`${checked}T12:00:00Z`));
   if (SHOPPER_REVIEWS[s.slug]) dates.push(new Date(`${REVIEWS_CHECKED}T12:00:00Z`));

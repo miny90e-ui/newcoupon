@@ -6,7 +6,18 @@ import { CodePeek } from "./code-peek";
 import { SaveButton } from "./save-button";
 
 /** Wide list item used on store pages. */
-export function CouponRow({ coupon, saved, expired = false }: { coupon: CouponWithStore; saved: boolean; expired?: boolean }) {
+export function CouponRow({
+  coupon,
+  saved,
+  expired = false,
+  testedOn = null,
+}: {
+  coupon: CouponWithStore;
+  saved: boolean;
+  expired?: boolean;
+  /** The day the weekly check last tried this code in the store's cart (see config/code-tests.ts). */
+  testedOn?: Date | null;
+}) {
   const left = daysLeft(coupon.expiresAt);
   const isCode = coupon.type === "CODE" && !!coupon.code;
   return (
@@ -25,7 +36,7 @@ export function CouponRow({ coupon, saved, expired = false }: { coupon: CouponWi
         <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
           {coupon.verified && !expired && (
             <span className="inline-flex items-center gap-1 font-medium text-brand">
-              <BadgeCheck className="size-4" aria-hidden /> Verified
+              <BadgeCheck className="size-4" aria-hidden /> {testedOn ? `Tested ${formatDate(testedOn)}` : "Verified"}
             </span>
           )}
           {coupon.clicks > 0 && (

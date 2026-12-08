@@ -13,13 +13,14 @@ import { storeFaq, storeHeading, storeMeta } from "@/lib/seo";
 import { cn, formatDate, monthYear, siteUrl } from "@/lib/utils";
 import { StoreLogo } from "@/components/store-logo";
 import { CouponRow } from "@/components/coupon-row";
+import { codeTestedOn } from "@/config/code-tests";
 import { CouponReveal } from "@/components/coupon-reveal";
 import { StoreTile } from "@/components/store-tile";
 import { ReviewSummary } from "@/components/shopper-reviews";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ c?: string; type?: string }> };
 
-const offerSelect = { code: true, discountLabel: true, title: true } as const;
+const offerSelect = { code: true, discountLabel: true, title: true, createdAt: true } as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -72,7 +73,9 @@ export default async function StorePage({ params, searchParams }: Props) {
   const reviews = SHOPPER_REVIEWS[store.slug];
   // Ways with a question are answered in the FAQ; the rest get their own section.
   const ways = liveWays(facts).filter((w) => !w.q);
-  const faq = storeFaq({ name: store.name, intro, offers, reviews, facts });
+  // The weekly check's date, shown only when it really tried at least one of this store's live codes.
+  const testedOn = offers.map((o) => codeTestedOn(store.slug, o)).find(Boolean) ?? null;
+  const faq = storeFaq({ name: store.name, intro, offers, reviews, facts, testedOn });
 
   const nCodes = counts.find((x) => x.type === "CODE")?._count ?? 0;
   const nDeals = counts.find((x) => x.type === "DEAL")?._count ?? 0;
@@ -155,7 +158,8 @@ export default async function StorePage({ params, searchParams }: Props) {
         <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">{storeHeading(store.name, offers)}</h1>
           <p className="mt-2 text-muted">
-            {nCodes + nDeals} active offers · Updated {monthYear()}
+            {nCodes + nDeals} active {nCodes + nDeals === 1 ? "offer" : "offers"} ·{" "}
+            {testedOn ? `Codes tested ${formatDate(testedOn)}` : `Updated ${monthYear()}`}
           </p>
 
           <div role="tablist" aria-label="Filter offers" className="mt-6 flex gap-2 overflow-x-auto">
@@ -176,11 +180,15 @@ export default async function StorePage({ params, searchParams }: Props) {
             })}
           </div>
 
+          {/* Not shown: keeps the headings in order (H1, then H2 before the cards' H3 titles). */}
+          <h2 className="sr-only">
+            {store.name} promo codes and deals
+          </h2>
           <div className="mt-5 space-y-4">
             {coupons.length === 0 ? (
               <p className="card p-8 text-center text-muted">No active offers right now. Check back soon.</p>
             ) : (
-              coupons.map((cp) => <CouponRow key={cp.id} coupon={cp} saved={saved.has(cp.id)} />)
+              coupons.map((cp) => <CouponRow key={cp.id} coupon={cp} saved={saved.has(cp.id)} testedOn={codeTestedOn(store.slug, cp)} />)
             )}
           </div>
 
