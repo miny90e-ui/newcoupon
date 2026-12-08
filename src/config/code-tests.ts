@@ -6,8 +6,8 @@
 
 export const CODES_TESTED = "2026-12-06";
 
-/** Store slugs whose codes could not be tested in the last run (the site blocked the test or lists no products). */
-export const CODES_NOT_TESTED: string[] = ["tarkine", "ocoopa"];
+/** Store slugs (as in /stores/<slug>, e.g. "tarkine-athletics") whose codes could not be tested in the last run (the site blocked the test or lists no products). */
+export const CODES_NOT_TESTED: string[] = ["tarkine-athletics", "ocoopa"];
 
 /** Codes added after this moment were not in the sheet when the weekly run read it, so they were not part of it. */
 const RUN_START = new Date(`${CODES_TESTED}T00:00:00+07:00`);
