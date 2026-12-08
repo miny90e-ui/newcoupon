@@ -97,7 +97,7 @@ export function storeMeta({
   const description = hasCode
     ? testedOn
       ? `${name} ${third} code${words ? ` for ${words.toLowerCase()}` : ""}, tested in the store's own cart on ${formatDate(testedOn)} and working on a first order.${also}`
-      : `${lead} at ${name} with this ${third} code, checked against the store's cart.${also}`
+      : `${lead} at ${name} with this ${third} code.${also}`
     : words
       ? `${words} at ${name}, no promo code needed: every ${name} coupon and deal in one place.${also}`
       : `The latest ${name} coupon codes, promo codes and deals, verified by Offers Coupon.${also}`;
@@ -144,7 +144,7 @@ export function storeFaq({
     });
     // "<brand> discount code first order" is among the most common suggestions; the weekly test is a new cart, so a
     // tested code is known to work on a first order. A store's own first-order offer answers it instead (its way's q).
-    const firstOrderWay = liveWays(facts).some((w) => w.q && /first/i.test(w.q));
+    const firstOrderWay = liveWays(facts).some((w) => w.q && /first[- ]order|first purchase|new customer/i.test(w.q));
     if (testedOn && code.discountLabel && !firstOrderWay) {
       faq.push({
         q: `Does ${name} have a ${codeWords[0].toLowerCase()} code for a first order?`,
