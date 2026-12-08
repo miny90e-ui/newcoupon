@@ -1,24 +1,27 @@
 import type { ShopperReviews } from "@/config/shopper-reviews";
 import { liveWays, type StoreFacts } from "@/config/store-facts";
+import { DEFAULT_WORDS, type CodeWord } from "@/config/store-keywords";
 import { formatDate } from "@/lib/utils";
 
 // Search wording for store pages.
 // A store page answers "<store> discount code" (someone ready to buy); its article answers "how to save at <store>"
 // (someone still finding out). Promo code, coupon code and discount code mean the same thing to Google, so one
 // page per store targets all three and the article targets a different question, instead of both chasing one keyword.
-// The title and H1 lead with "Discount Code" because Keyword Planner (US) shows it is what most shoppers type
-// (watchdives 110 a month vs 20 for "promo code", jennibag 90 vs 10, fanttik 70 vs 30); the description and FAQ keep
-// "promo code" and "coupon code" so the page still matches those searches.
+// The title and H1 carry the two wordings shoppers type most for that brand ("FANG NYC Coupon & Discount Code"), the
+// description the third, per config/store-keywords.ts (Google's suggestions and Search Console, 2026-12-08; the
+// user asked for the brands' searched keywords on 2026-12-08). Before that every title led with "Discount Code"
+// alone, from Keyword Planner (US): watchdives 110 a month vs 20 for "promo code", jennibag 90 vs 10.
 
 type Offer = { code: string | null; discountLabel: string | null; title: string };
 
 /** The id of a store's card on /savings-tips. It was the address of the store's article, which now redirects to the store page. */
 export const savingsSlug = (storeSlug: string) => `how-to-save-at-${storeSlug}`;
 
-/** "10% OFF" → "10% Off", "FREE SHIP" → "Free Shipping". */
+/** "10% OFF" → "10% Off", "12%" → "12% Off", "FREE SHIP" → "Free Shipping". */
 export function labelWords(label: string) {
   if (/^free ship/i.test(label)) return "Free Shipping";
-  return label.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  const words = label.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+  return /^(\d+\s*%|\$\d+)$/.test(words.trim()) ? `${words.trim()} Off` : words;
 }
 
 const pct = (l: string) => Number(l.match(/^(\d+)\s*%/)?.[1] ?? 0);
@@ -34,27 +37,70 @@ export function headlineOffer<T extends Offer>(offers: T[]): T | undefined {
 const isFreeShipping = (o: Offer) => /free ship/i.test(`${o.discountLabel} ${o.title}`);
 
 /** "Comenii Discount Code: 10% Off": the store page's keyword and its best discount, used as its H1 and to start its title. */
-export function storeHeading(name: string, offers: Offer[]) {
+export function storeHeading(name: string, offers: Offer[], codeWords: [CodeWord, CodeWord] = DEFAULT_WORDS) {
   const top = headlineOffer(offers);
   const words = top?.discountLabel ? labelWords(top.discountLabel) : null;
-  return words ? `${name} ${offers.some((o) => o.code) ? "Discount Code" : "Coupons"}: ${words}` : `${name} Discount Codes & Coupons`;
+  // A store with no code keeps "Coupons": a title promising a promo code it doesn't have would mislead.
+  const kind = offers.some((o) => o.code) ? `${codeWords[0]} & ${codeWords[1]} Code` : "Coupons";
+  return words ? `${name} ${kind}: ${words}` : `${name} Discount Codes & Coupons`;
 }
 
-/** Title and description for a store page: keyword first, then the discount and the month, like the pages that rank for it. */
-export function storeMeta(name: string, offers: Offer[], month: string) {
+const shortMonth = (d: Date) => new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(d);
+
+/** What else the page answers, in the words people search next to the brand ("reviews", "free shipping", …). */
+function pageTopics(facts: StoreFacts | undefined, reviews: ShopperReviews | undefined) {
+  const topics: string[] = [];
+  if (reviews?.sources.length) topics.push("reviews");
+  if (facts?.shipping) topics.push(/free/i.test(facts.shipping) ? "free shipping" : "shipping");
+  for (const w of liveWays(facts)) if (w.q && topics.length < 3) topics.push(w.title.toLowerCase());
+  if (facts?.returns && topics.length < 3) topics.push("returns");
+  return topics.slice(0, 3);
+}
+
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+/**
+ * Title and description for a store page: the brand and the searched code wordings first, then the discount and the
+ * date, like the pages that rank for it. A code the weekly check tested says so, with the day; the description ends
+ * with the other questions the page answers, in searched words.
+ */
+export function storeMeta({
+  name,
+  offers,
+  codeWords = DEFAULT_WORDS,
+  thirdWord = "Promo",
+  searchName,
+  testedOn,
+  facts,
+  reviews,
+}: {
+  name: string;
+  offers: Offer[];
+  codeWords?: [CodeWord, CodeWord];
+  thirdWord?: CodeWord;
+  /** The brand as people type it (config/store-keywords.ts), for the title */
+  searchName?: string;
+  testedOn?: Date | null;
+  facts?: StoreFacts;
+  reviews?: ShopperReviews;
+}) {
   const top = headlineOffer(offers);
   const hasCode = offers.some((o) => o.code);
-  const n = offers.length;
   const words = top?.discountLabel ? labelWords(top.discountLabel) : null;
-  const title = `${storeHeading(name, offers)} — ${month}`;
-  const count = `${n} verified ${name} ${n === 1 ? "offer" : "offers"}`;
+  const heading = storeHeading(searchName ?? name, offers, codeWords);
+  const title = hasCode && testedOn ? `${heading} (Tested ${shortMonth(testedOn)})` : `${heading} — ${shortMonth(new Date())}`;
+  const topics = pageTopics(facts, reviews);
+  const also = topics.length ? ` Also here: ${name} ${list(topics)}.` : "";
+  const third = thirdWord.toLowerCase();
   // "Save $10 at X", "Get free shipping at X"
   const lead = !words ? "Save" : /\s+off$/i.test(words) ? `Save ${words.replace(/\s+off$/i, "")}` : `Get ${words.toLowerCase()}`;
   const description = hasCode
-    ? `${lead} at ${name} with a promo code we tested in the store's own cart. ${count}: coupon codes, discount codes and deals, checked every week.`
+    ? testedOn
+      ? `${name} ${third} code${words ? ` for ${words.toLowerCase()}` : ""}, tested in the store's own cart on ${formatDate(testedOn)} and working on a first order.${also}`
+      : `${lead} at ${name} with this ${third} code, checked against the store's cart.${also}`
     : words
-      ? `${words} at ${name}, no promo code needed. ${count}, with every ${name} coupon and deal in one place.`
-      : `The latest ${name} coupon codes, promo codes and deals, verified by Offers Coupon.`;
+      ? `${words} at ${name}, no promo code needed: every ${name} coupon and deal in one place.${also}`
+      : `The latest ${name} coupon codes, promo codes and deals, verified by Offers Coupon.${also}`;
   return { title, description };
 }
 
@@ -72,6 +118,7 @@ export function storeFaq({
   reviews,
   facts,
   testedOn,
+  codeWords = DEFAULT_WORDS,
 }: {
   name: string;
   intro: string | null;
@@ -80,6 +127,7 @@ export function storeFaq({
   facts?: StoreFacts;
   /** The day the weekly check last tried this store's codes in its cart, if it did. */
   testedOn?: Date | null;
+  codeWords?: [CodeWord, CodeWord];
 }) {
   const faq: { q: string; a: string }[] = [];
   const top = headlineOffer(offers);
@@ -94,6 +142,15 @@ export function storeFaq({
       q: `How do I use a promo code at ${name}?`,
       a: `Tap Get Code and copy the code. Add what you want to your ${name} cart, paste the code in the discount code box at checkout and tap Apply. The discount shows before you pay.`,
     });
+    // "<brand> discount code first order" is among the most common suggestions; the weekly test is a new cart, so a
+    // tested code is known to work on a first order. A store's own first-order offer answers it instead (its way's q).
+    const firstOrderWay = liveWays(facts).some((w) => w.q && /first/i.test(w.q));
+    if (testedOn && code.discountLabel && !firstOrderWay) {
+      faq.push({
+        q: `Is there a ${name} ${codeWords[0].toLowerCase()} code for a first order?`,
+        a: `Yes: the code on this page gives ${labelWords(code.discountLabel).toLowerCase()} and works on a first order. We tested it in a new ${name} cart on ${formatDate(testedOn)}.`,
+      });
+    }
   } else if (top) {
     faq.push({
       q: `Do I need a promo code for ${name}?`,
@@ -118,7 +175,7 @@ export function storeFaq({
         ? `${s.product} is rated ${rating(s.rating)}/5 from ${s.count.toLocaleString("en-US")} reviews on ${s.site}`
         : `${name} is rated ${rating(s.rating)}/5 from ${s.count.toLocaleString("en-US")} reviews on ${s.site}`
     );
-    faq.push({ q: `How do shoppers rate ${name}?`, a: `${lines.join(", and ")}.${reviews.liked ? ` ${reviews.liked}` : ""}` });
+    faq.push({ q: `What do ${name} reviews say?`, a: `${lines.join(", and ")}.${reviews.liked ? ` ${reviews.liked}` : ""}` });
   }
 
   if (facts?.returns) faq.push({ q: `What is ${name}'s return policy?`, a: facts.returns });

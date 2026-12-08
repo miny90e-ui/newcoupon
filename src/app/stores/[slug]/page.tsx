@@ -14,6 +14,7 @@ import { cn, formatDate, monthYear, siteUrl } from "@/lib/utils";
 import { StoreLogo } from "@/components/store-logo";
 import { CouponRow } from "@/components/coupon-row";
 import { codeTestedOn } from "@/config/code-tests";
+import { searchWords } from "@/config/store-keywords";
 import { CouponReveal } from "@/components/coupon-reveal";
 import { StoreTile } from "@/components/store-tile";
 import { ReviewSummary } from "@/components/shopper-reviews";
@@ -29,7 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     select: { name: true, coupons: { where: liveCouponWhere(), select: offerSelect } },
   });
   if (!store) return {};
-  const { title, description } = storeMeta(store.name, store.coupons, monthYear());
+  const kw = searchWords(slug);
+  const testedOn = store.coupons.map((o) => codeTestedOn(slug, o)).find(Boolean) ?? null;
+  const { title, description } = storeMeta({
+    name: store.name,
+    offers: store.coupons,
+    codeWords: kw.words,
+    thirdWord: kw.third,
+    searchName: kw.name,
+    testedOn,
+    facts: STORE_FACTS[slug],
+    reviews: SHOPPER_REVIEWS[slug],
+  });
   return {
     title,
     description,
@@ -75,7 +87,8 @@ export default async function StorePage({ params, searchParams }: Props) {
   const ways = liveWays(facts).filter((w) => !w.q);
   // The weekly check's date, shown only when it really tried at least one of this store's live codes.
   const testedOn = offers.map((o) => codeTestedOn(store.slug, o)).find(Boolean) ?? null;
-  const faq = storeFaq({ name: store.name, intro, offers, reviews, facts, testedOn });
+  const kw = searchWords(store.slug);
+  const faq = storeFaq({ name: store.name, intro, offers, reviews, facts, testedOn, codeWords: kw.words });
 
   const nCodes = counts.find((x) => x.type === "CODE")?._count ?? 0;
   const nDeals = counts.find((x) => x.type === "DEAL")?._count ?? 0;
@@ -156,7 +169,7 @@ export default async function StorePage({ params, searchParams }: Props) {
         </aside>
 
         <div className="min-w-0">
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">{storeHeading(store.name, offers)}</h1>
+          <h1 className="text-2xl font-extrabold tracking-tight sm:text-4xl">{storeHeading(kw.name ?? store.name, offers, kw.words)}</h1>
           <p className="mt-2 text-muted">
             {nCodes + nDeals} active {nCodes + nDeals === 1 ? "offer" : "offers"} ·{" "}
             {testedOn ? `Codes tested ${formatDate(testedOn)}` : `Updated ${monthYear()}`}
@@ -199,7 +212,7 @@ export default async function StorePage({ params, searchParams }: Props) {
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gold text-ink">
                   <Star className="size-4" aria-hidden />
                 </span>
-                What shoppers say about {store.name}
+                {store.name} reviews: what shoppers say
               </h2>
               <div className="mt-3">
                 <ReviewSummary reviews={reviews} storeWebsite={store.website} />
