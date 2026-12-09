@@ -23,6 +23,8 @@ export const SEARCH_WORDS: Record<string, { words: [CodeWord, CodeWord]; name?: 
   // Suggestions: "lovful nails", "lovful nails coupon", "lovful nails discount code".
   lovful: { words: ["Discount", "Coupon"], name: "Lovful Nails" },
   "maestri-house": { words: ["Coupon", "Promo"] },
+  // Suggestions (2026-12-09): "my cluck hut coupon code" ranks above "… discount code"; Search Console: "cluckin coupon code" (1 click).
+  "my-cluck-hut": { words: ["Coupon", "Discount"] },
   ocoopa: { words: ["Coupon", "Discount"] },
   ododos: { words: ["Coupon", "Discount"] },
   "pj-paul-jones": { words: ["Coupon", "Discount"] },

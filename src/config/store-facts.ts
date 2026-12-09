@@ -101,10 +101,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   drleo: {
-    checked: "2026-11-08",
+    checked: "2026-12-09",
     shipping:
-      "US shipping, Alaska and Hawaii included, is free on orders over $30 and $5 below that. DrLeo ships to the US and Mexico only; orders leave in 1–3 business days and arrive in 5–10.",
-    returns: "You have 30 days after delivery to ask for a return. The buyer pays return shipping unless the item is faulty, damaged or wrong.",
+      "US shipping, Alaska and Hawaii included, is free on orders over $30 and $5 below that. DrLeo ships to the US and Mexico only; orders leave the same or the next business day and take 3–5 business days in transit, by USPS in the US.",
+    returns:
+      "You have 30 days after delivery to ask for a return of an unopened, unused item in its original packaging. For an ordinary return the buyer pays return shipping and the original shipping isn't refunded; DrLeo covers shipping when an item is faulty, damaged or wrong. Refunds go back to the original payment method within 10 business days.",
     ways: [{ title: "Sets and Hot Sale", text: "DrLeo sells skincare sets, and its Hot Sale collection lists marked-down products." }],
   },
   "fang-nyc": {
@@ -236,9 +237,10 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Unused items in their original packaging can be returned within 30 days of purchase, after emailing Mewcats; sale items, custom products and gift cards can't be returned. An order cancelled before it ships is refunded minus a 5% fee.",
   },
   "my-cluck-hut": {
-    checked: "2026-11-08",
+    checked: "2026-12-09",
     shipping: "Shipping is free on orders of $62 or more (merch sent by a third party doesn't count toward it). Orders ship by USPS or UPS in 1–3 business days.",
-    returns: "You have 14 days after receiving an item to ask for a return; it has to be unused and in its original packaging.",
+    returns:
+      "You have 14 days after receiving an item to ask for a return; it has to be unused and in its original packaging. Sale items and gift cards can't be returned.",
     ways: [{ title: "Soap and candle bundles", text: "My Cluck Hut sells bundles of soap bars, candles and bath products." }],
   },
   ocoopa: {
@@ -249,15 +251,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Ocoopa offers a 30-day money-back guarantee for any reason, as long as the item comes back with all its accessories and original packaging; for a return that isn't about quality, the buyer pays shipping. Every product also has a 2-year warranty.",
   },
   ododos: {
-    checked: "2026-11-08",
-    shipping: "US standard shipping (3–5 business days) is free from $49 and $5.90 below that; express shipping (2–3 business days) is free from $129.",
-    returns: "You have 30 days after receiving an item to ask for a return.",
+    checked: "2026-12-09",
+    shipping:
+      "US standard shipping (3–5 business days) is free from $49 and $5.90 below that; express shipping (2–3 business days) is free from $129 and $12.90 below that. Orders take 1–3 days to process, and Ododos ships to the US only.",
+    returns:
+      "You have 30 days after receiving an item to ask for a return; it has to be unworn, with its tags and in its original packaging. The buyer pays return shipping unless the item is defective, and shipping costs aren't refunded.",
     ways: [
       {
         title: "Newsletter coupon",
         q: "Is there an Ododos discount for signing up?",
         text: "Yes: subscribing to the Ododos newsletter gets you a 10% off coupon.",
       },
+      { title: "Account coupon", text: "Registering an account on the Ododos site with your email gets you a coupon code by email for your first purchase." },
+      { title: "Buy 3 or more", text: "Ododos's announcement bar offers 15% off when you buy three or more items, with code 2026S15." },
       { title: "Sale", text: "Ododos keeps a Sale collection of marked-down activewear." },
     ],
   },
