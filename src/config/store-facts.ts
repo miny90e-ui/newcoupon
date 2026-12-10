@@ -65,13 +65,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "atk-gaming-gear": {
-    checked: "2026-11-08",
+    checked: "2026-12-10",
     shipping:
-      "Most orders leave within 1–3 business days. Standard shipping takes 3–16 business days and is sent with taxes and duties covered; DHL Express takes 1–4 business days and costs more.",
-    returns: "Returns can be requested within 7 days of receiving the item, and the buyer pays the return shipping.",
+      "Most orders leave within 1–3 business days, though busy sale periods can stretch that to 15. Standard shipping takes 3–16 business days and is sent with taxes and duties covered; DHL Express takes 1–4 business days and costs more.",
+    returns:
+      "A return can be requested within 7 days of receiving the item, unused and in its original packaging with proof of purchase, and the buyer pays the return shipping. ATK takes returns only for quality problems its support team can't fix; sale items and gift cards can't be returned.",
     ways: [
+      {
+        title: "Christmas Specials",
+        text: "From December 9 to 31 (Pacific time), ATK's Christmas Specials page lists discounts of up to 50%, free shipping on orders of $50 or more and double reward points.",
+        until: "2026-12-31",
+      },
       { title: "Gear Perks", text: "Items in ATK's Gear Perks collection come with discounts that apply by themselves at checkout." },
-      { title: "ATK Rewards", text: "ATK runs its own rewards program, ATK Rewards." },
+      { title: "ATK Rewards", text: "ATK Rewards gives points for shopping and other actions; points can be swapped for a reward code, such as one for a free gift added to an order." },
     ],
   },
   comenii: {
@@ -140,6 +146,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
       { title: "Sale page", text: "Godiva's Secret keeps a Sale page of marked-down items." },
     ],
+  },
+  "griffy-s-organics": {
+    checked: "2026-12-10",
+    returns:
+      "Because the juices are raw, a return has to be requested within 2 days of delivery, by email, before anything is sent back. Perishable items such as raw juice, sea moss and wellness shots, sale items and gift cards can't be returned; if an order arrives damaged or wrong, keep it cold and contact Griffy's right away. Approved refunds go back to the original payment method within 10 business days.",
+    ways: [{ title: "Subscribe & Save", text: "Griffy's takes 15% off products ordered on a repeat Subscribe & Save delivery." }],
   },
   "im-peccable-chicken": {
     checked: "2026-11-20",
@@ -341,6 +353,14 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Clearance wigs", text: "The clearance section has wigs and crochet hair at reduced prices." },
       { title: "3-bundle deals", text: "Supreme Hair & Beauty sells hair bundles as 3-bundle deals." },
     ],
+  },
+  tabasquishy: {
+    checked: "2026-12-10",
+    shipping:
+      "US orders over $59 ship free; smaller orders pay $6.99. Orders are processed in 2–3 business days and take about 8–14 business days to arrive in the US; TabaSquishy warns of 1–2 extra days from November 28 to December 18. It also ships to Canada, the UK, much of Europe and Asia, with free shipping over a set amount in each.",
+    returns:
+      "A return can be requested within 30 days of delivery by emailing TabaSquishy first; keep the package and seal unopened. If the mistake or defect is TabaSquishy's, the refund is full, return shipping included; after a change of mind, the buyer pays the return shipping. Quality problems must be reported with photos within 5 business days of delivery.",
+    ways: [{ title: "Newsletter", text: "TabaSquishy sends its seasonal discounts and promotions to newsletter subscribers." }],
   },
   "tarkine-athletics": {
     checked: "2026-11-20",

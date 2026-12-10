@@ -34,6 +34,10 @@ export const SEARCH_WORDS: Record<string, { words: [CodeWord, CodeWord]; name?: 
   drleo: { words: ["Discount", "Promo"] },
   // "zuma nutrition promo code" is the only code search in the top suggestions; Search Console: "… discount code".
   "zuma-nutrition": { words: ["Promo", "Discount"] },
+  // Suggestions (2026-12-10): "griffys coupon code"; nothing for "griffys discount" or "griffys promo".
+  "griffy-s-organics": { words: ["Coupon", "Discount"] },
+  // Suggestions (2026-12-10): "tabasquishy promo code" ranks above "tabasquishy discount" under "tabasquishy ".
+  tabasquishy: { words: ["Promo", "Discount"] },
 };
 
 const ALL: CodeWord[] = ["Discount", "Coupon", "Promo"];

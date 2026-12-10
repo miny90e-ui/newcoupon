@@ -23,6 +23,8 @@ export const STORE_INTROS: Record<string, string> = {
     "FANG NYC is a gender-expansive fashion label built around statement knitwear: knit tops, dresses and skirts, plus denim, leather jackets and coats, and jewelry.",
   "godiva-s-secret":
     "Godiva's Secret sells ready-to-wear wigs and the care to go with them: root touch-up, shine reducer, hold spray, shampoo and conditioner made for wigs.",
+  "griffy-s-organics":
+    "Griffy's Organics is a New Jersey juice bar selling raw cold-pressed juices and juice cleanses, sea moss gels, wellness shots, plus supplements like electrolytes, lion's mane tincture and plant protein.",
   "im-peccable-chicken":
     "Im'peccable Chicken, seen on Shark Tank, sells cooked, ready-to-eat chicken breast packs in Teriyaki, Orange Habanero and Pepper flavors, shipped cold in boxes of 16 to 48 packs.",
   imagix:
@@ -63,6 +65,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Spinefitter by SISSEL makes the Spinefitter, a roller for working on the back, neck and shoulders, in regular and Mini sizes, plus a trigger point tool and online video workout courses.",
   "supreme-hair-and-beauty":
     "Supreme Hair & Beauty sells wigs, hair care and beauty supplies, from Carotone brightening cream to hair growth oil and semi-permanent hair color.",
+  tabasquishy:
+    "TabaSquishy makes soft squishy fidget toys shaped like cakes, animals and seasonal characters, plus blind boxes, mystery bags, Christmas gift boxes and DIY squishy kits.",
   "tarkine-athletics":
     "Tarkine is an Australian running brand making road, trail and casual running shoes with recycled materials, plus running tees, singlets, shorts, caps, socks and sunglasses.",
   trivita:
