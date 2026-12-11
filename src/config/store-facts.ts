@@ -81,11 +81,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   comenii: {
-    checked: "2026-11-08",
+    checked: "2026-12-11",
     shipping:
-      "Shipping to the US and Canada is $5 and free on orders over $50 (UK: free over £50, Australia: free over $80). Orders leave the warehouse in 1–2 days and arrive in 6–12 working days.",
+      "Shipping to the US and Canada is $5 and free on orders over $50 (UK: free over £50, Australia: free over $80, Ireland: free over €48). Orders leave the warehouse in 1–2 days and arrive in 6–12 working days.",
     returns:
-      "Unworn, unwashed items with their tags can be returned within 30 days of purchase, after asking Comenii's customer service. The buyer pays return shipping unless the item is faulty.",
+      "Unworn, unwashed items with their tags and packaging can be returned within 30 days of purchase, after asking Comenii's customer service for approval. The buyer pays return shipping unless the item is faulty or wrong, and the refund reaches the original payment method in about 5–7 business days.",
     ways: [
       {
         title: "Student discount",
@@ -94,7 +94,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
       {
         title: "Comenii Rewards",
-        text: "Members get 200 points for joining, 5 points per $1 spent and 200 points on their birthday, and trade points for discount coupons.",
+        text: "Members get 200 points for joining, 5 points per $1 spent, 200 points on their birthday and extra points for a review with a photo or video, and trade points for discount coupons. A friend you refer gets a discount too.",
       },
     ],
   },
@@ -130,10 +130,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "godiva-s-secret": {
-    checked: "2026-11-08",
+    checked: "2026-12-11",
     shipping:
-      "US orders over $99 (after discounts) can ship free by USPS Priority Mail. Godiva's Secret also ships to Canada and abroad by USPS or DHL Express.",
-    returns: "Items can be returned within 20 days of the day they shipped, and the full amount paid comes back as store credit.",
+      "US orders over $99 (after discounts) can ship free by USPS Priority Mail. In-stock orders ship within 2–5 business days, in a plain package labelled Godiva's Secret. It also ships to Canada and abroad by USPS or DHL Express, but not to the EU, Brazil or Mexico.",
+    returns:
+      "Unworn items in their original packaging with tags can be returned within 20 days of the day they shipped. You choose store credit for the full amount paid, or a refund minus a $10 restocking fee; US return labels cost $9.95.",
     ways: [
       {
         title: "Birthday code",
@@ -165,10 +166,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   imagix: {
-    checked: "2026-11-08",
-    shipping: "Orders are processed within 1–3 business days, Monday to Friday.",
+    checked: "2026-12-11",
+    shipping:
+      "Imagix ships to all 50 US states. Orders are processed within 1–3 business days, Monday to Friday, and standard delivery takes about 3–7 business days; faster options are offered at checkout.",
     returns:
-      "Orders from myimagix.com can be returned within 30 days of delivery, refunded to the original payment method; the buyer pays return shipping unless the item is faulty or wrong.",
+      "Orders from myimagix.com can be returned like new, with all packaging and parts, within 30 days of delivery; bundles go back whole. The refund reaches the original payment method 5–10 business days after the return arrives; the buyer pays return shipping unless the item is faulty or wrong.",
   },
   "intense-oud": {
     checked: "2026-11-20",
