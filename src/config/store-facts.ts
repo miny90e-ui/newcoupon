@@ -227,11 +227,16 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Products bought on maestrihouse.com can be returned within 30 days of delivery, in their original condition and packaging; the buyer pays return shipping unless there's a quality problem. Every Maestri House product has a 1-year warranty.",
   },
   "matcha-sunday": {
-    checked: "2026-11-08",
-    shipping: "Shipping is free on orders over $50.",
-    returns: "Matcha and other food are final sale. Accessories and teaware can be returned within 14 days of delivery.",
+    checked: "2026-12-12",
+    shipping:
+      "Shipping is free on orders over $50 and on matcha subscriptions; other orders pay the rate shown at checkout. Matcha Sunday says its free-shipping offers can change without notice.",
+    returns:
+      "Matcha and other food are final sale. Unused accessories and teaware can be returned within 14 days of delivery with tags, original packaging and proof of purchase; email Matcha Sunday for the return address, and the buyer pays return shipping. Approved refunds go back to the original payment method within 10 business days.",
     ways: [
-      { title: "Subscribe and save", text: "Matcha subscriptions renew at 5% off and can be skipped or cancelled at any time." },
+      {
+        title: "Subscribe and save",
+        text: "On the 50g ceremonial matcha, a subscription takes 7.5%, 12.5% or 25% off the first order (1-, 2- or 4-month plan), ships free and brings a bamboo scoop and sifter with the first box. Renewals are 5% off, and you can pause or cancel at any time.",
+      },
       { title: "Sets and bundles", text: "Matcha Sunday also sells matcha kits, sets and powder bundles." },
     ],
   },
@@ -331,13 +336,14 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "sodapup-true-dogs-llc": {
-    checked: "2026-11-08",
+    checked: "2026-12-12",
     shipping:
-      "Standard shipping is free on orders of $40 or more (after discounts) in the continental US. Orders to Alaska, Hawaii and other countries pay shipping.",
-    returns: "Eligible items can be returned within 30 days of purchase; the original shipping charge isn't refunded.",
+      "Standard shipping is free on orders of $40 or more (after discounts, before tax) in the continental US; orders to Alaska, Hawaii and other countries pay shipping. Most orders leave the Colorado warehouse in 1–2 business days, a little longer at peak times.",
+    returns:
+      "Unused items in their original packaging can be returned within 30 days of purchase; sale and clearance items, gift cards and toys a pet has used can't. The buyer pays return shipping unless the item was faulty or wrong, and the original shipping charge isn't refunded. Refunds take 5–10 business days to show.",
     ways: [
-      { title: "Bundles", text: "SodaPup has a discounted bundles collection; the lick mat bundle was 3 for the price of 1 when we checked." },
-      { title: "Cosmetic seconds", text: "Toys with small cosmetic flaws are sold for less in the Cosmetic Seconds & Clearance collection." },
+      { title: "Bundles", text: "SodaPup sells 2- and 3-pack bundles of its toys and lick mats; the unpackaged lick mat bundle was 3 for the price of 1 when we checked." },
+      { title: "Cosmetic seconds", text: "Toys with small cosmetic flaws are sold for less in the Cosmetic Seconds & Clearance collection, including bulk packs for daycares and kennels." },
     ],
   },
   "spinefitter-by-sissel": {
@@ -348,12 +354,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Spinefitter is sold by SISSEL in Germany. You can withdraw from a purchase within 14 days of receiving it without giving a reason, and SISSEL refunds the payment, including standard delivery.",
   },
   "supreme-hair-and-beauty": {
-    checked: "2026-11-08",
-    shipping: "Supreme Hair & Beauty ships across the US and abroad; international buyers may owe customs duties and taxes.",
-    returns: "Returns have to be started within 14 days of receiving the order, and items must come back in the condition they arrived.",
+    checked: "2026-12-12",
+    shipping:
+      "US orders over $95 ship free by standard shipping. Weekend and holiday orders start processing the next business day, and international buyers pay any customs duties and import taxes. Shipping charges aren't refunded.",
+    returns:
+      "Returns have to be started within 14 days of receiving the order, for items that are unused, unopened and in their original packaging, and approved returns lose a 25% restocking fee. Clearance wigs, skincare, opened cosmetics and worn wigs or hair are final sale. A damaged or defective item must be reported within 7 days, with photos.",
     ways: [
-      { title: "Clearance wigs", text: "The clearance section has wigs and crochet hair at reduced prices." },
+      { title: "Clearance wigs", text: "The clearance section has wigs and crochet hair at reduced prices; clearance items are final sale." },
       { title: "3-bundle deals", text: "Supreme Hair & Beauty sells hair bundles as 3-bundle deals." },
+      { title: "Dollar deals", text: "Supreme Hair & Beauty has Dollar Deals ($5 or less) and $10 and Under collections." },
     ],
   },
   tabasquishy: {
