@@ -307,6 +307,13 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Wellness Pack", text: "Passion 4 Health also sells its products together as the Wellness Pack bundle." },
     ],
   },
+  pelsbarn: {
+    checked: "2026-12-13",
+    shipping:
+      "Pelsbarn ships worldwide from several warehouses, and orders are usually sent within 1–3 business days with a tracking code. Standard delivery takes about 8–12 business days to the Netherlands and Belgium and 8–14 to the US and the rest of Europe; express takes about 4–8. Orders can't be changed or cancelled once placed.",
+    returns:
+      "You have 14 days after receiving the whole order to cancel, then another 14 days to send it back, unused and in its original packaging. Pelsbarn refunds the order amount including the original shipping within 5 business days; the buyer pays the return postage.",
+  },
   "pj-paul-jones": {
     checked: "2026-11-22",
     shipping:
@@ -317,6 +324,16 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Buy 2, save on the second", text: "When we checked on November 22, PJ Paul Jones' banner offered 30% off the second item when you buy two." },
       { title: "Clearance", text: "PJ Paul Jones keeps a Clearance collection of marked-down styles." },
       { title: "Bulk orders", text: "For corporate and bulk orders, PJ Paul Jones offers wholesale pricing that rises with quantity; email the store with the number you need." },
+    ],
+  },
+  "premium-cocoa-powder-suppliers": {
+    checked: "2026-12-13",
+    shipping:
+      "Santa Barbara Chocolate ships only within the US, by FedEx and not to P.O. boxes. Orders of $75 or more ship free; smaller orders pay a $12.99 flat rate. In hot weather, orders go out with ice and insulation at no charge.",
+    returns:
+      "Retail orders under 50 pounds have a 120-day satisfaction guarantee: email support within 120 days of delivery to ask for a return, replacement or refund. Wrong, damaged or melted items get a prepaid FedEx label; if you just don't like the taste, you can still return it but pay the shipping. Opening a pack to taste it doesn't rule out a return.",
+    ways: [
+      { title: "Bulk sizes", text: "Santa Barbara Chocolate sells its chocolate and cocoa in bulk sizes on its Wholesale Bulk Chocolate page." },
     ],
   },
   skymd: {

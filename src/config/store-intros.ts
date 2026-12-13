@@ -55,8 +55,12 @@ export const STORE_INTROS: Record<string, string> = {
     "TYMO makes heated hair styling tools: hot air brushes, straightening brushes, flat irons, curling irons, cordless curlers and hair dryers, plus hair care like heat protectant spray, hair oil and shampoo powder, and brushes and clips.",
   "passion-4-health":
     "Passion 4 Health makes liquid vitamins: a daily liquid multivitamin and minerals, a hair, skin and nails formula, an eye care formula and a D3, K2 and Omega-3 blend, also sold together as the Wellness Pack.",
+  pelsbarn:
+    "Pelsbarn makes dog beds: fluffy, orthopedic and luxury beds, car seat beds and sofa and back-seat protectors, plus dog blankets, matching loungewear for owner and dog, harness sets, slow-feeder bowls and paw care.",
   "pj-paul-jones":
     "PJ Paul Jones sells menswear: blazers and suit coats, knitted polo shirts, cardigans and pullover sweaters, plus casual and dress shirts, suit vests, a few pants and leather dress shoes.",
+  "premium-cocoa-powder-suppliers":
+    "Santa Barbara Chocolate sells chocolate and cocoa for baking: dark, milk and white chocolate couverture and chips, vegan chocolate, dark and high-flavanol cocoa powder, and bulk sizes for bakeries and chocolatiers.",
   skymd:
     "SkyMD makes electrolyte drink mixes in four formulas, Daily Hydration, Hydration + Energy, Hydration + Creatine and Hydration + Immunity, plus bottles, tumblers and hats.",
   "sodapup-true-dogs-llc":

@@ -38,6 +38,8 @@ export const SEARCH_WORDS: Record<string, { words: [CodeWord, CodeWord]; name?: 
   "griffy-s-organics": { words: ["Coupon", "Discount"] },
   // Suggestions (2026-12-10): "tabasquishy promo code" ranks above "tabasquishy discount" under "tabasquishy ".
   tabasquishy: { words: ["Promo", "Discount"] },
+  // Suggestions (2026-12-13): "santa barbara chocolate coupon code" and "… coupon" under the brand; "… promo code" and "… promo" vs only "… discount code".
+  "premium-cocoa-powder-suppliers": { words: ["Coupon", "Promo"] },
 };
 
 const ALL: CodeWord[] = ["Discount", "Coupon", "Promo"];
