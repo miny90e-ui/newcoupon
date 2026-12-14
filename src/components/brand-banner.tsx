@@ -9,6 +9,11 @@ import { StoreLogo } from "./store-logo";
 // Stock photo per category, only for a brand whose shop photos can't be read (free Unsplash licence), 1120px wide.
 const PHOTOS = new Set(["beauty", "fashion", "electronics", "travel", "home-garden", "food-dining", "sports-outdoors", "health-wellness"]);
 
+/** Smaller copies of a Shopify photo for phones, from its "?width=1100" address; none for other addresses. */
+function widths(src?: string) {
+  return src?.endsWith("?width=1100") ? [360, 540, 800, 1100].map((w) => `${src.slice(0, -4)}${w} ${w}w`).join(", ") : undefined;
+}
+
 /** One home page banner for a top brand: its own product photos, logo, its most-used offer and Get Code. */
 export function BrandBanner({ brand, rank, eager }: { brand: TopBrand; rank: number; eager?: boolean }) {
   const { coupon } = brand;
@@ -24,10 +29,13 @@ export function BrandBanner({ brand, rank, eager }: { brand: TopBrand; rank: num
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={showcase?.backdrop ?? photo}
+          srcSet={widths(showcase?.backdrop)}
+          sizes="50vw"
           alt=""
           width={1120}
           height={720}
           loading={eager ? "eager" : "lazy"}
+          fetchPriority={rank === 1 ? "high" : undefined}
           className={cn(
             "size-full object-cover transition-transform duration-[3600ms] ease-out motion-safe:group-data-[current=true]:scale-110",
             showcase && "blur-[2px]"

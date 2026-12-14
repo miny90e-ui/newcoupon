@@ -38,12 +38,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "6am-nutrition": {
-    checked: "2026-11-16",
+    checked: "2026-12-14",
     shipping:
-      "Shipping is free on orders of $55 or more (after discounts); smaller orders pay the USPS Priority rate shown at checkout. Orders ship by the next business day and can take 7–10 days to arrive.",
+      "6AM Run's shipping policy says every order ships free by USPS Priority, though its refund page still mentions a $40 minimum after discounts, so check the shipping line at checkout. Orders can take 3–10 business days to arrive.",
     returns:
-      "6AM Run's money-back guarantee: take a product daily for at least two weeks, and if it doesn't work for you, contact 6AM Run within 30 days of the order date for a refund plus a $10 gift card, without sending anything back.",
-    ways: [{ title: "Build a bundle", text: "6AM Run's Build a Bundle page lets you pack several of its products together to save." }],
+      "6AM Run's money-back guarantee: take a product daily for at least two weeks, and if it doesn't work for you, contact 6AM Run within 30 days of the order date for a refund plus a $10 gift card, without sending anything back. The refund usually shows within 3–10 business days, and damaged or wrong items are replaced.",
+    ways: [
+      { title: "Build a bundle", text: "Picking 3 to 5 formulas on 6AM Run's bundle page takes 35% off; there are ready-made sets of three at the same saving." },
+      { title: "Reward points", text: "6AM Run's free rewards program gives points for every dollar spent, which can be redeemed for a discount on a later order." },
+    ],
   },
   "all-naturell-healing": {
     checked: "2026-11-20",
@@ -201,11 +204,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "litlookz-studio": {
-    checked: "2026-11-16",
+    checked: "2026-12-14",
     shipping:
-      "Shipping costs $4.90 and is free on orders over $65. Delivery takes 3–8 business days to the US and Canada and 3–11 to the UK and Europe.",
+      "Shipping costs $4.90 and is free on orders over $65. Delivery takes 3–8 business days to the US and Canada, 3–11 to the UK and Europe, 6–11 to Australia and 8–18 elsewhere. Orders ship from China, the US or Germany, so one order can arrive in more than one package.",
     returns:
-      "Unworn items with their tags, in the original packaging, can be returned within 30 days of the order date; email Litlookz Studio first and it sends a return label. Damaged or faulty items can be returned free.",
+      "Unworn items with their tags, in the original packaging, can be returned within 30 days of the order date; email Litlookz Studio first and it sends a return label. Damaged or faulty items can be returned free within 30 days of purchase, with a photo of the problem, or exchanged.",
     ways: [{ title: "Sale and price picks", text: "Litlookz Studio has a Sale section and lets you shop by price, from $20 & Under to $40 & Under." }],
   },
   lovful: {
@@ -337,16 +340,16 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   skymd: {
-    checked: "2026-11-16",
+    checked: "2026-12-14",
     shipping:
       "SkyMD ships within the US only, from Wisconsin. Orders over $35 ship free; below that, UPS standard shipping (3–5 business days) is $5.95 and USPS Priority (1–3 business days) is $14.95.",
     returns:
-      "Anything bought on tryskymd.com can be returned within 30 days of purchase for a refund or store credit, and a flavor can be swapped for another of equal value.",
+      "SkyMD's refund policy allows returns within 90 days of purchase for a refund or store credit, though its FAQ page still says 30 days. Only items bought on tryskymd.com qualify, and a flavor can be swapped for another of equal value that is in stock.",
     ways: [
       {
         title: "Military and first responder discount",
         q: "Does SkyMD have a military or first responder discount?",
-        text: "Yes: current and former US military, their spouses and dependents, and first responders get 30% off after verifying with GovX ID.",
+        text: "Yes: current and former US military, their spouses and dependents, and first responders get 30% off after verifying with GovX ID, which gives a single-use code (one per day at most).",
       },
       { title: "Subscribe and save", text: "A subscription takes 20% off every recurring order and ships free; deliveries can be swapped, paused or cancelled." },
       { title: "SkyMD Rewards", text: "Members get 50 points for signing up and earn points on every order, redeemable for discounts at checkout." },
