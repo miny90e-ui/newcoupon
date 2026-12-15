@@ -33,6 +33,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Intense Oud sells Arabian and niche perfumes, oud attars and concentrated fragrance oils from houses like Rasasi, Swiss Arabian, Khadlaj, Ard Al Zaafaran and Paris Corner, plus perfume bundles.",
   jennibag:
     "JenniBag makes travel bags that fit under an airline seat as a personal item, plus backpacks, cosmetic bags and a vacuum kit for packing more in less space.",
+  knork:
+    "KNORK makes forged stainless steel flatware with a fork that cuts, sold as flatware sets, open stock pieces, serving sets, titanium-coated colored lines and eco party and travel sets.",
   "litlookz-studio":
     "Litlookz Studio sells aesthetic clothing in styles like Y2K, coquette, grunge, goth and acubi: tops, corsets, dresses, skirts and sweaters, plus bags, shoes and phone cases.",
   lovful:
@@ -53,6 +55,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Ododos makes activewear: high-waisted yoga leggings and capris with pockets, soft loungewear, and performance tees and tanks for men and women.",
   "official-tymo-beauty":
     "TYMO makes heated hair styling tools: hot air brushes, straightening brushes, flat irons, curling irons, cordless curlers and hair dryers, plus hair care like heat protectant spray, hair oil and shampoo powder, and brushes and clips.",
+  outdoormaster:
+    "OutdoorMaster makes outdoor gear for snow, water and cycling, such as ski goggles and MIPS ski helmets, electric SUP pumps, bike helmets, sport sunglasses and merino wool ski socks and base layers.",
   "passion-4-health":
     "Passion 4 Health makes liquid vitamins: a daily liquid multivitamin and minerals, a hair, skin and nails formula, an eye care formula and a D3, K2 and Omega-3 blend, also sold together as the Wellness Pack.",
   pelsbarn:
@@ -61,6 +65,8 @@ export const STORE_INTROS: Record<string, string> = {
     "PJ Paul Jones sells menswear: blazers and suit coats, knitted polo shirts, cardigans and pullover sweaters, plus casual and dress shirts, suit vests, a few pants and leather dress shoes.",
   "premium-cocoa-powder-suppliers":
     "Santa Barbara Chocolate sells chocolate and cocoa for baking: dark, milk and white chocolate couverture and chips, vegan chocolate, dark and high-flavanol cocoa powder, and bulk sizes for bakeries and chocolatiers.",
+  rockbros:
+    "ROCKBROS makes cycling gear, including bike lights, handlebar and frame bags, helmets, photochromic and polarized cycling glasses, gloves, jerseys and base layers, pedals, tools and folding bikes.",
   skymd:
     "SkyMD makes electrolyte drink mixes in four formulas, Daily Hydration, Hydration + Energy, Hydration + Creatine and Hydration + Immunity, plus bottles, tumblers and hats.",
   "sodapup-true-dogs-llc":

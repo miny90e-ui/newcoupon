@@ -203,6 +203,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
     ],
   },
+  knork: {
+    checked: "2026-12-15",
+    shipping: "KNORK's site offers free shipping on orders over $100.",
+    returns:
+      "Unused items in their original packaging can be returned within 30 days of delivery for a refund or exchange, with proof of purchase. Report a faulty or damaged piece within 48 hours and KNORK replaces it free with a prepaid label; otherwise the buyer pays return shipping, and swapping for a different product gives store credit.",
+  },
   "litlookz-studio": {
     checked: "2026-12-14",
     shipping:
@@ -301,6 +307,28 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Free gift on bigger orders", text: "When we checked on November 25, TYMO's banner offered a free mystery box on orders of $130 or more." },
     ],
   },
+  outdoormaster: {
+    checked: "2026-12-15",
+    shipping:
+      "OutdoorMaster's shipping policy says every order ships free, worldwide, and the expected delivery time shows at checkout. A tracking link is emailed once the order ships.",
+    returns:
+      "Unused items in their original packaging can be returned or exchanged within 30 days of delivery; email OutdoorMaster first for the return address. Final-sale items can only be returned for a quality problem, the buyer pays return postage for non-quality reasons, and refunds take about 3–5 days to process.",
+    ways: [
+      {
+        title: "Reward points",
+        text: "OutdoorMaster's free membership gives points for signing up, for every dollar spent, for reviews and on your birthday, which turn into $5–$20 coupons or free gear.",
+      },
+      {
+        title: "PRO membership",
+        text: "OutdoorMaster's paid PRO membership ($29.90 a year) takes 25% off eligible full-price products and adds a birthday gift and an extra 180 days of warranty.",
+      },
+      {
+        title: "Helmet crash replacement",
+        text: "If an OutdoorMaster helmet is damaged in a crash within two years of purchase, the original owner can get 20% off a replacement, up to two a year.",
+      },
+      { title: "Bundles", text: "OutdoorMaster runs bundle sales that pair its snow goggles with a ski helmet." },
+    ],
+  },
   "passion-4-health": {
     checked: "2026-11-08",
     shipping: "Orders take 2–3 business days to process. International buyers pay any customs and duties.",
@@ -337,6 +365,20 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Retail orders under 50 pounds have a 120-day satisfaction guarantee: email support within 120 days of delivery to ask for a return, replacement or refund. Wrong, damaged or melted items get a prepaid FedEx label; if you just don't like the taste, you can still return it but pay the shipping. Opening a pack to taste it doesn't rule out a return.",
     ways: [
       { title: "Bulk sizes", text: "Santa Barbara Chocolate sells its chocolate and cocoa in bulk sizes on its Wholesale Bulk Chocolate page." },
+    ],
+  },
+  rockbros: {
+    checked: "2026-12-15",
+    shipping:
+      "ROCKBROS's US store ships to the contiguous United States only (not Alaska, Hawaii or Puerto Rico). Orders of $50 or more ship free; smaller orders cost $5.99. Most orders leave within a business day and arrive in 3–4 business days, while bikes ship separately for a fee.",
+    returns:
+      "Ask ROCKBROS for a return authorization within 30 days of receiving your item; it must be unused, with tags and packaging. Sale and clearance items are final. ROCKBROS pays return shipping for wrong, damaged or faulty items (report them within 72 hours), otherwise the buyer does. Products also carry a 2-year warranty against manufacturing defects.",
+    ways: [
+      {
+        title: "Military and first responder discount",
+        text: "Active and retired military, their families and first responders who verify with GovX ID get a single-use 20% off code for one-time purchases.",
+        q: "Does ROCKBROS have a military discount?",
+      },
     ],
   },
   skymd: {
