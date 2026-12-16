@@ -48,6 +48,23 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Reward points", text: "6AM Run's free rewards program gives points for every dollar spent, which can be redeemed for a discount on a later order." },
     ],
   },
+  "7artisans": {
+    checked: "2026-12-16",
+    shipping:
+      "7Artisans ships to most countries, free on orders of $150 or more. Orders to the US, the EU and Brazil leave from local warehouses in those regions when the item is in stock, with duties and taxes already in the price; other orders ship from China and the buyer pays any import fees. Orders leave within 48 hours, and the delivery estimate is shown at checkout.",
+    returns:
+      "7Artisans takes return or exchange requests within 14 days of delivery for unused items in their original packaging, with proof of purchase; email the store before sending anything back. After a change of mind the buyer pays return shipping, which comes off the refund; damaged or wrong items go back at no cost. Exchanges are only for defective or damaged items, and cancelling an order before it ships carries a 5% fee.",
+    ways: [
+      {
+        title: "Sign-up saving",
+        text: "The store's announcement bar offers $5 off for joining, with a code shown in the bar.",
+      },
+      {
+        title: "Used lenses",
+        text: "7Artisans also sells used copies of some of its lenses in its own store, next to the new ones.",
+      },
+    ],
+  },
   "all-naturell-healing": {
     checked: "2026-11-20",
     shipping:
@@ -208,6 +225,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     shipping: "KNORK's site offers free shipping on orders over $100.",
     returns:
       "Unused items in their original packaging can be returned within 30 days of delivery for a refund or exchange, with proof of purchase. Report a faulty or damaged piece within 48 hours and KNORK replaces it free with a prepaid label; otherwise the buyer pays return shipping, and swapping for a different product gives store credit.",
+  },
+  lensmart: {
+    checked: "2026-12-16",
+    shipping:
+      "Lensmart ships worldwide, and orders over $69 ship free (remote areas excluded). Glasses take 3–10 business days to make, then shipping to the contiguous US costs $6.95 standard (10–16 business days), $9.95 expedited (7–12) or $29.95 by DHL Express (3–5).",
+    returns:
+      "Lensmart covers clear defects in material and workmanship with a 365-day warranty and a one-time replacement. For other reasons, glasses can come back within 30 days of delivery with the frame, packaging and extras intact, for a partial refund: 70% of the lens price and all of the frame price within 15 days, 50% and 80% from day 16 to 30. The buyer pays the shipping both ways, and glasses bought on special sale cannot be returned.",
+    ways: [
+      {
+        title: "Shopping points",
+        text: "Orders earn Lensmart shopping points, which the site's points shop lets you spend; points from an order are taken back if you return it.",
+      },
+    ],
   },
   "litlookz-studio": {
     checked: "2026-12-14",
@@ -378,6 +408,24 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         title: "Military and first responder discount",
         text: "Active and retired military, their families and first responders who verify with GovX ID get a single-use 20% off code for one-time purchases.",
         q: "Does ROCKBROS have a military discount?",
+      },
+    ],
+  },
+  simpletics: {
+    checked: "2026-12-16",
+    shipping:
+      "Simpletics ships from Florida. US orders of $35 or more and all subscription orders ship free; smaller US orders cost $5.99. International orders cost $9.99 under $60 and ship free above it. Orders leave in 1–3 business days and reach the contiguous US in 2–5 business days after that.",
+    returns:
+      "Simpletics gives a 30-day money-back guarantee from delivery, even on opened and used products and without the packaging: email the store with your order number. Most refunds need nothing sent back, and when a return is needed the label is free. Damaged, leaking or wrong items are replaced free if reported with a photo within 30 days. Gift cards and free gifts are not refundable.",
+    ways: [
+      {
+        title: "Christmas sale",
+        text: "Simpletics' Christmas sale takes up to 20% off its styling kits until December 31, 11:59pm ET.",
+        until: "2026-12-31",
+      },
+      {
+        title: "Kits and subscriptions",
+        text: "Styling kits bundle two or three products, such as salt spray with hair clay or curl mousse, and subscriptions ship free in the US and can be skipped, changed or cancelled at any time.",
       },
     ],
   },

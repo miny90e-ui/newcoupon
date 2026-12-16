@@ -7,6 +7,8 @@ export const STORE_INTROS: Record<string, string> = {
     "28 Pilates (Twenty8) makes an at-home Pilates reformer, sold on its own or with its 28-day challenge or 90-day bootcamp classes, plus reformer extras like a stability mat and foot straps.",
   "6am-nutrition":
     "6AM Run makes supplements for runners, such as Marathon energy powder and gummies, HydraBlast hydration mix, Heel Strike collagen and Super Greens, plus running tees, singlets and hoodies.",
+  "7artisans":
+    "7Artisans makes camera lenses for mirrorless and Leica M cameras, from autofocus primes and manual-focus fisheye and macro lenses to full-frame cine lens sets, plus lens adapters, filters, camera bags and used lenses.",
   "all-naturell-healing":
     "All Naturell Healing sells organic and wildcrafted loose herbs such as yarrow, eyebright and blessed thistle, plus herbal capsules and bundles, salves and alkaline vegan cookbooks.",
   "americas-favorite-toffee":
@@ -35,6 +37,8 @@ export const STORE_INTROS: Record<string, string> = {
     "JenniBag makes travel bags that fit under an airline seat as a personal item, plus backpacks, cosmetic bags and a vacuum kit for packing more in less space.",
   knork:
     "KNORK makes forged stainless steel flatware with a fork that cuts, sold as flatware sets, open stock pieces, serving sets, titanium-coated colored lines and eco party and travel sets.",
+  lensmart:
+    "Lensmart sells prescription eyeglasses and sunglasses online for women, men and kids, plus sports glasses, daily contact lenses and eyewear accessories.",
   "litlookz-studio":
     "Litlookz Studio sells aesthetic clothing in styles like Y2K, coquette, grunge, goth and acubi: tops, corsets, dresses, skirts and sweaters, plus bags, shoes and phone cases.",
   lovful:
@@ -67,6 +71,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Santa Barbara Chocolate sells chocolate and cocoa for baking: dark, milk and white chocolate couverture and chips, vegan chocolate, dark and high-flavanol cocoa powder, and bulk sizes for bakeries and chocolatiers.",
   rockbros:
     "ROCKBROS makes cycling gear, including bike lights, handlebar and frame bags, helmets, photochromic and polarized cycling glasses, gloves, jerseys and base layers, pedals, tools and folding bikes.",
+  simpletics:
+    "Simpletics makes men's hair styling products, such as sea salt spray, hair clay, texture powder and curl mousse, sold alone or in styling kits, plus a silicone scalp scrubber.",
   skymd:
     "SkyMD makes electrolyte drink mixes in four formulas, Daily Hydration, Hydration + Energy, Hydration + Creatine and Hydration + Immunity, plus bottles, tumblers and hats.",
   "sodapup-true-dogs-llc":
