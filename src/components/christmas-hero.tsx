@@ -1,10 +1,17 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Gift, Snowflake } from "lucide-react";
+import { Mountains_of_Christmas } from "next/font/google";
+import { Gift } from "lucide-react";
 import { Countdown } from "./countdown";
+import { StoreLogo } from "./store-logo";
+
+/** The festive lettering of the "Merry Christmas" greeting; only this banner uses it. */
+const festive = Mountains_of_Christmas({ subsets: ["latin"], weight: "700", display: "swap" });
 
 /**
  * Christmas: from the end of Cyber Monday (the Black Friday banner goes first while it runs) until Christmas Day is
- * over in US Eastern time (UTC-5), the home page wears a Christmas look; then it goes back to normal by itself, every year.
+ * over in US Eastern time (UTC-5), the home page opens with a Christmas banner; then it goes back to normal by itself,
+ * every year.
  */
 export function christmas(now = new Date()) {
   const year = now.getUTCFullYear();
@@ -16,141 +23,201 @@ export function christmas(now = new Date()) {
   return { day, ends };
 }
 
-/** A store's dated sale, for the "Holiday sales on now" row and the gift tags. */
-export type SeasonalSale = { slug: string; name: string; short: string };
+/** A store's dated sale, shown as a gift card on the banner. */
+export type SeasonalSale = { slug: string; name: string; logoUrl: string | null; short: string };
 
-// Snowflakes scattered over the backdrop: position, size, twinkle delay. The lower ones keep to the edges, clear of
-// the sale chips, and only show from sm up.
-const FLAKES = [
-  { at: "left-[5%] top-[24%]", size: "size-4", delay: "0s" },
-  { at: "left-[2.5%] bottom-[30%] max-sm:hidden", size: "size-3", delay: "1.2s" },
-  { at: "left-[29%] top-[12%]", size: "size-2.5", delay: "0.5s" },
-  { at: "right-[2.5%] bottom-[24%] max-sm:hidden", size: "size-4", delay: "1.7s" },
-  { at: "right-[27%] top-[14%]", size: "size-3", delay: "0.2s" },
-  { at: "right-[6%] top-[34%]", size: "size-2.5", delay: "0.9s" },
-];
+// Same numbers on every render, so the snow and lights never jump between server and browser.
+const rand = (i: number, k: number) => (((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1) + 1) % 1;
 
-// Fairy lights along the top edge: left position in %, gold or white bulb.
-const LIGHTS = Array.from({ length: 15 }, (_, i) => ({ left: 3 + i * 6.7, gold: i % 2 === 0, delay: `${(i % 5) * 0.45}s` }));
+const SNOW = Array.from({ length: 46 }, (_, i) => ({
+  left: rand(i, 1) * 100,
+  top: rand(i, 2) * 100,
+  size: 3 + Math.round(rand(i, 3) * 4),
+  opacity: 0.45 + rand(i, 4) * 0.5,
+  duration: 8 + rand(i, 5) * 9,
+  delay: -rand(i, 6) * 17,
+}));
 
-const TAGS = [
-  { at: "left-10 top-[40%] -translate-y-1/2 -rotate-6", delay: "0s" },
-  { at: "right-10 top-[40%] -translate-y-1/2 rotate-6", delay: "1.2s" },
-];
+// Fairy lights on a wire that sags between four hooks: y in px down from the top.
+const SAGS = 4;
+const sag = (x: number) => 4 + 22 * Math.sin(Math.PI * SAGS * x) ** 2;
+const WIRE = Array.from({ length: 101 }, (_, i) => `${i},${sag(i / 100).toFixed(1)}`).join(" ");
+const BULB_COLORS = ["bg-gold shadow-[0_0_12px_3px_rgb(255_210_63/0.65)]", "bg-berry shadow-[0_0_12px_3px_rgb(224_57_62/0.6)]", "bg-white shadow-[0_0_12px_3px_rgb(255_255_255/0.55)]", "bg-[#5fd3d8] shadow-[0_0_12px_3px_rgb(95_211_216/0.6)]"];
+const BULBS = Array.from({ length: 26 }, (_, i) => {
+  const x = (i + 0.5) / 26;
+  return { left: x * 100, top: sag(x), color: BULB_COLORS[i % 4], delay: `${(i % 6) * 0.35}s` };
+});
 
-/** Home page title panel for the Christmas season: evergreen night, fairy lights, snow, and the stores' holiday sales. */
+/** Home page banner for the Christmas season: lights, falling snow, a tree and presents, a countdown and the stores' holiday sales. */
 export function ChristmasHero({ day, ends, sales }: { day: Date; ends: Date; sales: SeasonalSale[] }) {
   const year = day.getUTCFullYear();
 
   return (
     <section className="container-page pt-4 sm:pt-6">
-      <div className="relative isolate overflow-hidden rounded-[20px] bg-ink px-4 pb-6 pt-6 text-center text-white sm:rounded-[24px] sm:px-10 sm:pb-8 sm:pt-9">
-        {/* Backdrop: teal and gold glow, snow, outlined MERRY CHRISTMAS lettering, snowflakes, lights, a snow bank */}
+      <div className="relative isolate overflow-hidden rounded-[22px] bg-[linear-gradient(165deg,#0d4a50_0%,var(--color-ink)_48%,#071f23_100%)] px-4 pb-12 pt-11 text-center text-white sm:rounded-[28px] sm:px-8 sm:pb-14 sm:pt-14 xl:px-60">
+        {/* Backdrop: glows, stars, falling snow, the light string, a snow bank along the bottom */}
         <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute -left-24 -top-24 size-80 rounded-full bg-brand/45 blur-3xl" />
-          <div className="absolute -bottom-28 -right-20 size-96 rounded-full bg-gold/20 blur-3xl" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.12)_1px,transparent_1.5px)] [background-size:18px_18px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.1)_1.5px,transparent_2px)] [background-position:9px_23px] [background-size:46px_46px]" />
-          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[80px] font-black uppercase leading-none tracking-tighter text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.07)] sm:text-[130px] lg:text-[170px]">
-            Merry Christmas
-          </span>
-          {FLAKES.map(({ at, size, delay }) => (
-            <Snowflake
-              key={at}
-              className={`absolute ${at} ${size} text-white/80 motion-safe:animate-[nc-twinkle_2.8s_ease-in-out_infinite]`}
-              style={{ animationDelay: delay }}
-            />
-          ))}
-          <div className="absolute inset-x-0 top-3 h-px bg-white/20" />
-          {LIGHTS.map(({ left, gold, delay }) => (
+          <div className="absolute -left-24 -top-28 size-96 rounded-full bg-brand/55 blur-3xl" />
+          <div className="absolute -right-24 top-10 size-80 rounded-full bg-gold/20 blur-3xl" />
+          <div className="absolute -bottom-32 left-1/3 size-96 rounded-full bg-berry/20 blur-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.16)_1px,transparent_1.5px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+          {SNOW.map((f, i) => (
             <span
-              key={left}
-              className={`absolute top-3 size-2 -translate-x-1/2 rounded-full motion-safe:animate-[nc-twinkle_2.4s_ease-in-out_infinite] ${
-                gold ? "bg-gold shadow-[0_0_10px_2px_rgb(255_210_63/0.6)]" : "bg-white shadow-[0_0_10px_2px_rgb(255_255_255/0.5)]"
-              }`}
-              style={{ left: `${left}%`, animationDelay: delay }}
+              key={i}
+              className="absolute top-[var(--y)] rounded-full bg-white motion-safe:top-[-16px] motion-safe:animate-[nc-snowfall_var(--d)_linear_infinite]"
+              style={
+                {
+                  left: `${f.left}%`,
+                  width: f.size,
+                  height: f.size,
+                  opacity: f.opacity,
+                  "--y": `${f.top}%`,
+                  "--d": `${f.duration}s`,
+                  animationDelay: `${f.delay}s`,
+                } as CSSProperties
+              }
             />
           ))}
-          <Bauble className="left-[9%] hidden sm:block" ball="bg-gold" length="h-10" />
-          <Bauble className="right-[10%] hidden sm:block" ball="bg-brand ring-2 ring-gold/70" length="h-14" />
-          <div className="absolute inset-x-0 bottom-0 h-3 bg-[radial-gradient(circle_at_50%_100%,rgb(255_255_255/0.9)_68%,transparent_70%)] [background-size:26px_12px]" />
+          <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-10 w-full">
+            <polyline points={WIRE} fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+          </svg>
+          {BULBS.map((b) => (
+            <span
+              key={b.left}
+              className="absolute -translate-x-1/2"
+              style={{ left: `${b.left}%`, top: b.top }}
+            >
+              <span className="mx-auto block h-1.5 w-1 rounded-sm bg-white/50" />
+              <span
+                className={`block h-3.5 w-2.5 rounded-full ${b.color} motion-safe:animate-[nc-twinkle_1.8s_ease-in-out_infinite]`}
+                style={{ animationDelay: b.delay }}
+              />
+            </span>
+          ))}
+          <Tree className="absolute bottom-5 left-8 hidden h-64 xl:block 2xl:left-14 2xl:h-72" />
+          <Presents className="absolute bottom-5 right-6 hidden h-44 xl:block 2xl:right-12 2xl:h-52" />
+          <svg viewBox="0 0 1200 40" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-7 w-full sm:h-9">
+            <path d="M0 40V24C90 8 170 30 260 18S420 4 510 20 680 32 770 16 930 4 1020 19 1140 30 1200 14V40Z" fill="white" />
+          </svg>
         </div>
 
-        <GiftTags sales={sales} />
-
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-          <p data-nosnippet className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-ink">
-            <Gift className="size-3.5" aria-hidden /> Christmas deals {year}
-          </p>
-          <Countdown starts={day.getTime()} ends={ends.getTime()} labels={{ before: "Christmas in", live: "Merry Christmas! Deals end in" }} />
-        </div>
-        <h1 className="mx-auto mt-2.5 max-w-4xl text-[22px] font-extrabold leading-tight tracking-tight text-white sm:mt-3 sm:text-[30px] lg:text-[34px]">
+        <p data-nosnippet className="inline-flex items-center gap-1.5 rounded-full bg-gold px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink sm:text-xs">
+          <Gift className="size-3.5" aria-hidden /> Christmas deals {year}
+        </p>
+        <p
+          className={`${festive.className} mt-2 text-[46px] leading-[1.05] text-gold [text-shadow:0_0_22px_rgb(255_210_63/0.45),0_2px_0_rgb(0_0_0/0.25)] motion-safe:animate-[nc-glow_3.2s_ease-in-out_infinite] sm:text-[68px] lg:text-[80px]`}
+        >
+          Merry Christmas
+        </p>
+        <h1 className="mx-auto mt-1 max-w-3xl text-[19px] font-extrabold leading-snug tracking-tight text-white sm:mt-2 sm:text-2xl lg:text-[28px]">
           Christmas gifts for less, <span className="text-gold">every code checked</span>
         </h1>
-        <p className="mx-auto mt-1.5 max-w-3xl text-xs text-white/70 sm:text-sm">
-          {sales.length > 1 && <span className="hidden sm:inline">{sales.length} of our stores are running holiday sales. </span>}
-          <Link href="/disclosure" className="underline underline-offset-2 hover:text-white">
-            We may earn a commission
-          </Link>{" "}
-          from our links.
-        </p>
+
+        <div className="mt-4 sm:mt-5">
+          <Countdown tiles starts={day.getTime()} ends={ends.getTime()} labels={{ before: "Christmas in", live: "Merry Christmas! Deals end in" }} />
+        </div>
 
         {sales.length > 0 && (
-          <div className="mt-3.5 sm:mt-5">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-gold">Holiday sales on now</p>
-            {/* On wide screens the row stays in the middle, clear of the gift tags */}
-            <ul className="-mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 xl:mx-auto xl:max-w-3xl">
-              {sales.slice(0, 9).map((s) => (
-                <li key={s.slug} className="shrink-0">
+          <div className="mt-6 sm:mt-7">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-white">
+              <span className="text-gold">★</span> Holiday sales on now <span className="text-gold">★</span>
+            </p>
+            <ul className="-mx-4 mt-1 flex snap-x gap-3 overflow-x-auto px-4 pb-2 pt-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 lg:mx-auto lg:grid lg:max-w-3xl lg:grid-cols-4">
+              {sales.slice(0, 8).map((s) => (
+                <li key={s.slug} className="shrink-0 snap-start">
                   <Link
                     href={`/stores/${s.slug}`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-xs ring-1 ring-white/15 transition-colors hover:bg-white/20"
+                    className="relative flex h-full w-36 flex-col items-center gap-1 rounded-2xl bg-white px-3 pb-2.5 pt-4 text-center text-ink shadow-[0_12px_28px_-12px_rgb(0_0_0/0.6)] transition-transform duration-200 hover:-translate-y-1 sm:w-40 lg:w-auto"
                   >
-                    <span className="font-semibold text-white">{s.name}</span>
-                    <span className="font-extrabold text-gold">{s.short}</span>
+                    <span aria-hidden className="absolute -top-3 left-1/2 grid size-6 -translate-x-1/2 place-items-center rounded-full bg-berry text-white ring-2 ring-white">
+                      <Gift className="size-3.5" />
+                    </span>
+                    <StoreLogo name={s.name} logoUrl={s.logoUrl} className="h-8 w-24 rounded-md text-[11px]" />
+                    <span className="text-[15px] font-black leading-tight text-berry">{s.short}</span>
+                    <span className="w-full truncate text-[11px] font-semibold text-muted">{s.name}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
         )}
+
+        <p className="mx-auto mt-3 max-w-3xl text-[11px] text-white/65 sm:text-xs">
+          Every code is checked by our team.{" "}
+          <Link href="/disclosure" className="underline underline-offset-2 hover:text-white">
+            We may earn a commission
+          </Link>{" "}
+          from our links.
+        </p>
       </div>
     </section>
   );
 }
 
-/** A Christmas bauble hanging from the lights. */
-function Bauble({ className, ball, length }: { className: string; ball: string; length: string }) {
+/** A Christmas tree in the site's teal, with a glowing star, a gold garland and twinkling baubles. */
+function Tree({ className }: { className: string }) {
+  const baubles = [
+    { cx: 80, cy: 78, fill: "#e0393e" },
+    { cx: 104, cy: 70, fill: "#ffffff" },
+    { cx: 66, cy: 122, fill: "#ffd23f" },
+    { cx: 98, cy: 128, fill: "#e0393e" },
+    { cx: 120, cy: 116, fill: "#ffffff" },
+    { cx: 52, cy: 176, fill: "#e0393e" },
+    { cx: 84, cy: 182, fill: "#ffffff" },
+    { cx: 116, cy: 176, fill: "#ffd23f" },
+    { cx: 140, cy: 170, fill: "#e0393e" },
+  ];
   return (
-    <div className={`absolute top-3 flex flex-col items-center motion-safe:animate-[nc-float_6s_ease-in-out_infinite] ${className}`}>
-      <span className={`w-px bg-white/30 ${length}`} />
-      <span className="h-1.5 w-2.5 rounded-t-sm bg-gold/80" />
-      <span className={`relative size-7 rounded-full ${ball}`}>
-        <span className="absolute left-1.5 top-1.5 size-2 rounded-full bg-white/50" />
-      </span>
-    </div>
+    <svg viewBox="0 0 180 240" className={className}>
+      <rect x="80" y="196" width="20" height="26" rx="3" fill="#6b4423" />
+      <polygon points="90,96 18,204 162,204" fill="#0a6670" />
+      <polygon points="90,54 32,146 148,146" fill="#0c7a80" />
+      <polygon points="90,22 46,94 134,94" fill="#12a0a6" />
+      <path d="M40 190 Q90 206 150 182" stroke="#ffd23f" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <path d="M48 134 Q92 150 136 126" stroke="#ffd23f" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <path d="M60 86 Q90 98 120 80" stroke="#ffd23f" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {baubles.map((b, i) => (
+        <circle
+          key={i}
+          cx={b.cx}
+          cy={b.cy}
+          r="6"
+          fill={b.fill}
+          className="motion-safe:animate-[nc-twinkle_2.2s_ease-in-out_infinite]"
+          style={{ animationDelay: `${(i % 4) * 0.5}s`, transformOrigin: `${b.cx}px ${b.cy}px` }}
+        />
+      ))}
+      <polygon
+        points="90,2 96,16 111,16 99,25 104,40 90,31 76,40 81,25 69,16 84,16"
+        fill="#ffd23f"
+        className="drop-shadow-[0_0_10px_rgb(255_210_63/0.9)] motion-safe:animate-[nc-twinkle_2.6s_ease-in-out_infinite]"
+        style={{ transformOrigin: "90px 22px" }}
+      />
+    </svg>
   );
 }
 
-/** Gold gift tags with the two biggest holiday sales, floating either side of the title on wide screens. */
-function GiftTags({ sales }: { sales: SeasonalSale[] }) {
+/** A stack of wrapped presents with ribbons and bows. */
+function Presents({ className }: { className: string }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
-      {TAGS.map(({ at, delay }, i) => {
-        const s = sales[i];
-        if (!s) return null;
-        return (
-          <div key={at} className={`absolute ${at}`}>
-            <div className="motion-safe:animate-[nc-float_6s_ease-in-out_infinite]" style={{ animationDelay: delay }}>
-              <div className="relative rounded-xl bg-gold py-2.5 pl-7 pr-4 text-left text-ink shadow-[0_12px_30px_-8px_rgb(255_210_63/0.45)]">
-                <span className="absolute left-2.5 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-ink" />
-                <span className="block max-w-36 text-base font-black leading-tight">{s.short}</span>
-                <span className="mt-1 block max-w-32 truncate text-xs font-semibold">{s.name}</span>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <svg viewBox="0 0 200 170" className={className}>
+      {/* Big red box */}
+      <rect x="18" y="66" width="96" height="98" rx="4" fill="#e0393e" />
+      <rect x="12" y="54" width="108" height="20" rx="4" fill="#c42f34" />
+      <rect x="60" y="54" width="12" height="110" fill="#ffd23f" />
+      <path d="M66 54C50 30 30 36 40 50 46 56 58 56 66 54ZM66 54C82 30 102 36 92 50 86 56 74 56 66 54Z" fill="#ffd23f" />
+      {/* Gold box */}
+      <rect x="104" y="104" width="80" height="60" rx="4" fill="#ffd23f" />
+      <rect x="99" y="94" width="90" height="16" rx="4" fill="#f2bf1a" />
+      <rect x="138" y="94" width="11" height="70" fill="#e0393e" />
+      <path d="M143 94C131 76 116 80 123 91 128 96 137 96 143 94ZM143 94C155 76 170 80 163 91 158 96 149 96 143 94Z" fill="#e0393e" />
+      {/* Small teal box on top */}
+      <g className="motion-safe:animate-[nc-float_5s_ease-in-out_infinite]">
+        <rect x="122" y="52" width="48" height="36" rx="3" fill="#12a0a6" />
+        <rect x="118" y="44" width="56" height="12" rx="3" fill="#0c7a80" />
+        <rect x="141" y="44" width="8" height="44" fill="#ffffff" />
+        <path d="M145 44C137 32 127 35 131 42 134 46 140 46 145 44ZM145 44C153 32 163 35 159 42 156 46 150 46 145 44Z" fill="#ffffff" />
+      </g>
+    </svg>
   );
 }

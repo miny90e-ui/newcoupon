@@ -47,9 +47,14 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const popular = summaries.filter((s) => s.offers > 0).sort((a, b) => b.offers - a.offers);
   const friday = blackFriday();
   const xmas = friday ? null : christmas();
-  const names = new Map(summaries.map((s) => [s.slug, s.name]));
+  const bySlug = new Map(summaries.map((s) => [s.slug, s]));
   // Holiday sales of stores that are on the site, biggest first.
-  const holidaySales = xmas ? seasonalSales().flatMap((s) => (names.has(s.slug) ? [{ ...s, name: names.get(s.slug)! }] : [])) : [];
+  const holidaySales = xmas
+    ? seasonalSales().flatMap((s) => {
+        const store = bySlug.get(s.slug);
+        return store ? [{ ...s, name: store.name, logoUrl: store.logoUrl }] : [];
+      })
+    : [];
 
   // Tells Google who runs the site and what it is called, for the site name shown in results.
   const jsonLd = {
@@ -88,7 +93,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         )}
 
         {/* Title panel; from 1 November to the end of Cyber Monday it wears the Black Friday look, then the Christmas look to Christmas Day */}
-        <div className="order-first sm:order-none">
+        {/* The Christmas banner opens the page on every screen size; the others follow the brand banners from sm up */}
+        <div className={xmas ? "order-first" : "order-first sm:order-none"}>
           {friday ? (
             <BlackFridayHero starts={friday.starts} ends={friday.ends} offers={popular.filter((s) => s.bestOffer).slice(0, 2)} />
           ) : xmas ? (
