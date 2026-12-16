@@ -14,6 +14,8 @@ import { StoreLogo } from "@/components/store-logo";
 import { BrandCarousel } from "@/components/brand-carousel";
 import { BrandBanner } from "@/components/brand-banner";
 import { BlackFridayHero, blackFriday } from "@/components/black-friday-hero";
+import { ChristmasHero, christmas } from "@/components/christmas-hero";
+import { seasonalSales } from "@/config/store-facts";
 import { CouponHowTo } from "@/components/coupon-how-to";
 
 // "/?c=<id>" (a revealed code) is the same page for Google.
@@ -44,6 +46,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const slides = banners.map((b) => ({ ...b, href: safeHref(b.linkUrl) }));
   const popular = summaries.filter((s) => s.offers > 0).sort((a, b) => b.offers - a.offers);
   const friday = blackFriday();
+  const xmas = friday ? null : christmas();
+  const names = new Map(summaries.map((s) => [s.slug, s.name]));
+  // Holiday sales of stores that are on the site, biggest first.
+  const holidaySales = xmas ? seasonalSales().flatMap((s) => (names.has(s.slug) ? [{ ...s, name: names.get(s.slug)! }] : [])) : [];
 
   // Tells Google who runs the site and what it is called, for the site name shown in results.
   const jsonLd = {
@@ -81,10 +87,12 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           </div>
         )}
 
-        {/* Title panel; from 1 November to the end of Cyber Monday it wears the Black Friday look */}
+        {/* Title panel; from 1 November to the end of Cyber Monday it wears the Black Friday look, then the Christmas look to Christmas Day */}
         <div className="order-first sm:order-none">
           {friday ? (
             <BlackFridayHero starts={friday.starts} ends={friday.ends} offers={popular.filter((s) => s.bestOffer).slice(0, 2)} />
+          ) : xmas ? (
+            <ChristmasHero day={xmas.day} ends={xmas.ends} sales={holidaySales} />
           ) : (
             <section className="container-page pt-6">
               <div className="relative isolate rounded-[24px] px-2 text-center sm:bg-brand-tint sm:px-10 sm:py-7">

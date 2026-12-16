@@ -13,6 +13,8 @@ export type SaveWay = {
   q?: string;
   /** Last day the offer runs (yyyy-mm-dd); hidden after it */
   until?: string;
+  /** A few words for the home page's seasonal banner, e.g. "40% off sitewide"; only on dated sales */
+  short?: string;
 };
 
 export type StoreFacts = {
@@ -95,6 +97,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         title: "Christmas Specials",
         text: "From December 9 to 31 (Pacific time), ATK's Christmas Specials page lists discounts of up to 50%, free shipping on orders of $50 or more and double reward points.",
         until: "2026-12-31",
+        short: "Up to 50% off",
       },
       { title: "Gear Perks", text: "Items in ATK's Gear Perks collection come with discounts that apply by themselves at checkout." },
       { title: "ATK Rewards", text: "ATK Rewards gives points for shopping and other actions; points can be swapped for a reward code, such as one for a free gift added to an order." },
@@ -107,6 +110,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "Unworn, unwashed items with their tags and packaging can be returned within 30 days of purchase, after asking Comenii's customer service for approval. The buyer pays return shipping unless the item is faulty or wrong, and the refund reaches the original payment method in about 5–7 business days.",
     ways: [
+      {
+        title: "Christmas Spin to Win",
+        text: "When we checked on December 16, Comenii's Christmas Spin to Win gave entrants 15% off and a chance at a grand prize, orders came with free Christmas gifts such as a badge reel or a gingerbread ornament, and winter compression socks were 50% off.",
+        until: "2026-12-26",
+        short: "15% off + free gifts",
+      },
       {
         title: "Student discount",
         q: "Does Comenii have a student discount?",
@@ -132,7 +141,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "US shipping, Alaska and Hawaii included, is free on orders over $30 and $5 below that. DrLeo ships to the US and Mexico only; orders leave the same or the next business day and take 3–5 business days in transit, by USPS in the US.",
     returns:
       "You have 30 days after delivery to ask for a return of an unopened, unused item in its original packaging. For an ordinary return the buyer pays return shipping and the original shipping isn't refunded; DrLeo covers shipping when an item is faulty, damaged or wrong. Refunds go back to the original payment method within 10 business days.",
-    ways: [{ title: "Sets and Hot Sale", text: "DrLeo sells skincare sets, and its Hot Sale collection lists marked-down products." }],
+    ways: [
+      {
+        title: "Holiday Savings Event",
+        text: "When we checked on December 16, DrLeo's Holiday Savings Event took 40% off sitewide, with some items up to 62% off.",
+        until: "2026-12-26",
+        short: "40% off sitewide",
+      },
+      { title: "Sets and Hot Sale", text: "DrLeo sells skincare sets, and its Hot Sale collection lists marked-down products." },
+    ],
   },
   "fang-nyc": {
     checked: "2026-12-01",
@@ -245,7 +262,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Shipping costs $4.90 and is free on orders over $65. Delivery takes 3–8 business days to the US and Canada, 3–11 to the UK and Europe, 6–11 to Australia and 8–18 elsewhere. Orders ship from China, the US or Germany, so one order can arrive in more than one package.",
     returns:
       "Unworn items with their tags, in the original packaging, can be returned within 30 days of the order date; email Litlookz Studio first and it sends a return label. Damaged or faulty items can be returned free within 30 days of purchase, with a photo of the problem, or exchanged.",
-    ways: [{ title: "Sale and price picks", text: "Litlookz Studio has a Sale section and lets you shop by price, from $20 & Under to $40 & Under." }],
+    ways: [
+      {
+        title: "Holiday sale",
+        text: "When we checked on December 16, Litlookz Studio's Holiday Sale took 40% off, plus another 20%.",
+        until: "2026-12-26",
+        short: "40% + 20% off",
+      },
+      { title: "Sale and price picks", text: "Litlookz Studio has a Sale section and lets you shop by price, from $20 & Under to $40 & Under." },
+    ],
   },
   lovful: {
     checked: "2026-11-16",
@@ -264,6 +289,17 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Shipping is free on orders over $19.99 in the continental US, and delivery usually takes 2–5 business days. Maestri House also ships to Canada, at a cost based on weight, but not to Alaska, Hawaii or APO/FPO addresses.",
     returns:
       "Products bought on maestrihouse.com can be returned within 30 days of delivery, in their original condition and packaging; the buyer pays return shipping unless there's a quality problem. Every Maestri House product has a 1-year warranty.",
+  },
+  "magic-john": {
+    checked: "2026-12-16",
+    ways: [
+      {
+        title: "Christmas sale",
+        text: "When we checked on December 16, Magic John's Christmas Sale took up to 50% off with a free gift, and code Winter15 took another 15% off orders over $40.",
+        until: "2026-12-26",
+        short: "Up to 50% off + gift",
+      },
+    ],
   },
   "matcha-sunday": {
     checked: "2026-12-12",
@@ -285,7 +321,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Shipping is free worldwide. Orders are checked and packed within 5 business days, then take 3–8 business days to US addresses and 3–11 elsewhere.",
     returns:
       "To return an item, contact MAUV STUDIO within 30 days of receiving the order, with photos. The buyer pays return shipping unless the item is faulty or not as described; small color differences from the photos don't count.",
-    ways: [{ title: "Newsletter", text: "MAUV STUDIO's newsletter gives subscribers early access to its sales." }],
+    ways: [
+      {
+        title: "Holiday sale",
+        text: "When we checked on December 16, MAUV STUDIO's Holiday Sale took 40% off, plus another 20% with code WITHLOVE.",
+        until: "2026-12-26",
+        short: "40% + 20% off",
+      },
+      { title: "Newsletter", text: "MAUV STUDIO's newsletter gives subscribers early access to its sales." },
+    ],
   },
   mewcats: {
     checked: "2026-11-16",
@@ -293,6 +337,14 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Shipping is free to more than 200 countries, with no extra customs or duty charges. In-stock orders leave within 1–3 days; free shipping takes 20–40 business days and standard shipping 7–15.",
     returns:
       "Unused items in their original packaging can be returned within 30 days of purchase, after emailing Mewcats; sale items, custom products and gift cards can't be returned. An order cancelled before it ships is refunded minus a 5% fee.",
+    ways: [
+      {
+        title: "Christmas sale",
+        text: "When we checked on December 16, Mewcats' Christmas Sale took up to 20% off, with a free gift on orders over $100.",
+        until: "2026-12-26",
+        short: "Up to 20% off",
+      },
+    ],
   },
   "my-cluck-hut": {
     checked: "2026-12-09",
@@ -332,6 +384,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "US orders can be returned within 30 days of purchase for an exchange, store credit or a refund, if the item is in good condition and in its original packaging; email TYMO's support first. The buyer pays return shipping. Gift cards, hair care items, accessories, free gifts and final-sale items can't be returned.",
     ways: [
+      {
+        title: "Christmas sale",
+        text: "When we checked on December 16, TYMO's Christmas Sale took 30% off sitewide.",
+        until: "2026-12-26",
+        short: "30% off sitewide",
+      },
       { title: "Education discount", text: "College students with a .edu email address can verify it on TYMO's Education Program page to get a 25% off code by email; it can't be combined with other codes." },
       { title: "TYMO Rewards", text: "Members earn points on every dollar spent and 1,000 points on their birthday; 1,000 points take $10 off an order over $50. Higher tiers, reached by yearly spending, earn points faster." },
       { title: "Free gift on bigger orders", text: "When we checked on November 25, TYMO's banner offered a free mystery box on orders of $130 or more." },
@@ -405,6 +463,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Ask ROCKBROS for a return authorization within 30 days of receiving your item; it must be unused, with tags and packaging. Sale and clearance items are final. ROCKBROS pays return shipping for wrong, damaged or faulty items (report them within 72 hours), otherwise the buyer does. Products also carry a 2-year warranty against manufacturing defects.",
     ways: [
       {
+        title: "Christmas sale",
+        text: "When we checked on December 16, ROCKBROS's Christmas Sale took 12% off two items and 15% off three or more.",
+        until: "2026-12-26",
+        short: "Up to 15% off",
+      },
+      {
         title: "Military and first responder discount",
         text: "Active and retired military, their families and first responders who verify with GovX ID get a single-use 20% off code for one-time purchases.",
         q: "Does ROCKBROS have a military discount?",
@@ -422,10 +486,21 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         title: "Christmas sale",
         text: "Simpletics' Christmas sale takes up to 20% off its styling kits until December 31, 11:59pm ET.",
         until: "2026-12-31",
+        short: "Up to 20% off kits",
       },
       {
         title: "Kits and subscriptions",
         text: "Styling kits bundle two or three products, such as salt spray with hair clay or curl mousse, and subscriptions ship free in the US and can be skipped, changed or cancelled at any time.",
+      },
+    ],
+  },
+  sjcam: {
+    checked: "2026-12-16",
+    ways: [
+      {
+        title: "Christmas sale",
+        text: "When we checked on December 16, SJCAM was running a Christmas Sale on its action and body cameras.",
+        until: "2026-12-26",
       },
     ],
   },
@@ -515,6 +590,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "New products can be returned for a change of mind within 30 days of delivery, unworn and with the bracelet not resized, after Watchdives authorizes the return. New Watchdives-branded watches include a 24-month limited warranty. Clearance and promotional items may have other terms.",
     ways: [
+      {
+        title: "Holiday sale",
+        text: "When we checked on December 16, Watchdives' Holiday Sale had many watches marked 15–30% off.",
+        until: "2026-12-26",
+        short: "Up to 30% off",
+      },
       { title: "Deals & Offers", text: "Watchdives keeps a Deals & Offers page of its current limited-time offers, and a Hot Sale collection of discounted watches." },
       {
         title: "Pre-owned watches",
@@ -544,4 +625,13 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
 export function liveWays(facts: StoreFacts | undefined, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   return (facts?.ways ?? []).filter((w) => !w.until || w.until >= today);
+}
+
+const topNumber = (s: string) => Math.max(0, ...(s.match(/\d+/g) ?? []).map(Number));
+
+/** Dated sales running now that carry a `short` label, biggest number first: the home page's seasonal banner lists them. */
+export function seasonalSales(now = new Date()) {
+  return Object.entries(STORE_FACTS)
+    .flatMap(([slug, f]) => liveWays(f, now).flatMap((w) => (w.until && w.short ? [{ slug, short: w.short }] : [])))
+    .sort((a, b) => topNumber(b.short) - topNumber(a.short));
 }

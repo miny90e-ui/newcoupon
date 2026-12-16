@@ -10,10 +10,19 @@ const UNITS = [
 ];
 
 /**
- * Black Friday countdown: "Starts in" until the sale opens, then "Ends in" until Cyber Monday is over.
- * Renders dashes on the server and fills in after load, so server and browser clocks never clash.
+ * Seasonal countdown: "Starts in" until the sale opens, then "Ends in" until it is over (Black Friday to the end of
+ * Cyber Monday; the Christmas banner passes its own labels). Renders dashes on the server and fills in after load,
+ * so server and browser clocks never clash.
  */
-export function Countdown({ starts, ends }: { starts: number; ends: number }) {
+export function Countdown({
+  starts,
+  ends,
+  labels = { before: "Starts in", live: "Live now · ends in" },
+}: {
+  starts: number;
+  ends: number;
+  labels?: { before: string; live: string };
+}) {
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -27,7 +36,7 @@ export function Countdown({ starts, ends }: { starts: number; ends: number }) {
 
   return (
     <span role="timer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/80">
-      {live ? "Live now · ends in" : "Starts in"}
+      {live ? labels.live : labels.before}
       <span className="inline-flex gap-1">
         {UNITS.map(({ label, ms }) => {
           let value = "--";
