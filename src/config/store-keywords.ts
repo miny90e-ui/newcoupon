@@ -38,6 +38,10 @@ export const SEARCH_WORDS: Record<string, { words: [CodeWord, CodeWord]; name?: 
   "griffy-s-organics": { words: ["Coupon", "Discount"] },
   // Suggestions (2026-12-10): "tabasquishy promo code" ranks above "tabasquishy discount" under "tabasquishy ".
   tabasquishy: { words: ["Promo", "Discount"] },
+  // Suggestions (2026-12-17): "sjcam coupon", "sjcam coupon code"; only "sjcam discount code"; nothing for "sjcam promo".
+  sjcam: { words: ["Coupon", "Discount"] },
+  // Suggestions (2026-12-17): every "magiclight ai …" suggestion writes it as one word, as the brand does; coupon, promo and discount tie.
+  "magic-light-ai": { words: ["Discount", "Coupon"], name: "Magiclight AI" },
   // Suggestions (2026-12-13): "santa barbara chocolate coupon code" and "… coupon" under the brand; "… promo code" and "… promo" vs only "… discount code".
   "premium-cocoa-powder-suppliers": { words: ["Coupon", "Promo"] },
 };

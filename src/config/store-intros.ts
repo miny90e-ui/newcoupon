@@ -45,6 +45,10 @@ export const STORE_INTROS: Record<string, string> = {
     "Lovful makes handmade acrylic press-on nails in shapes from square to stiletto and styles like French tip, cat eye, chrome and glitter, with seasonal sets for holidays and weddings.",
   "maestri-house":
     "Maestri House makes coffee tools for home baristas: milk frothers and steamers, handheld frothers and digital espresso scales.",
+  "magic-john":
+    "Magic John makes phone protection and accessories, mostly for iPhone: tempered glass, privacy and matte screen protectors, camera lens protectors and magnetic stand cases, plus protectors for iPad, Apple Watch and Nintendo Switch 2, magnetic car mounts and charging cables.",
+  "magic-light-ai":
+    "Magiclight AI is an online studio that turns text prompts or reference images into AI videos and images, with several video and image models in one place, an AI agent that writes the prompts, and AI avatars, paid for with one-time credit packs.",
   "matcha-sunday":
     "Matcha Sunday sells Japanese matcha powder in ceremonial, Masters Collection and culinary grades, plus hojicha powder, bundles and wholesale bags, and teaware like bamboo whisks, scoops, sifters and glass bowls.",
   mauvstudio:
@@ -73,6 +77,8 @@ export const STORE_INTROS: Record<string, string> = {
     "ROCKBROS makes cycling gear, including bike lights, handlebar and frame bags, helmets, photochromic and polarized cycling glasses, gloves, jerseys and base layers, pedals, tools and folding bikes.",
   simpletics:
     "Simpletics makes men's hair styling products, such as sea salt spray, hair clay, texture powder and curl mousse, sold alone or in styling kits, plus a silicone scalp scrubber.",
+  sjcam:
+    "SJCAM makes action cameras, from pocket-size and dual-lens 4K and 8K models to budget cameras, plus body cameras, dash cameras and mounts, straps, batteries and waterproof kits for them.",
   skymd:
     "SkyMD makes electrolyte drink mixes in four formulas, Daily Hydration, Hydration + Energy, Hydration + Creatine and Hydration + Immunity, plus bottles, tumblers and hats.",
   "sodapup-true-dogs-llc":

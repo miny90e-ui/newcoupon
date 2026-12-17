@@ -291,13 +291,33 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Products bought on maestrihouse.com can be returned within 30 days of delivery, in their original condition and packaging; the buyer pays return shipping unless there's a quality problem. Every Maestri House product has a 1-year warranty.",
   },
   "magic-john": {
-    checked: "2026-12-16",
+    checked: "2026-12-17",
+    shipping:
+      "Magic John ships free on orders over $40; smaller orders pay standard shipping, and a faster paid option is offered at checkout. Orders leave in 1–3 business days, and US delivery takes 3–5 business days with fast shipping or 5–8 with the free or standard option. It also ships to the UK, Canada, Australia, Europe, parts of Asia and the Middle East.",
+    returns:
+      "Magic John takes back unused items in their original packaging within 30 days, with proof of purchase, after you email support for approval; the buyer pays return shipping unless the item was wrong or arrived damaged. Opened screen protectors can't be returned but are covered by the warranty, which replaces faulty phone cases for 365 days and other products for 180 days. Flash Sale items are final sale.",
     ways: [
+      {
+        title: "First order sign-up",
+        q: "Does Magic John have a first order discount?",
+        text: "Yes: Magic John offers 10% off your first order when you sign up for its emails at the bottom of its site.",
+      },
       {
         title: "Christmas sale",
         text: "When we checked on December 16, Magic John's Christmas Sale took up to 50% off with a free gift, and code Winter15 took another 15% off orders over $40.",
         until: "2026-12-26",
         short: "Up to 50% off + gift",
+      },
+    ],
+  },
+  "magic-light-ai": {
+    checked: "2026-12-17",
+    returns:
+      "Magiclight AI sells one-time credit packs with no subscription to cancel. Credits spent on finished generations are generally not refunded; for a double charge or a failed generation that used credits, email support with your account email and order details, and Magiclight reviews each case and may restore or refund the credits.",
+    ways: [
+      {
+        title: "Bigger credit packs",
+        text: "Magiclight AI's larger packs include extra credits: the $20 Creator pack gives 2,100 credits and the $30 Studio pack 3,200, against 1,000 for the $10 Starter pack.",
       },
     ],
   },
@@ -495,7 +515,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   sjcam: {
-    checked: "2026-12-16",
+    checked: "2026-12-17",
+    shipping:
+      "SJCAM's official store ships free to the US on orders over $110. It says US orders arrive in 3–5 days and European orders in 3–10 days.",
+    returns:
+      "Products bought on sjcamstores.com can be returned within 30 days of purchase: unopened ones for a refund, opened ones may be charged a 15% restocking fee. If the item is wrong or faulty, the refund is full and includes return postage; otherwise the buyer pays it, and the original shipping cost is not refunded. Defective products can be swapped within 30 days of delivery and repaired or replaced after that while the warranty lasts. Email support before sending anything back.",
     ways: [
       {
         title: "Christmas sale",
