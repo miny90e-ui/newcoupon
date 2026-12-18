@@ -35,6 +35,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Intense Oud sells Arabian and niche perfumes, oud attars and concentrated fragrance oils from houses like Rasasi, Swiss Arabian, Khadlaj, Ard Al Zaafaran and Paris Corner, plus perfume bundles.",
   jennibag:
     "JenniBag makes travel bags that fit under an airline seat as a personal item, plus backpacks, cosmetic bags and a vacuum kit for packing more in less space.",
+  joyroom:
+    "JOYROOM makes charging gear and phone accessories: wall chargers, power banks, charging cables, car chargers, car, bike and motorcycle phone mounts, Starlink car adapters, cable clips, open-ear and wireless earbuds and smartwatches.",
   knork:
     "KNORK makes forged stainless steel flatware with a fork that cuts, sold as flatware sets, open stock pieces, serving sets, titanium-coated colored lines and eco party and travel sets.",
   lensmart:
@@ -57,6 +59,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Mewcats sells furniture and gear for cats: cat trees and floor-to-ceiling climbing towers, wall shelves, cat beds, carriers, backpacks and strollers, plus clothes for hairless cats and toys.",
   "my-cluck-hut":
     "My Cluck Hut makes soap bars in scents like Cedar Orange, Apple Champagne and Rustic Woods, plus lip care and other bath and body products.",
+  niepce:
+    "Niepce sells streetwear: embroidered hoodies and zip hoodies with koi, dragon, tiger and kirin designs, embroidered tees and crossbody bags, denim cargo shorts and pants, windbreakers, techwear jackets and sneakers.",
   ocoopa:
     "Ocoopa makes rechargeable electric hand warmers in compact, pocket-size designs; many also work as a power bank for charging a phone.",
   ododos:
@@ -89,6 +93,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Supreme Hair & Beauty sells wigs, hair care and beauty supplies, from Carotone brightening cream to hair growth oil and semi-permanent hair color.",
   tabasquishy:
     "TabaSquishy makes soft squishy fidget toys shaped like cakes, animals and seasonal characters, plus blind boxes, mystery bags, Christmas gift boxes and DIY squishy kits.",
+  syncwire:
+    "Syncwire makes car and phone accessories: Bluetooth FM transmitters, car chargers, magnetic car phone mounts, magnetic phone grips and ring stands, phone tripods, waterproof phone pouches, audio cables and screen protectors.",
   "tarkine-athletics":
     "Tarkine is an Australian running brand making road, trail and casual running shoes with recycled materials, plus running tees, singlets, shorts, caps, socks and sunglasses.",
   trivita:

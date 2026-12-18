@@ -237,6 +237,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
     ],
   },
+  joyroom: {
+    checked: "2026-12-18",
+    shipping:
+      "JOYROOM's site banner offers free shipping on orders over $29, while its shipping page still lists free shipping over $50, so check the total in your cart. Below the free threshold, US shipping is $7. Orders are processed in 0–3 business days and US delivery takes about 5–13 business days; the buyer pays any import duties.",
+    returns:
+      "JOYROOM takes back unopened products in their original condition if you email a return request within 30 days of delivery, with your name, order number and photos; the buyer pays return shipping, and the refund is made within a week of the return arriving. Products bought on joyroom.com, except phone cases and screen protectors, have a 12-month warranty against defects.",
+    ways: [
+      {
+        title: "Newsletter sign-up",
+        text: "JOYROOM's sign-up box offers 10% off everything when you subscribe to its emails.",
+      },
+    ],
+  },
   knork: {
     checked: "2026-12-15",
     shipping: "KNORK's site offers free shipping on orders over $100.",
@@ -372,6 +385,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "You have 14 days after receiving an item to ask for a return; it has to be unused and in its original packaging. Sale items and gift cards can't be returned.",
     ways: [{ title: "Soap and candle bundles", text: "My Cluck Hut sells bundles of soap bars, candles and bath products." }],
+  },
+  niepce: {
+    checked: "2026-12-18",
+    shipping:
+      "US orders ship free and leave in 1–2 business days, arriving in about 2–4 days. Niepce also ships worldwide; the speed and price for other countries are shown at checkout.",
+    returns:
+      "Niepce gives a prepaid return label for returns and size exchanges within 14 days of delivery: drop the package at a post office, then email Niepce. Refunds go to the original payment method or as store credit, covering the item and the shipping paid; for an exchange, email the new size you want.",
+    ways: [
+      {
+        title: "Buy with Prime",
+        text: "Amazon Prime members can buy some Niepce products through Buy with Prime, with fast free delivery and free returns on eligible items.",
+      },
+    ],
   },
   ocoopa: {
     checked: "2026-11-20",
@@ -581,6 +607,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "A return can be requested within 30 days of delivery by emailing TabaSquishy first; keep the package and seal unopened. If the mistake or defect is TabaSquishy's, the refund is full, return shipping included; after a change of mind, the buyer pays the return shipping. Quality problems must be reported with photos within 5 business days of delivery.",
     ways: [{ title: "Newsletter", text: "TabaSquishy sends its seasonal discounts and promotions to newsletter subscribers." }],
+  },
+  syncwire: {
+    checked: "2026-12-18",
+    shipping:
+      "Syncwire's shipping policy says orders to the US ship free (its home page mentions free shipping from $15). The UK, Germany, France, Italy and Spain pay $3.99 under $35 and nothing from $35; other listed EU countries pay a $6.99 flat rate. Orders are processed in about 1 business day and take 2–5 business days in transit, and import duties are prepaid.",
+    returns:
+      "Syncwire accepts unused, unopened items in their original packaging within 30 days of dispatch, even after a change of mind; email support for the return address. The buyer pays return shipping unless the item has a confirmed quality problem, and a fee may apply to used or broken items. Products bought on syncwire.com have a 3-year warranty.",
+    ways: [
+      {
+        title: "First order sign-up",
+        text: "Syncwire offers 10% off your first purchase when you subscribe to its emails.",
+      },
+    ],
   },
   "tarkine-athletics": {
     checked: "2026-11-20",
