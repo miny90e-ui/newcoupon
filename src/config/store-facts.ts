@@ -68,12 +68,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "all-naturell-healing": {
-    checked: "2026-11-20",
+    checked: "2026-12-19",
     shipping:
-      "Orders ship within 3–5 business days, by USPS unless you pick another option, with a tracking number; eBooks can be downloaded right away. Orders over $500 need a signature on delivery.",
+      "Standard US shipping is free on orders of $250 or more. Orders ship within 3–5 business days, by USPS unless you pick another option, with a tracking number; eBooks can be downloaded right away. Orders over $500 need a signature on delivery, and a lost or stolen package has to be reported within 5 days of delivery.",
     returns:
       "Herbs, herbal products, capsules and cookbooks can't be returned or refunded. A damaged or wrong item must be reported within 7 business days of delivery; for anything else, email All Naturell Healing first to ask whether it can be returned or exchanged.",
-    ways: [{ title: "Reward points", text: "All Naturell Healing runs a points program, and its site explains how to redeem points on an order." }],
+    ways: [
+      { title: "Reward points", text: "All Naturell Healing runs a points program, and its site explains how to redeem points on an order." },
+      { title: "Buy 3, save 10%", text: "When we checked on December 19, All Naturell Healing's banner said buying 3 or more eligible items takes 10% off automatically." },
+    ],
   },
   "americas-favorite-toffee": {
     checked: "2026-12-04",
@@ -286,11 +289,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   lovful: {
-    checked: "2026-11-16",
+    checked: "2026-12-19",
     shipping:
-      "US standard shipping is free on orders of $50 or more and $5 below that; express shipping (3–5 business days) is $25, free from $150. Each set is handmade, so allow 3–5 business days before it ships.",
+      "US standard shipping (7–10 business days) is free on orders of $50 or more and $5 below that; express shipping (3–5 business days) is $25, free from $150. Each set is handmade, so allow another 3–5 business days before it ships. Lovful also ships to much of Europe, Australia, New Zealand and parts of Asia, but not to Alaska, Hawaii or US territories.",
     returns:
-      "Wrong, faulty or late orders are refunded or replaced within 30 days of delivery. A lost or ill-fitting nail can be replaced free with your next order or bought for $3 a piece, and orders can be changed or cancelled free within 24 hours.",
+      "Wrong, faulty or late orders are refunded or replaced within 30 days of delivery. A lost or ill-fitting nail can be replaced free with your next order or bought for $3 a piece. Orders can be changed or cancelled free within 24 hours; after that, a 30% fee applies once making has started, and shipped orders can't be cancelled.",
     ways: [
       { title: "New customer offer", text: "Lovful's own site offers new customers 20% off a first order with code WELCOME20." },
       { title: "Sale collections", text: "Lovful sorts marked-down sets into 40% off and 60% off collections." },
@@ -365,11 +368,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   mewcats: {
-    checked: "2026-11-16",
+    checked: "2026-12-19",
     shipping:
       "Shipping is free to more than 200 countries, with no extra customs or duty charges. In-stock orders leave within 1–3 days; free shipping takes 20–40 business days and standard shipping 7–15.",
     returns:
-      "Unused items in their original packaging can be returned within 30 days of purchase, after emailing Mewcats; sale items, custom products and gift cards can't be returned. An order cancelled before it ships is refunded minus a 5% fee.",
+      "Unused items in their original packaging can be returned within 30 days of purchase, after emailing Mewcats; sale items, custom products and gift cards can't be returned. An order cancelled before it ships is refunded minus a 5% fee. Orders shipped to the EU can be cancelled or returned within 14 days for any reason.",
     ways: [
       {
         title: "Christmas sale",
