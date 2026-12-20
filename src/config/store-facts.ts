@@ -131,11 +131,20 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "cowboy-colostrum": {
-    checked: "2026-11-20",
+    checked: "2026-12-20",
+    shipping:
+      "Cowboy Colostrum ships to the US and Canada, and shipping is free on orders over $100. Once a package is handed to USPS it usually arrives in 3–5 business days. A package that arrives damaged or open is replaced after you email the store.",
     returns:
       "Because colostrum is a food, only unopened bottles with the tamper seal intact can be returned. Email Cowboy Colostrum first for a return label; approved refunds go back to the original payment method within 10 business days.",
     ways: [
-      { title: "Rewards", text: "Cowboy Colostrum runs its own rewards program." },
+      {
+        title: "Subscribe and save",
+        text: "Subscribing takes 25% off Cowboy Colostrum's tubs, and the subscription can be edited, paused, skipped or cancelled from your account. Discount codes don't work on subscriptions or on items already marked down.",
+      },
+      {
+        title: "Rewards",
+        text: "Cowboy Colostrum's rewards program gives points for orders, sign-ups, reviews and birthdays; 100 points take $5 off and 500 points $25 off.",
+      },
     ],
   },
   drleo: {
@@ -195,13 +204,13 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ways: [{ title: "Subscribe & Save", text: "Griffy's takes 15% off products ordered on a repeat Subscribe & Save delivery." }],
   },
   "im-peccable-chicken": {
-    checked: "2026-11-20",
+    checked: "2026-12-20",
     shipping:
-      "Orders ship Monday to Wednesday by UPS in insulated boxes with cold packs and arrive 1–3 business days later, within the continental US only (no PO boxes). Shipping is free on orders over $100; below that it's worked out at checkout.",
+      "Orders ship Monday to Wednesday by UPS in insulated boxes with cold packs and arrive 1–3 business days later, within the continental US only (no PO boxes or military addresses). Shipping is free on orders over $100; below that it's worked out at checkout and isn't refunded.",
     returns:
       "First orders come with a 30-day guarantee: if you're not happy, contact Im'peccable Chicken within 30 days of delivery for a refund of 60% of the product price, without sending anything back. A spoiled or damaged box must be reported within 8 hours of delivery, with photos.",
     ways: [
-      { title: "Subscriptions", text: "Im'peccable Chicken sells its boxes as one-time orders or as a subscription you can skip, pause or cancel from your account." },
+      { title: "AutoShip and save", text: "Im'peccable Chicken sells its packs as one-time orders or on AutoShip, which takes 10% off and can be skipped, paused or cancelled from your account." },
       { title: "Loyalty program", text: "Im'peccable Chicken runs a loyalty program." },
     ],
   },
@@ -213,13 +222,14 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "Orders from myimagix.com can be returned like new, with all packaging and parts, within 30 days of delivery; bundles go back whole. The refund reaches the original payment method 5–10 business days after the return arrives; the buyer pays return shipping unless the item is faulty or wrong.",
   },
   "intense-oud": {
-    checked: "2026-11-20",
+    checked: "2026-12-20",
     shipping:
-      "Shipping is worked out at checkout from the destination, weight and method, and some orders get free standard shipping, shown at checkout. Orders to Canada or the UK may owe duties and taxes if they aren't collected at checkout.",
+      "US shipping is free on orders over $69.99; otherwise the cost is worked out at checkout from the destination, weight and method. Orders to Canada or the UK may owe duties and taxes if they aren't collected at checkout.",
     returns:
-      "Unused, unopened items in their original packaging can be returned within 30 days of delivery; email Intense Oud first for a return label. Opened fragrances and oils can't be returned unless they arrived damaged.",
+      "Unused, unopened items in their original packaging can be returned within 30 days of delivery; email Intense Oud first for a return label. Opened fragrances and oils can't be returned unless they arrived damaged, and sale, custom and gift-card purchases are final.",
     ways: [
-      { title: "Intense Rewards", text: "Intense Oud's Intense Rewards program gives points on every order that can be redeemed later." },
+      { title: "Intense Rewards", text: "Intense Rewards gives 3 points per $1 spent, plus points for joining, your birthday and reviews; 500 points take $5 off, and 100 points can take $1 off any order." },
+      { title: "Refer a friend", text: "Intense Oud's referral link gives a friend $10 off their first order, and you get $10 off once they buy." },
     ],
   },
   jennibag: {
