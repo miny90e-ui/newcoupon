@@ -4,10 +4,10 @@
 // CODES_NOT_TESTED to the stores whose sites could not be tested that run.
 // Store pages show this date on each tested code, in the subline under the H1 and in the FAQ.
 
-export const CODES_TESTED = "2026-12-13";
+export const CODES_TESTED = "2026-12-20";
 
 /** Store slugs (as in /stores/<slug>, e.g. "tarkine-athletics") whose codes could not be tested in the last run (the site blocked the test or lists no products). */
-export const CODES_NOT_TESTED: string[] = ["ocoopa", "premium-cocoa-powder-suppliers"];
+export const CODES_NOT_TESTED: string[] = ["ocoopa", "premium-cocoa-powder-suppliers", "knork"];
 
 /** Codes added after this moment were not in the sheet when the weekly run read it, so they were not part of it. */
 const RUN_START = new Date(`${CODES_TESTED}T00:00:00+07:00`);
