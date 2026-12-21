@@ -362,15 +362,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   mauvstudio: {
-    checked: "2026-11-20",
+    checked: "2026-12-21",
     shipping:
-      "Shipping is free worldwide. Orders are checked and packed within 5 business days, then take 3–8 business days to US addresses and 3–11 elsewhere.",
+      "Shipping is free worldwide. Orders are checked and packed within 5 business days, then take 3–8 business days to US addresses and 3–11 elsewhere, though the store's delivery table allows up to 18 for some countries.",
     returns:
-      "To return an item, contact MAUV STUDIO within 30 days of receiving the order, with photos. The buyer pays return shipping unless the item is faulty or not as described; small color differences from the photos don't count.",
+      "To return an item, contact MAUV STUDIO within 30 days of receiving the order, with photos. The buyer pays return shipping unless the item is faulty or not as described; small color differences from the photos don't count. Sale items and anything bought with a discount code can't be returned unless they're faulty.",
     ways: [
       {
         title: "Holiday sale",
-        text: "When we checked on December 16, MAUV STUDIO's Holiday Sale took 40% off, plus another 20% with code WITHLOVE.",
+        text: "When we checked on December 21, MAUV STUDIO's Holiday Sale took 40% off, plus another 20% with code WITHLOVE.",
         until: "2026-12-26",
         short: "40% + 20% off",
       },
@@ -413,11 +413,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   ocoopa: {
-    checked: "2026-11-20",
+    checked: "2026-12-21",
     shipping:
-      "Orders are processed Monday to Saturday within 1–2 business days, and a tracking link is emailed when the order ships. An order can be cancelled until it ships.",
+      "Orders are processed Monday to Saturday within 1–2 business days, and a tracking link is emailed when the order ships. An order can be cancelled until it ships. Customs fees and taxes are included in the price, and damage has to be reported with photos within 48 hours.",
     returns:
       "Ocoopa offers a 30-day money-back guarantee for any reason, as long as the item comes back with all its accessories and original packaging; for a return that isn't about quality, the buyer pays shipping. Every product also has a 2-year warranty.",
+    ways: [
+      {
+        title: "Recall",
+        text: "Yes, some of them. Ocoopa and the US Consumer Product Safety Commission recalled models ZLS-118, ZLS-118S, ZLS-118D, H01, H01 (PD), UT3053 (UT3 Lite) and UT3056 (UT4 Young), sold from September 2018 to May 2026, because of a fire and burn risk. Stop using a recalled one, don't put it in the trash, and ask for the full refund on Ocoopa's recall page; there's no need to send it back. When we checked on December 21, Ocoopa's own site listed no products for sale.",
+        q: "Are Ocoopa hand warmers recalled?",
+      },
+      { title: "Newsletter", text: "Ocoopa sends tips and discounts to people who sign up for its newsletter." },
+    ],
   },
   ododos: {
     checked: "2026-12-09",
@@ -595,11 +603,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "spinefitter-by-sissel": {
-    checked: "2026-11-20",
+    checked: "2026-12-21",
     shipping:
-      "Spinefitter delivers only to mainland addresses in the countries it ships to; the cost depends on the delivery zone and is shown at checkout.",
+      "Spinefitter delivers only to mainland addresses in the countries it ships to; the cost depends on the delivery zone and is shown at checkout. The last orders of 2026 go out on December 30.",
     returns:
-      "Spinefitter is sold by SISSEL in Germany. You can withdraw from a purchase within 14 days of receiving it without giving a reason, and SISSEL refunds the payment, including standard delivery.",
+      "Spinefitter is sold by SISSEL in Germany. You can withdraw from a purchase within 14 days of receiving it without giving a reason, and SISSEL refunds the payment, including standard delivery, within 14 days. The buyer pays to send the item back, and sealed hygiene items can't be returned once opened.",
   },
   "supreme-hair-and-beauty": {
     checked: "2026-12-12",
