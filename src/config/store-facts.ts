@@ -501,15 +501,15 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "You have 14 days after receiving the whole order to cancel, then another 14 days to send it back, unused and in its original packaging. Pelsbarn refunds the order amount including the original shipping within 5 business days; the buyer pays the return postage.",
   },
   "pj-paul-jones": {
-    checked: "2026-11-22",
+    checked: "2026-12-22",
     shipping:
-      "US shipping is free on orders over $79.99 and $7.99 below that. Orders are prepared in 1–2 business days (some take up to a week, depending on stock), then standard shipping to the US takes about 6–8 business days.",
+      "US shipping is free on orders over $79.99 and $7.99 below that. Orders are usually prepared in 1–2 business days (some take 5–7, depending on stock), then standard shipping to the US takes about 6–8 business days. To correct an address, email PJ Paul Jones within 12 hours of ordering.",
     returns:
-      "Returns have to be started within 30 days of receiving the order, and items must be unworn and unwashed. The buyer pays return shipping unless the item is faulty, and returns go to PJ Paul Jones in China. For hygiene reasons, tops and briefs are only refunded if they're visibly defective.",
+      "Returns have to be started within 30 days of receiving the order, and items must be unworn and unwashed. The buyer pays return shipping unless the item is faulty or wrong, and returns go to PJ Paul Jones in China. For hygiene reasons, tops and briefs are only refunded if they're visibly defective.",
     ways: [
-      { title: "Buy 2, save on the second", text: "When we checked on November 22, PJ Paul Jones' banner offered 30% off the second item when you buy two." },
-      { title: "Clearance", text: "PJ Paul Jones keeps a Clearance collection of marked-down styles." },
-      { title: "Bulk orders", text: "For corporate and bulk orders, PJ Paul Jones offers wholesale pricing that rises with quantity; email the store with the number you need." },
+      { title: "Buy 2, save on the second", text: "When we checked on December 22, PJ Paul Jones' banner offered 30% off the second item when you buy two." },
+      { title: "Clearance", text: "PJ Paul Jones' Clearance page ships from a US warehouse in 3–5 business days. When we checked on December 22, it also listed set prices for several pieces, such as 3 for $90 or 5 for $115, with the codes shown on that page." },
+      { title: "Bulk orders", text: "For corporate and bulk orders, PJ Paul Jones offers wholesale pricing that rises with quantity, up to 50% off; email the store with the number you need." },
     ],
   },
   "premium-cocoa-powder-suppliers": {
@@ -643,12 +643,18 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "tarkine-athletics": {
-    checked: "2026-11-20",
+    checked: "2026-12-22",
     shipping:
-      "US shipping is free on orders over $130 and $15 below that, by DHL with tracking; any US import duties are the buyer's to pay. UK and Europe: free over £100 or €115.",
+      "US shipping is free on orders over $130 and $15 below that, by DHL with tracking; any US import duties are the buyer's to pay. UK and Europe: free over £100 or €115. Orders leave from Western Australia, and most need a signature on delivery.",
     returns:
-      "Shoes can be returned within 14 days of delivery for any reason, even after running in them; other items within 30 days if they're in the condition you got them. Returns go to Tarkine in Australia and the buyer pays the shipping for a refund; exchanges are free.",
+      "Shoes can be returned even after running in them. Tarkine's returns page gives 30 days from delivery, but its refund policy still says 14, so send them back within 14 days to be safe. Clothing and gear have 30 days, unworn with tags attached. Returns go to Tarkine in Australia and the buyer pays the shipping for a refund; exchanges are free.",
     ways: [
+      {
+        title: "Boxing Day early release",
+        text: "On December 26 only, Tarkine takes 10% off its new Autopilot 2 and Huon road shoes at checkout, with no code. They then go off sale until January 1, when they return at full price.",
+        until: "2026-12-26",
+      },
+      { title: "Deals page", text: "When we checked on December 22, Tarkine's Deals page had up to 15% off selected shoes, tees and caps, plus a bigger clearance markdown on the Pademelon, with no code needed." },
       { title: "Re-Run shoes", text: "Tarkine's Re-Run range gives shoes a second life and sells them for less than new pairs." },
       { title: "Rewards program", text: "Tarkine runs its own rewards program." },
     ],
@@ -688,19 +694,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "zuma-nutrition": {
-    checked: "2026-11-20",
+    checked: "2026-12-22",
     shipping:
-      "Orders ship within 1–3 business days from California by USPS or UPS, and shipping is free on orders over $90. Zuma also ships to Canada, Mexico, Australia, New Zealand, the UK and several European countries, with duties shown at checkout.",
+      "US orders over $90 ship free. Orders leave California within 1–3 business days by USPS or UPS. Zuma also ships to Canada, Mexico, Australia, New Zealand, the UK and several European countries, with duties and taxes shown at checkout.",
     returns:
-      "Unopened, sealed products can be returned within 30 days of the order for a refund of the product price; opened supplements and personal care can't. Email Zuma before sending anything back; the buyer pays return shipping unless Zuma sent the wrong item.",
+      "Unopened, sealed products can be returned within 30 days of the order for a refund of the product price; opened supplements and personal care can't. If something arrives damaged or wrong, or you react to a product, email Zuma within 30 days. Always email before sending anything back; the buyer pays return shipping unless Zuma sent the wrong item.",
     ways: [
       {
         title: "Subscribe & save",
-        text: "Zuma Nutrition's subscriptions save 10% on each order.",
+        text: "Zuma Nutrition's subscriptions save 10% on each order, and you can skip, swap or cancel at any time.",
         q: "Does Zuma Nutrition have a subscription discount?",
       },
       { title: "First-order offer", text: "Zuma Nutrition gives 10% off a first order for signing up with your email." },
-      { title: "Rewards and referrals", text: "Zuma Nutrition runs a rewards program and a refer-a-friend program." },
+      { title: "Subscriber rewards", text: "Subscribers are enrolled automatically: a free probiotic comes in the second box, $10 in store credit after the third order in a row, then free shipping and 3% back in credit from the fourth. Credit expires after 100 days." },
     ],
   },
 };
