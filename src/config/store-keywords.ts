@@ -44,6 +44,8 @@ export const SEARCH_WORDS: Record<string, { words: [CodeWord, CodeWord]; name?: 
   "magic-light-ai": { words: ["Discount", "Coupon"], name: "Magiclight AI" },
   // Suggestions (2026-12-13): "santa barbara chocolate coupon code" and "… coupon" under the brand; "… promo code" and "… promo" vs only "… discount code".
   "premium-cocoa-powder-suppliers": { words: ["Coupon", "Promo"] },
+  // Suggestions (2026-12-23): "sunrise flour mill coupon code first order", "… coupon code", "… coupon", "… coupon code free shipping"; "… discount code", "… discount"; only "… promo code", "… promo".
+  "sunrise-flour-mill": { words: ["Coupon", "Discount"] },
 };
 
 const ALL: CodeWord[] = ["Discount", "Coupon", "Promo"];

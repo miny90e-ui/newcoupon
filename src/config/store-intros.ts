@@ -89,6 +89,8 @@ export const STORE_INTROS: Record<string, string> = {
     "SodaPup makes enrichment products for dogs: lick mats, slow-feeder bowls and trays, and tough nylon chew toys, many of them made in the USA.",
   "spinefitter-by-sissel":
     "Spinefitter by SISSEL makes the Spinefitter, a roller for working on the back, neck and shoulders, in regular and Mini sizes, plus a trigger point tool and online video workout courses.",
+  "sunrise-flour-mill":
+    "Sunrise Flour Mill mills organic heritage wheat in Minnesota: white, whole wheat, bread, pizza, pastry and pasta flour, plus pancake and waffle mixes, cereals, rye flour, cornmeal, wheat berries and sourdough starter kits.",
   "supreme-hair-and-beauty":
     "Supreme Hair & Beauty sells wigs, hair care and beauty supplies, from Carotone brightening cream to hair growth oil and semi-permanent hair color.",
   tabasquishy:

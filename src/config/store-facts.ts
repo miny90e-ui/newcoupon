@@ -609,6 +609,22 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     returns:
       "Spinefitter is sold by SISSEL in Germany. You can withdraw from a purchase within 14 days of receiving it without giving a reason, and SISSEL refunds the payment, including standard delivery, within 14 days. The buyer pays to send the item back, and sealed hygiene items can't be returned once opened.",
   },
+  "sunrise-flour-mill": {
+    checked: "2026-12-23",
+    shipping:
+      "Within the continental US, Sunrise Flour Mill ships free on orders of $150 or more. Orders from $70 to $149.99 pay a flat $9.99, or $14.99 if they weigh over 21 pounds, and smaller orders pay the carrier's rate. Alaska, Hawaii, Puerto Rico and other US territories always pay the carrier's rate, and P.O. boxes and APO/FPO addresses aren't served. Orders usually leave within 2–4 business days.",
+    returns:
+      "All sales are final: Sunrise Flour Mill doesn't take returns or exchanges. If something arrives damaged, defective or wrong, contact the mill as soon as possible with your order number and photos; it may send a replacement or a refund, and approved refunds go back to the original payment method within 10 business days.",
+    ways: [
+      {
+        title: "Subscribe and save",
+        q: "Does Sunrise Flour Mill have a subscription discount?",
+        text: "Yes. On the flours and mixes we checked on December 23, choosing Subscribe and save took 10% off, with a delivery every 30, 60, 90 or 120 days. The subscription renews and charges your card automatically until you cancel, which you can do from your account before the next order ships.",
+      },
+      { title: "Local pickup", text: "Orders placed online can be collected from the mill in Wyoming, Minnesota, on Tuesday, Wednesday and Thursday mornings from 9 to 12; choose pickup at checkout." },
+      { title: "Newsletter", text: "Sunrise Flour Mill's mailing list sends news of specials, deals and new products." },
+    ],
+  },
   "supreme-hair-and-beauty": {
     checked: "2026-12-12",
     shipping:
