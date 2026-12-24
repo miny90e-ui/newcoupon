@@ -79,6 +79,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Santa Barbara Chocolate sells chocolate and cocoa for baking: dark, milk and white chocolate couverture and chips, vegan chocolate, dark and high-flavanol cocoa powder, and bulk sizes for bakeries and chocolatiers.",
   rockbros:
     "ROCKBROS makes cycling gear, including bike lights, handlebar and frame bags, helmets, photochromic and polarized cycling glasses, gloves, jerseys and base layers, pedals, tools and folding bikes.",
+  "runners-essentials-by-without-limits":
+    "Runners Essentials by Without Limits sells a daily multivitamin made for runners, Ketone-IQ energy shots, running singlets, tanks and jackets, cycling and triathlon clothing, headwear, sport bags and water bottles.",
   simpletics:
     "Simpletics makes men's hair styling products, such as sea salt spray, hair clay, texture powder and curl mousse, sold alone or in styling kits, plus a silicone scalp scrubber.",
   sjcam:

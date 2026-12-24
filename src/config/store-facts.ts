@@ -445,21 +445,32 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "official-tymo-beauty": {
-    checked: "2026-11-25",
+    checked: "2026-12-24",
     shipping:
-      "Standard US shipping is free on orders of $76.99 or more after discounts and $7.95 below that, taking about 5–7 business days; express shipping (3–5 business days) costs extra. Alaska, Hawaii and Puerto Rico pay by weight, and TYMO can't ship to P.O. boxes.",
+      "Standard US shipping is free on orders of $76.99 or more after discounts and $7.95 below that, taking about 5–7 business days; express shipping (3–5 business days) costs extra. Alaska, Hawaii, Puerto Rico and the US Virgin Islands pay by weight and wait 8–12 business days, UK orders ship free from £69.99, and TYMO can't ship to P.O. boxes.",
     returns:
       "US orders can be returned within 30 days of purchase for an exchange, store credit or a refund, if the item is in good condition and in its original packaging; email TYMO's support first. The buyer pays return shipping. Gift cards, hair care items, accessories, free gifts and final-sale items can't be returned.",
     ways: [
       {
         title: "Christmas sale",
-        text: "When we checked on December 16, TYMO's Christmas Sale took 30% off sitewide.",
-        until: "2026-12-26",
-        short: "30% off sitewide",
+        text: "TYMO's Christmas Sale takes 40% off with the store's own code XMAS40 until December 25, 11:59pm PST.",
+        until: "2026-12-25",
+        short: "40% off sitewide",
       },
-      { title: "Education discount", text: "College students with a .edu email address can verify it on TYMO's Education Program page to get a 25% off code by email; it can't be combined with other codes." },
-      { title: "TYMO Rewards", text: "Members earn points on every dollar spent and 1,000 points on their birthday; 1,000 points take $10 off an order over $50. Higher tiers, reached by yearly spending, earn points faster." },
-      { title: "Free gift on bigger orders", text: "When we checked on November 25, TYMO's banner offered a free mystery box on orders of $130 or more." },
+      {
+        title: "Education discount",
+        q: "Does TYMO have a student discount?",
+        text: "Yes: college students over 16 with a .edu email address can verify it on TYMO's Education Program page to get a 25% off code by email. It works on all TYMO products but can't be combined with other codes on the same product.",
+      },
+      {
+        title: "Newsletter discount",
+        q: "Does TYMO have a first order discount?",
+        text: "TYMO's site offers a mystery discount for subscribing to its newsletter; it doesn't say how much it is before you sign up.",
+      },
+      { title: "TYMO Rewards", text: "Members earn 2 points on every $1 spent and 1,000 points on their birthday; 1,000 points take $10 off an order of $50 or more. Spending $250 in a year raises that to 4 points per $1 and adds a 20% off coupon, and $500 raises it to 6 points and adds a 25% off coupon." },
+      { title: "Refer a friend", text: "The rewards page says a referral gives your friend $10 and you $25." },
+      { title: "Bundles", text: "TYMO sells sets of its tools and hair care for less than buying them separately; discount codes don't work on them." },
+      { title: "Free gift on bigger orders", text: "When we checked on December 24, TYMO's banner offered a free mystery box on orders of $130 or more." },
     ],
   },
   outdoormaster: {
@@ -540,6 +551,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         text: "Active and retired military, their families and first responders who verify with GovX ID get a single-use 20% off code for one-time purchases.",
         q: "Does ROCKBROS have a military discount?",
       },
+    ],
+  },
+  "runners-essentials-by-without-limits": {
+    checked: "2026-12-24",
+    shipping:
+      "Runners Essentials ships in the continental US by USPS at a flat rate that depends on how many items you order, shown at checkout; Alaska and Hawaii may cost more, and there is no express option. Orders leave within 24 hours and usually arrive in 3–7 days. Clothing ships worldwide, while international vitamin orders are limited to a 3-month supply each.",
+    returns:
+      "Vitamins can be returned within 30 days of purchase, even with one bottle opened, for a refund minus the original shipping; any other bottles must be unopened. Clothing can be returned or exchanged within 60 days of the shipping date. The buyer pays return shipping, and you ask the store for a return authorization first.",
+    ways: [
+      { title: "First-order discount", text: "Signing up for emails on the store's home page gets $10 off a first order of $50 or more." },
+      { title: "Subscribe and save", text: "The store says subscribing to its daily vitamin saves up to 35% and ships free; a subscription renews automatically and can be skipped or cancelled at any time." },
+      { title: "Loyalty points", text: "Joining is free. The rewards page lists 5 points for every $1 spent and 100 points on your birthday; 500 points make a $5 coupon and 1,000 points a $10 one." },
+      { title: "Sale", text: "Marked-down running tops, a jacket and accessories are in the store's Sale collection." },
     ],
   },
   simpletics: {
