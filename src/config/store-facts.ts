@@ -79,13 +79,13 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "americas-favorite-toffee": {
-    checked: "2026-12-04",
+    checked: "2026-12-25",
     shipping:
-      "US orders over $50 ship free, as long as the total is still over $50 after a coupon code is applied; below that, the cost depends on weight and distance from Michigan. Orders usually ship the next day, except on weekends and holidays. Dave's Sweet Tooth also ships to Canada, without the free shipping offer.",
+      "US orders over $50 ship free, as long as the total is still over $50 after a coupon code is applied; below that, the cost depends on weight and distance from Michigan. Orders usually ship the next day, except on weekends and holidays. Dave's Sweet Tooth also ships to Canada, without the free shipping offer. An address can only be changed before the tracking number is issued.",
     returns:
-      "Toffee is perishable, so Dave's Sweet Tooth doesn't take returns; gift cards can't be returned either. If the wrong product arrives, or the toffee arrives melted, email the store: it offers a refund or replacement, depending on the shipping method you chose.",
+      "Toffee is perishable, so all sales are final and Dave's Sweet Tooth asks buyers not to mail it back; gift cards can't be returned either. If the wrong product arrives, or the toffee arrives melted, email the store: it offers a refund or replacement, depending on the shipping method you chose.",
     ways: [
-      { title: "Bundles and variety packs", text: "Dave's Sweet Tooth sells toffee bundles and variety packs, like a 12-flavor pack; several were on sale when we checked." },
+      { title: "Bundles and variety packs", text: "Dave's Sweet Tooth sells toffee bundles and variety packs. When we checked on December 25, four of its five bundles were on sale, including the 12-flavor pack at $69.99 instead of $101.88." },
       { title: "Mailing list", text: "Dave's Sweet Tooth sends member-only deals to its mailing list." },
     ],
   },
@@ -164,18 +164,18 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "fang-nyc": {
-    checked: "2026-12-01",
+    checked: "2026-12-25",
     shipping:
-      "Orders to the US, Canada, Mexico and the UK ship free over $150 and cost $10 below that, arriving in 2–8 business days. Worldwide express shipping is free over $250 and $15 below that. Orders are processed in 1–3 business days.",
+      "US orders of $150 or more ship free; below that, standard shipping is a flat $10 and takes 2–8 business days, and express is $30 for 2–3 business days. Outside the US, express shipping is free from $150 and $15 below that, with duties and taxes included. Orders are processed in 1–3 business days and can't be cancelled.",
     returns:
-      "Unworn items with their tags can be returned within 14 days of the ship date, after emailing FANG first; underwear, swimwear and sale items can't be returned. In the US, FANG sends a return label and takes its cost out of the refund.",
+      "Full-priced items, unworn and with their tags, can be returned or exchanged within 14 days of delivery, after emailing FANG first; underwear, swimwear and sale items are final sale. In the US, FANG sends a return label and takes its cost out of the refund; from other countries, the buyer pays for the return.",
     ways: [
       {
         title: "Newsletter coupon",
         q: "Is there a FANG NYC discount for signing up?",
         text: "Yes: FANG NYC's site offers 10% off for subscribing to its email list.",
       },
-      { title: "Sale", text: "FANG NYC keeps a Sale collection of marked-down styles." },
+      { title: "Sale", text: "FANG NYC keeps a Sale collection of marked-down styles, with 79 products in it when we checked on December 25. Sale items can't be returned." },
     ],
   },
   "godiva-s-secret": {
@@ -233,9 +233,9 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   jennibag: {
-    checked: "2026-12-04",
+    checked: "2026-12-25",
     shipping:
-      "JenniBag charges one flat rate to ship anywhere in the world. Orders take 2–5 business days to reach the carrier, then about 7–14 business days to the US and 10–14 to Canada and Europe. Import duties, if any, are the buyer's to pay.",
+      "JenniBag charges one flat rate to ship anywhere in the world. Orders take 2–5 business days to reach the carrier, or up to 10 days around major holidays, then about 7–14 business days to the US, 10–14 to Canada and Europe and 10–21 to Australia and New Zealand. Import duties, if any, are the buyer's to pay.",
     returns:
       "Undamaged items in their original packaging can be returned or exchanged within 30 days of purchase, after emailing JenniBag, and the buyer pays return shipping. A damaged or faulty item has to be reported within 48 hours of delivery.",
     ways: [
@@ -246,7 +246,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
       {
         title: "Free gifts without a code",
-        text: "JenniBag says a free shoe bag is added to every order automatically, and Roller Edition orders get a free set of packing cubes as well.",
+        text: "JenniBag says a free shoe bag is added to every order automatically, Roller Edition orders get a free set of packing cubes as well, and orders with two bags get double the gifts.",
       },
     ],
   },
