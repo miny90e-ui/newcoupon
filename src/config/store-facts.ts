@@ -392,6 +392,17 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       },
     ],
   },
+  mombella: {
+    checked: "2026-12-26",
+    shipping:
+      "US orders of $10 or more ship free, and smaller orders pay $1. Mombella sends orders to its fulfillment center within 12 hours and says they then arrive within 5 days, or 7–9 days around holidays like Thanksgiving and Christmas.",
+    returns:
+      "Mombella takes a product back if it arrives damaged, turns out to be faulty or your baby can't use it properly; in that last case you can swap it for another one free. Contact the store by email within 7 days of receiving it, with photos of any damage. The item needs its original packaging, the same condition and proof of purchase, and there's no restocking fee.",
+    ways: [
+      { title: "Bottle gift sets", text: "Mombella sells its feeding bottles in gift sets. When we checked on December 26, the 4oz and 7oz two-bottle set was $51.74 instead of $68.99." },
+      { title: "Mailing list", text: "Mombella sends news of its sales to email subscribers." },
+    ],
+  },
   "my-cluck-hut": {
     checked: "2026-12-09",
     shipping: "Shipping is free on orders of $62 or more (merch sent by a third party doesn't count toward it). Orders ship by USPS or UPS in 1–3 business days.",
@@ -669,6 +680,22 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       "A return can be requested within 30 days of delivery by emailing TabaSquishy first; keep the package and seal unopened. If the mistake or defect is TabaSquishy's, the refund is full, return shipping included; after a change of mind, the buyer pays the return shipping. Quality problems must be reported with photos within 5 business days of delivery.",
     ways: [{ title: "Newsletter", text: "TabaSquishy sends its seasonal discounts and promotions to newsletter subscribers." }],
   },
+  tabs: {
+    checked: "2026-12-26",
+    shipping:
+      "Tabs ships by DHL from $6.97, with tracking, or by faster FedEx service at a price shown at checkout. Standard delivery takes 3–7 days, in plain, insulated packaging. Most orders leave the same day, Monday to Saturday, except on holidays. Tabs also takes orders from outside the US, but doesn't refund shipments that customs seizes.",
+    returns:
+      "Tabs refunds its chocolate and Dream Tongue Tabs, opened or not, if you email within 30 days of delivery; it may ask for the product back first. Fragrances can be refunded within 30 days too, and you may keep the bottle. If something arrives damaged or melted, send a photo for a replacement.",
+    ways: [
+      {
+        title: "First-order offer",
+        q: "Does Tabs have a first order discount?",
+        text: "Yes. When we checked on December 26, the sign-up form on tabs.co offered 20% off a first order of the original chocolate.",
+      },
+      { title: "Autoship", text: "Getting the chocolate every 30, 60 or 90 days takes 10% off each box, with free shipping from the second order. You can cancel by email before the next order ships." },
+      { title: "Bigger packs and bundles", text: "One box of chocolate is $29.99; the price per box drops 7% with two boxes and 16% with three. The perfume and tongue tab bundles save 7–28% and ship free in the US." },
+    ],
+  },
   syncwire: {
     checked: "2026-12-18",
     shipping:
@@ -731,6 +758,17 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         title: "Pre-owned watches",
         text: "Watchdives runs a pre-owned store with listings for US delivery. When we checked, selected pre-owned watches were 10% off when you buy two, 15% off for three and 20% off for four or more, with no code needed.",
       },
+    ],
+  },
+  yofidra: {
+    checked: "2026-12-26",
+    shipping:
+      "Orders usually leave within 3 business days, from warehouses in Germany, France, the US and other places, with carriers like DHL, FedEx and GLS. Average delivery is 6–10 business days to the US, 3–7 to Europe and 10–15 to Canada; holidays and customs can add time.",
+    returns:
+      "YOFIDRA accepts returns within 30 days of receipt. Faulty or wrong items go back free; after a change of mind, the buyer pays return shipping and a 5% restocking fee. Ask support for the return address first, as the one on the package isn't valid. Tools bought from its own store have a 1-year warranty and batteries 6 months.",
+    ways: [
+      { title: "First-order offer", text: "YOFIDRA gives 10% off a first order for joining its newsletter." },
+      { title: "Tool sets", text: "YOFIDRA sells cordless combo kits, such as a drill with a circular saw or an impact wrench with an angle grinder." },
     ],
   },
   "zuma-nutrition": {

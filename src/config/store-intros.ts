@@ -57,6 +57,8 @@ export const STORE_INTROS: Record<string, string> = {
     "MAUV STUDIO sells Y2K, aesthetic and alternative fashion for Gen Z: jackets, cardigans and sweaters, corset skirts, dresses and tops, plus menswear and accessories.",
   mewcats:
     "Mewcats sells furniture and gear for cats: cat trees and floor-to-ceiling climbing towers, wall shelves, cat beds, carriers, backpacks and strollers, plus clothes for hairless cats and toys.",
+  mombella:
+    "Mombella makes baby care products: silicone teethers like the Mimi Mushroom, pacifiers, feeding bottles, straw and sippy cups, suction plates and bowls, baby toothbrushes, contour pillows and corner guards.",
   "my-cluck-hut":
     "My Cluck Hut makes soap bars in scents like Cedar Orange, Apple Champagne and Rustic Woods, plus lip care and other bath and body products.",
   niepce:
@@ -97,6 +99,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Supreme Hair & Beauty sells wigs, hair care and beauty supplies, from Carotone brightening cream to hair growth oil and semi-permanent hair color.",
   tabasquishy:
     "TabaSquishy makes soft squishy fidget toys shaped like cakes, animals and seasonal characters, plus blind boxes, mystery bags, Christmas gift boxes and DIY squishy kits.",
+  tabs:
+    "Tabs makes Tabs Chocolate, a couples chocolate for adults in dark, pink cherry and dairy-free oat milk flavors, plus Groove, Chill, Boost and Dream tongue tabs and the Muse and Gravity pheromone perfumes.",
   syncwire:
     "Syncwire makes car and phone accessories: Bluetooth FM transmitters, car chargers, magnetic car phone mounts, magnetic phone grips and ring stands, phone tripods, waterproof phone pouches, audio cables and screen protectors.",
   "tarkine-athletics":
@@ -105,6 +109,8 @@ export const STORE_INTROS: Record<string, string> = {
     "TriVita sells vitamins and daily supplements, such as Nopalea cactus juice, slow-dissolve B-12, MyoHealth for muscles, beetroot gummies and multi collagen.",
   watchdives:
     "Watchdives makes dive and dress watches, including titanium automatic divers and quartz chronographs, plus rubber watch straps you cut to size.",
+  yofidra:
+    "YOFIDRA makes cordless power tools, many of them compatible with Makita 18V batteries: impact wrenches, drills, angle grinders, chainsaws, grass trimmers, leaf blowers and snow shovels, plus batteries, drill bits and other accessories.",
   "zuma-nutrition":
     "Zuma Nutrition makes liquid herbal tonics and capsules, such as fulvic acid with trace minerals, turmeric curcumin and sleep support, plus clean hair and skin care and multi-product protocols for gut, liver and skin.",
 };
