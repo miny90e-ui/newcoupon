@@ -395,7 +395,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
   mombella: {
     checked: "2026-12-26",
     shipping:
-      "US orders of $10 or more ship free, and smaller orders pay $1. Mombella sends orders to its fulfillment center within 12 hours and says they then arrive within 5 days, or 7–9 days around holidays like Thanksgiving and Christmas.",
+      "US and Canadian orders of $30 or more ship free, with no code needed. Below that, shipping is $3 from $20, $5 from $6.01 and $6 on anything smaller. Mombella hands orders to its fulfillment center within 12 business hours and estimates 5–8 business days for US delivery, longer around holidays.",
     returns:
       "Mombella takes a product back if it arrives damaged, turns out to be faulty or your baby can't use it properly; in that last case you can swap it for another one free. Contact the store by email within 7 days of receiving it, with photos of any damage. The item needs its original packaging, the same condition and proof of purchase, and there's no restocking fee.",
     ways: [
