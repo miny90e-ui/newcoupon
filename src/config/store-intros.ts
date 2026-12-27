@@ -29,6 +29,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Griffy's Organics is a New Jersey juice bar selling raw cold-pressed juices and juice cleanses, sea moss gels, wellness shots, plus supplements like electrolytes, lion's mane tincture and plant protein.",
   "im-peccable-chicken":
     "Im'peccable Chicken, seen on Shark Tank, sells cooked, ready-to-eat chicken breast packs in Teriyaki, Orange Habanero and Pepper flavors, shipped cold in boxes of 16 to 48 packs.",
+  "htvront-uk-store":
+    "HTVRONT UK sells heat presses for T-shirts, tumblers, hats and phone cases, cutting machines and DTF printing supplies, plus heat transfer vinyl, adhesive vinyl, sublimation blanks and craft tools.",
   imagix:
     "Imagix makes the Imagix Crystal Ball, a screen-free AI toy for kids: talking hologram characters inside the ball tell stories, play games and answer questions.",
   "intense-oud":
@@ -39,6 +41,8 @@ export const STORE_INTROS: Record<string, string> = {
     "JOYROOM makes charging gear and phone accessories: wall chargers, power banks, charging cables, car chargers, car, bike and motorcycle phone mounts, Starlink car adapters, cable clips, open-ear and wireless earbuds and smartwatches.",
   knork:
     "KNORK makes forged stainless steel flatware with a fork that cuts, sold as flatware sets, open stock pieces, serving sets, titanium-coated colored lines and eco party and travel sets.",
+  "kore-kawaii":
+    "Kore Kawaii sells cute Japanese-inspired things: plushies, hoodies, pajamas and Lolita fashion, bags and jewelry, bedding and room decor, stationery and stickers, blind boxes and anime figures.",
   lensmart:
     "Lensmart sells prescription eyeglasses and sunglasses online for women, men and kids, plus sports glasses, daily contact lenses and eyewear accessories.",
   "litlookz-studio":
@@ -105,6 +109,8 @@ export const STORE_INTROS: Record<string, string> = {
     "Syncwire makes car and phone accessories: Bluetooth FM transmitters, car chargers, magnetic car phone mounts, magnetic phone grips and ring stands, phone tripods, waterproof phone pouches, audio cables and screen protectors.",
   "tarkine-athletics":
     "Tarkine is an Australian running brand making road, trail and casual running shoes with recycled materials, plus running tees, singlets, shorts, caps, socks and sunglasses.",
+  "thailand-betta-fish":
+    "Thailand Betta Fish sells live betta fish shipped from Thailand, including halfmoon, koi, dumbo, giant and wild types, single or in pairs, plus flowerhorns and guppies.",
   trivita:
     "TriVita sells vitamins and daily supplements, such as Nopalea cactus juice, slow-dissolve B-12, MyoHealth for muscles, beetroot gummies and multi collagen.",
   watchdives:

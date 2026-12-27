@@ -214,6 +214,22 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Loyalty program", text: "Im'peccable Chicken runs a loyalty program." },
     ],
   },
+  "htvront-uk-store": {
+    checked: "2026-12-27",
+    shipping:
+      "Standard delivery is free over £39 in mainland UK and over £89 in Northern Ireland, and £7.99 below that. Orders are processed within 48 hours on business days, then take 3–7 business days. Priority delivery takes 2–5 and costs £12 above those amounts or £18 below. Heat presses can't go to a P.O. box, and an order may arrive in several parcels.",
+    returns:
+      "HTVRONT UK takes returns within 30 days of delivery if the item is unused, with its tags, original packaging and proof of purchase; email support first, as unannounced returns aren't accepted. Sale items and gift cards can't be returned. Report a damaged parcel or missing items with photos within 3 business days.",
+    ways: [
+      {
+        title: "Christmas and New Year gift",
+        text: "Until January 7, HTVRONT UK adds £10 of free materials for every £100 spent, and says the offer can be combined with codes.",
+        until: "2027-01-07",
+      },
+      { title: "New subscriber page", text: "HTVRONT UK has a page for new subscribers with codes for individual machines and a free gift, one per order." },
+      { title: "Machine kits and multi-buy deals", text: "Heat presses also come in kits with materials and accessories, and a Multi-Buy page collects vinyl, phone case and heat press supplies that cost less when you buy more." },
+    ],
+  },
   imagix: {
     checked: "2026-12-11",
     shipping:
@@ -268,6 +284,19 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     shipping: "KNORK's site offers free shipping on orders over $100.",
     returns:
       "Unused items in their original packaging can be returned within 30 days of delivery for a refund or exchange, with proof of purchase. Report a faulty or damaged piece within 48 hours and KNORK replaces it free with a prepaid label; otherwise the buyer pays return shipping, and swapping for a different product gives store credit.",
+  },
+  "kore-kawaii": {
+    checked: "2026-12-27",
+    shipping:
+      "Kore Kawaii ships worldwide free of charge, except anime figures, snacks and drinks, which are sent within the US only. Orders are processed in 1–3 business days and most arrive in 5–10 business days; some furniture can take up to 45 days. Customs fees or VAT may apply in some countries.",
+    returns:
+      "You have 14 days from delivery to return new, unused items with their tags for a refund, store credit or an exchange; start in the returns portal, as unapproved returns aren't processed. Blind boxes and furniture can't be returned. Return shipping is free only if you added Checkout+ to the order, which also covers loss or damage in transit.",
+    ways: [
+      {
+        title: "Teacher discount",
+        text: "Verified teachers get 20% off at Kore Kawaii. Email the store from a school address, or use the form on its teacher page, to receive the code.",
+      },
+    ],
   },
   lensmart: {
     checked: "2026-12-16",
@@ -724,6 +753,23 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Deals page", text: "When we checked on December 22, Tarkine's Deals page had up to 15% off selected shoes, tees and caps, plus a bigger clearance markdown on the Pademelon, with no code needed." },
       { title: "Re-Run shoes", text: "Tarkine's Re-Run range gives shoes a second life and sells them for less than new pairs." },
       { title: "Rewards program", text: "Tarkine runs its own rewards program." },
+    ],
+  },
+  "thailand-betta-fish": {
+    checked: "2026-12-27",
+    shipping:
+      "The fish fly from Thailand on scheduled dates, not daily, and checkout confirms your departure date. The shipping page gives 3–5 business days in transit to the US and UK, while the shipping policy allows 5–7 for processing and 5–7 more for US delivery. The store says the shipping price at checkout includes customs. An adult has to sign, and P.O. boxes aren't served.",
+    returns:
+      "Live fish can't be returned. If one arrives dead, contact the store within 12 hours of delivery with clear photos of it in the unopened bag; the guarantee refunds the price of the fish, not the shipping. The store's pages disagree on whether flowerhorns are covered, so ask before you order one. Canceling before the fish ship costs a 10% fee.",
+    ways: [
+      {
+        title: "Holiday deal",
+        text: "Thailand Betta Fish's home page announces $20 off sitewide through December 31, 2026.",
+        until: "2026-12-31",
+        short: "$20 off sitewide",
+      },
+      { title: "Email list", text: "Subscribers to the store's emails get special offers, giveaways and deals on rare bettas." },
+      { title: "Wholesale", text: "Thailand Betta Fish also sells bettas in bulk at wholesale prices; the live arrival guarantee doesn't apply to those orders." },
     ],
   },
   trivita: {
