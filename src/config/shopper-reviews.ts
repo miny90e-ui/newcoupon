@@ -20,23 +20,23 @@ export const REVIEWS_CHECKED = "2026-12-20";
 /** Keyed by store slug, in the order shown. */
 export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   watchdives: {
-    sources: [{ site: "Trustpilot", rating: 4.8, count: 436, url: "https://www.trustpilot.com/review/watchdives.com" }],
+    sources: [{ site: "Trustpilot", rating: 4.8, count: 440, url: "https://www.trustpilot.com/review/watchdives.com" }],
     liked: "Watches that feel well finished for the price, careful packaging and helpful support. The latest reviews are almost all 5-star.",
   },
   "my-cluck-hut": {
-    sources: [{ site: "Judge.me", rating: 4.97, count: 3388, url: "https://judge.me/reviews/stores/mycluckhut.com" }],
+    sources: [{ site: "Judge.me", rating: 4.97, count: 3405, url: "https://judge.me/reviews/stores/mycluckhut.com" }],
     liked: "The soap bars are the most reviewed items, and each best-selling scent is rated 4.9 or higher.",
   },
   jennibag: {
     sources: [
       { site: "Judge.me", rating: 4.85, count: 53324, url: "https://judge.me/reviews/stores/jennibag.com" },
-      { site: "Trustpilot", rating: 2.9, count: 422, url: "https://www.trustpilot.com/review/jennibag.com" },
+      { site: "Trustpilot", rating: 2.9, count: 428, url: "https://www.trustpilot.com/review/jennibag.com" },
     ],
     liked: "Fits under the seat as a personal item, so many travellers skip the carry-on fee.",
-    disliked: "Recent Trustpilot reviews mention slow customer service and a zipper that broke early.",
+    disliked: "Recent Trustpilot reviews mention orders still missing after about a month and a compression bag that did not work well.",
   },
   "sodapup-true-dogs-llc": {
-    sources: [{ site: "Judge.me", rating: 4.86, count: 1096, url: "https://judge.me/reviews/stores/sodapup.com" }],
+    sources: [{ site: "Judge.me", rating: 4.85, count: 1106, url: "https://judge.me/reviews/stores/sodapup.com" }],
     liked: "Lick mats and slow-feeder trays, the best sellers, are rated 4.8 to 5 by buyers.",
   },
   comenii: {
@@ -45,9 +45,9 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Some buyers waited a long time for delivery or found returns hard.",
   },
   "atk-gaming-gear": {
-    sources: [{ site: "Trustpilot", rating: 4.2, count: 387, url: "https://www.trustpilot.com/review/atk.store" }],
+    sources: [{ site: "Trustpilot", rating: 4.0, count: 394, url: "https://www.trustpilot.com/review/atk.store" }],
     liked: "Very light mice, solid build and fair prices, with discounts through the year.",
-    disliked: "Complaints about shipping delays and delivery costs.",
+    disliked: "Most of the latest reviews are about orders that arrived late or not at all, and one buyer got the wrong item.",
   },
   drleo: {
     sources: [
@@ -79,9 +79,9 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     ],
   },
   "godiva-s-secret": {
-    sources: [{ site: "Trustpilot", rating: 3.2, count: 48, url: "https://www.trustpilot.com/review/godivassecretwigs.com" }],
+    sources: [{ site: "Trustpilot", rating: 2.9, count: 49, url: "https://www.trustpilot.com/review/godivassecretwigs.com" }],
     liked: "Easy, wearable wigs and friendly help over the phone.",
-    disliked: "Some dislike the return policy, and one topper didn't match its photos.",
+    disliked: "Some dislike the return policy or the shipping and import costs, and a few got a wig or item that didn't match what they ordered.",
   },
   trivita: {
     sources: [
@@ -95,7 +95,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   },
   lovful: {
     sources: [
-      { site: "Judge.me", rating: 4.91, count: 2038, url: "https://judge.me/reviews/stores/lovful.com" },
+      { site: "Judge.me", rating: 4.91, count: 2042, url: "https://judge.me/reviews/stores/lovful.com" },
       { site: "Trustpilot", rating: 2.7, count: 24, url: "https://www.trustpilot.com/review/lovful.com" },
     ],
     liked: "Buyers say the press-on nails look salon-made, fit well and last a long time.",
@@ -107,9 +107,9 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   "6am-nutrition": {
     sources: [
       { site: "6amrun.com", product: "Marathon", rating: 4.89, count: 342, url: "https://6amrun.com/products/marathon" },
-      { site: "Trustpilot", rating: 1.4, count: 91, url: "https://www.trustpilot.com/review/6amrun.com" },
+      { site: "Trustpilot", rating: 1.4, count: 92, url: "https://www.trustpilot.com/review/6amrun.com" },
     ],
-    disliked: "Recent Trustpilot reviews report orders that never shipped, slow refunds and marketing emails that are hard to stop.",
+    disliked: "Recent Trustpilot reviews report missing or wrong items, slow refunds and marketing emails that are hard to stop.",
   },
   mewcats: {
     sources: [
@@ -149,7 +149,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Many reviews mention very slow delivery, wrong or missing items and slow replies.",
   },
   "all-naturell-healing": {
-    sources: [{ site: "Judge.me", rating: 4.89, count: 3691, url: "https://judge.me/reviews/stores/allnaturellhealing.com" }],
+    sources: [{ site: "Judge.me", rating: 4.89, count: 3696, url: "https://judge.me/reviews/stores/allnaturellhealing.com" }],
   },
   mauvstudio: {
     sources: [
@@ -180,7 +180,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "One reviewer could not easily stop a subscription.",
   },
   "spinefitter-by-sissel": {
-    sources: [{ site: "Judge.me", rating: 4.59, count: 226, url: "https://judge.me/reviews/stores/spinefitter.com" }],
+    sources: [{ site: "Judge.me", rating: 4.59, count: 228, url: "https://judge.me/reviews/stores/spinefitter.com" }],
   },
   "cowboy-colostrum": {
     sources: [
@@ -212,7 +212,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     ],
   },
   "tarkine-athletics": {
-    sources: [{ site: "Judge.me", rating: 4.87, count: 2916, url: "https://judge.me/reviews/stores/tarkine.com" }],
+    sources: [{ site: "Judge.me", rating: 4.87, count: 2936, url: "https://judge.me/reviews/stores/tarkine.com" }],
   },
   "intense-oud": {
     sources: [{ site: "Trustpilot", rating: 3.0, count: 11, url: "https://www.trustpilot.com/review/www.intenseoud.com" }],
@@ -224,21 +224,21 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Most recent reviews are about a fire-risk recall of some hand warmers and refunds that were slow or never came.",
   },
   "pj-paul-jones": {
-    sources: [{ site: "Trustpilot", rating: 2.0, count: 74, url: "https://www.trustpilot.com/review/pjpauljones.com" }],
+    sources: [{ site: "Trustpilot", rating: 2.8, count: 75, url: "https://www.trustpilot.com/review/pjpauljones.com" }],
     disliked: "Many reviewers say orders took weeks, arrived only in part or not at all, and emails went unanswered.",
   },
   "official-tymo-beauty": {
-    sources: [{ site: "Trustpilot", rating: 4.2, count: 5335, url: "https://www.trustpilot.com/review/tymobeauty.com" }],
+    sources: [{ site: "Trustpilot", rating: 4.2, count: 5407, url: "https://www.trustpilot.com/review/tymobeauty.com" }],
     liked: "Most reviewers say the hair tools are easy to use and leave hair smooth and straight in minutes.",
     disliked: "Some mention slow or lost parcels, hard-to-reach support and tools that stopped working.",
   },
   pelsbarn: {
-    sources: [{ site: "Trustpilot", rating: 4.0, count: 5132, url: "https://www.trustpilot.com/review/pelsbarn.co" }],
+    sources: [{ site: "Trustpilot", rating: 4.0, count: 5283, url: "https://www.trustpilot.com/review/pelsbarn.co" }],
     liked: "Most recent reviewers say their dogs love the beds, couch covers and car seats, and that shipping was quick.",
     disliked: "One recent reviewer says the dog bed they got looked used.",
   },
   tabasquishy: {
-    sources: [{ site: "Trustpilot", rating: 1.7, count: 41, url: "https://www.trustpilot.com/review/tabasquishy.com" }],
+    sources: [{ site: "Trustpilot", rating: 1.7, count: 42, url: "https://www.trustpilot.com/review/tabasquishy.com" }],
     liked: "A few buyers like the cute designs and careful packaging, and gave the toys as gifts.",
     disliked: "Most reviews say the squishies tore or turned sticky soon, and that refunds meant paying to ship items back abroad.",
   },
@@ -258,7 +258,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   },
   rockbros: {
     sources: [
-      { site: "Trustpilot", rating: 4.0, count: 86, url: "https://www.trustpilot.com/review/rockbrosbike.us" },
+      { site: "Trustpilot", rating: 4.0, count: 85, url: "https://www.trustpilot.com/review/rockbrosbike.us" },
       {
         site: "rockbrosbike.us",
         product: "360° Adjustable Handlebar Bike Mirror",
@@ -271,7 +271,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
     disliked: "Some mention parcels that took weeks to arrive and returns that were hard to arrange.",
   },
   knork: {
-    sources: [{ site: "Trustpilot", rating: 4.7, count: 210, url: "https://www.trustpilot.com/review/knork.net" }],
+    sources: [{ site: "Trustpilot", rating: 4.7, count: 213, url: "https://www.trustpilot.com/review/knork.net" }],
     liked: "Buyers like the solid, comfortable feel of the flatware, fast shipping and sets that last through years of dishwashing.",
   },
   outdoormaster: {
@@ -288,18 +288,18 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
         count: 891,
         url: "https://simpletics.com/products/salt-spray",
       },
-      { site: "Trustpilot", rating: 1.9, count: 23, url: "https://www.trustpilot.com/review/simpletics.com" },
+      { site: "Trustpilot", rating: 1.8, count: 25, url: "https://www.trustpilot.com/review/simpletics.com" },
     ],
     disliked: "Trustpilot reviewers mention orders that never arrived, unanswered emails and a subscription they did not mean to start.",
   },
   lensmart: {
-    sources: [{ site: "Trustpilot", rating: 4.5, count: 12206, url: "https://www.trustpilot.com/review/lensmartonline.com" }],
+    sources: [{ site: "Trustpilot", rating: 4.5, count: 12265, url: "https://www.trustpilot.com/review/lensmartonline.com" }],
     liked: "Shoppers like the wide choice of stylish, light frames at low prices, and support that fixes order mistakes.",
     disliked: "Some reviewers waited a long time for delivery.",
   },
   "magic-john": {
     sources: [
-      { site: "Trustpilot", rating: 4.2, count: 865, url: "https://www.trustpilot.com/review/magicjohn.com" },
+      { site: "Trustpilot", rating: 4.2, count: 882, url: "https://www.trustpilot.com/review/magicjohn.com" },
       {
         site: "magicjohn.com",
         product: "Gen 3 Screen Protector",
@@ -313,7 +313,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   },
   niepce: {
     sources: [
-      { site: "Judge.me", rating: 4.56, count: 1633, url: "https://judge.me/reviews/stores/niepceinc.com" },
+      { site: "Judge.me", rating: 4.55, count: 1666, url: "https://judge.me/reviews/stores/niepceinc.com" },
       { site: "Trustpilot", rating: 2.5, count: 12, url: "https://www.trustpilot.com/review/niepceinc.com" },
     ],
     liked: "Buyers like the soft hoodies and the 90s-style sneakers.",
@@ -342,7 +342,7 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
   },
   joyroom: {
     sources: [
-      { site: "Judge.me", rating: 4.36, count: 247, url: "https://judge.me/reviews/stores/www.joyroom.com" },
+      { site: "Judge.me", rating: 4.35, count: 247, url: "https://judge.me/reviews/stores/www.joyroom.com" },
       {
         site: "joyroom.com",
         product: "PODIX 140W 5-Port GaN Charger",
@@ -352,6 +352,24 @@ export const SHOPPER_REVIEWS: Record<string, ShopperReviews> = {
       },
     ],
     liked: "Buyers like the small watch chargers and magnetic cable organizers, and say they work well.",
+  },
+  "finisher-secrets": {
+    sources: [{ site: "Trustpilot", rating: 4.6, count: 29, url: "https://www.trustpilot.com/review/finishersecrets.com" }],
+    liked: "Buyers find the Finisher's Journal simple and well organised, and say it helps them stick to their goals.",
+  },
+  "gimsun-custom": {
+    sources: [{ site: "Trustpilot", rating: 4.2, count: 15, url: "https://www.trustpilot.com/review/gimsuncustom.com" }],
+    liked: "Buyers like the quality of the custom keyboards and keycaps, and the helpful support.",
+    disliked: "One buyer says the symbols on some keys did not match their functions.",
+  },
+  tabs: {
+    sources: [{ site: "Trustpilot", rating: 2.0, count: 10, url: "https://www.trustpilot.com/review/tabs.co" }],
+    disliked: "Reviewers mention slow or missing orders, chocolate that did nothing for them and trouble getting help.",
+  },
+  yofidra: {
+    sources: [{ site: "Trustpilot", rating: 3.5, count: 59, url: "https://www.trustpilot.com/review/yofidratool.com" }],
+    liked: "Recent buyers like the price and quality of the tools, and support that replaced a wrong charger quickly.",
+    disliked: "One buyer never got their order and was sent to the courier, and another felt their tool was unsafe.",
   },
 };
 
