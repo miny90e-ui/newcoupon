@@ -23,6 +23,12 @@ export const STORE_INTROS: Record<string, string> = {
     "DrLeo makes dermatologist-developed skincare for breakouts and uneven tone, such as a white clay mask, a salicylic acid drying lotion and niacinamide brightening cream and toner.",
   "fang-nyc":
     "FANG NYC is a gender-expansive fashion label built around statement knitwear: knit tops, dresses and skirts, plus denim, leather jackets and coats, and jewelry.",
+  fabscrap:
+    "FABSCRAP is a New York textile recycling non-profit that resells the fashion and interiors industry's leftover materials: fabric by the yard, cut pieces, leather, yarn cones, trims, scrap packs and sample clothing.",
+  "finisher-secrets":
+    "Finisher Secrets makes paper planning tools: the 90-day Finisher's Journal, daily task and habit cards with a desk stand, a 4 ft wall calendar, a focus timer and pens, plus digital planning templates.",
+  "gimsun-custom":
+    "Gimsun Custom prints keycaps from your own artwork, as single keys or full PBT sets, and sells custom and ready-made mechanical keyboards, barebone kits, switches and custom mousepads.",
   "godiva-s-secret":
     "Godiva's Secret sells ready-to-wear wigs and the care to go with them: root touch-up, shine reducer, hold spray, shampoo and conditioner made for wigs.",
   "griffy-s-organics":

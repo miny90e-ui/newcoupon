@@ -178,6 +178,46 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Sale", text: "FANG NYC keeps a Sale collection of marked-down styles, with 79 products in it when we checked on December 25. Sale items can't be returned." },
     ],
   },
+  fabscrap: {
+    checked: "2026-12-29",
+    shipping:
+      "Fabric orders over $100 ship free with no code; yarn cones, faux fur, upholstery, leather hides and wholesale items don't count. Below that, shipping depends on weight, or you can pick up free at the Brooklyn warehouse. Orders take about 3–5 business days to pack and 2–5 to arrive. FABSCRAP doesn't ship outside the US. The warehouse is closed until January 6, 2027, so orders placed now ship after it reopens.",
+    returns:
+      "All FABSCRAP sales are final, with no refunds. You can cancel an online order by email within 12 hours of placing it, as long as it hasn't shipped. If there's a problem with an order, FABSCRAP asks you to email its online store team with the order number.",
+    ways: [
+      {
+        title: "Gift card offer",
+        text: "Through January 4, 2027, one gift card is free when you put three in your cart, with no code needed. The cards never expire and work online and in the Brooklyn store.",
+        until: "2027-01-04",
+      },
+      { title: "Sale and scrap packs", text: "FABSCRAP keeps a Sale collection of marked-down cuts, and sells packs of smaller pieces sorted by color or material, such as denim, lace, leather and knit." },
+    ],
+  },
+  "finisher-secrets": {
+    checked: "2026-12-29",
+    shipping:
+      "Finisher Secrets' pages disagree on free US shipping: the home page says orders over $75, the shipping policy says $50 or more in the continental US, so check the total at checkout. Orders are processed in 1 business day, then take 3–7 business days, or 2–3 expedited. It also ships to select countries in about 7–21 business days, with duties paid by the buyer.",
+    returns:
+      "Finisher Secrets gives a full refund on returns requested within 90 days of delivery, even if the product has been used, as long as it isn't damaged by misuse. Email support for a return number first; the store pays the return shipping. Report a damaged or missing parcel within 7 days.",
+    ways: [
+      {
+        title: "Bulk orders",
+        text: "Finisher Secrets lists its own codes for bulk journal orders: 25% off 10–29 journals, 30% off 30–49, 35% off 50 or more and 40% off 100.",
+      },
+      { title: "Sets", text: "The 2027 Finisher System puts the wall calendar, a journal, a pen and quarterly planning templates in one set that costs less than its listed regular price and ships free. Finisher Cards also come in quarterly and annual kits." },
+    ],
+  },
+  "gimsun-custom": {
+    checked: "2026-12-29",
+    shipping:
+      "Standard shipping is free on eligible orders of $50 or more; it depends on the destination, so Gimsun Custom asks you to confirm yours before ordering. Orders ship from China: about 10–15 business days by standard shipping or 5–7 by express, which costs extra. Custom keycaps first need your approval of the design, then 2–3 business days of printing. Gimsun Custom says it covers taxes and import charges where it ships.",
+    returns:
+      "Custom keycaps are only 30% refundable, so check the design proof carefully. Other items can be returned within 30 days of purchase, unused and in the original packaging, with return shipping and import tax paid by the buyer. Sale items can't be refunded.",
+    ways: [
+      { title: "Special Sale", text: "Gimsun Custom has a Special Sale collection of ready-made mechanical keyboards." },
+      { title: "Bulk and business orders", text: "Companies and group buyers can ask for a quote on larger runs of custom keycaps and keyboards, with logos and packaging." },
+    ],
+  },
   "godiva-s-secret": {
     checked: "2026-12-11",
     shipping:
