@@ -520,7 +520,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         text: "Yes: subscribing to the Ododos newsletter gets you a 10% off coupon.",
       },
       { title: "Account coupon", text: "Registering an account on the Ododos site with your email gets you a coupon code by email for your first purchase." },
-      { title: "Buy 3 or more", text: "Ododos's announcement bar offers 15% off when you buy three or more items, with code 2026S15." },
+      { title: "Year-end sale", text: "Ododos advertises 15% off when you buy three or more items, applied automatically. When we checked on December 29, the cart took 15% off single items too." },
       { title: "Sale", text: "Ododos keeps a Sale collection of marked-down activewear." },
     ],
   },
