@@ -379,11 +379,17 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "maestri-house": {
-    checked: "2026-12-04",
+    checked: "2026-12-30",
     shipping:
-      "Shipping is free on orders over $19.99 in the continental US, and delivery usually takes 2–5 business days. Maestri House also ships to Canada, at a cost based on weight, but not to Alaska, Hawaii or APO/FPO addresses.",
+      "Shipping is free on orders over $19.99 in the continental US, and delivery usually takes 2–5 business days (7–10 for certain products). Maestri House also ships to Canada, at a cost based on weight, but not to Alaska, Hawaii or APO/FPO addresses.",
     returns:
       "Products bought on maestrihouse.com can be returned within 30 days of delivery, in their original condition and packaging; the buyer pays return shipping unless there's a quality problem. Every Maestri House product has a 1-year warranty.",
+    ways: [
+      {
+        title: "Longer warranty",
+        text: "Registering a product on the Maestri House website extends its warranty from 1 year to 2 years in total, counted from the original purchase date. Gift recipients can register too, with the order ID and photos of the product.",
+      },
+    ],
   },
   "magic-john": {
     checked: "2026-12-17",
@@ -813,7 +819,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   trivita: {
-    checked: "2026-12-04",
+    checked: "2026-12-30",
     shipping: "Shipping is free on orders over $89, and orders are processed within 2 business days.",
     returns: "TriVita gives a full refund, minus shipping, if you're not satisfied within 60 days of the order date.",
     ways: [
@@ -827,19 +833,13 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   watchdives: {
-    checked: "2026-12-04",
+    checked: "2026-12-30",
     shipping:
-      "Watchdives ships to most countries. Most in-stock orders leave in 1–3 business days; postal shipping with taxes included usually takes 7–15 business days, express 4–6 and orders from a local warehouse 2–7.",
+      "Watchdives ships to most countries. Most in-stock orders leave in 1–3 business days; postal shipping with taxes included usually takes 7–15 business days (up to 15–25 in peak periods), express 4–6 and orders from a local warehouse 2–7.",
     returns:
       "New products can be returned for a change of mind within 30 days of delivery, unworn and with the bracelet not resized, after Watchdives authorizes the return. New Watchdives-branded watches include a 24-month limited warranty. Clearance and promotional items may have other terms.",
     ways: [
-      {
-        title: "Holiday sale",
-        text: "When we checked on December 16, Watchdives' Holiday Sale had many watches marked 15–30% off.",
-        until: "2026-12-26",
-        short: "Up to 30% off",
-      },
-      { title: "Deals & Offers", text: "Watchdives keeps a Deals & Offers page of its current limited-time offers, and a Hot Sale collection of discounted watches." },
+      { title: "Hot Sale", text: "Watchdives keeps a Hot Sale collection. When we checked on December 30, many of its watches were marked down from their regular price." },
       {
         title: "Pre-owned watches",
         text: "Watchdives runs a pre-owned store with listings for US delivery. When we checked, selected pre-owned watches were 10% off when you buy two, 15% off for three and 20% off for four or more, with no code needed.",
