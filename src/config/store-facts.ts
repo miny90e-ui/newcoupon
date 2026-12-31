@@ -148,7 +148,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   drleo: {
-    checked: "2026-12-09",
+    checked: "2026-12-31",
     shipping:
       "US shipping, Alaska and Hawaii included, is free on orders over $30 and $5 below that. DrLeo ships to the US and Mexico only; orders leave the same or the next business day and take 3–5 business days in transit, by USPS in the US.",
     returns:
@@ -156,8 +156,8 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ways: [
       {
         title: "Holiday Savings Event",
-        text: "When we checked on December 16, DrLeo's Holiday Savings Event took 40% off sitewide, with some items up to 62% off.",
-        until: "2026-12-26",
+        text: "When we checked on December 31, DrLeo's Holiday Savings Event took 40% off sitewide, with some items up to 62% off. The countdown on its site ends that night.",
+        until: "2026-12-31",
         short: "40% off sitewide",
       },
       { title: "Sets and Hot Sale", text: "DrLeo sells skincare sets, and its Hot Sale collection lists marked-down products." },
@@ -479,10 +479,10 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "my-cluck-hut": {
-    checked: "2026-12-09",
-    shipping: "Shipping is free on orders of $62 or more (merch sent by a third party doesn't count toward it). Orders ship by USPS or UPS in 1–3 business days.",
+    checked: "2026-12-31",
+    shipping: "Shipping is free on US orders of $62 or more (merch sent by a third party doesn't count toward it); below that, the cost depends on weight and address and shows at checkout. Orders ship by USPS or UPS in 1–3 business days.",
     returns:
-      "You have 14 days after receiving an item to ask for a return; it has to be unused and in its original packaging. Sale items and gift cards can't be returned.",
+      "You have 14 days after receiving an item to ask for a return; it has to be unused and in its original packaging. Personal care goods such as beauty products, sale items and gift cards can't be returned.",
     ways: [{ title: "Soap and candle bundles", text: "My Cluck Hut sells bundles of soap bars, candles and bath products." }],
   },
   niepce: {
@@ -514,9 +514,9 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   ododos: {
-    checked: "2026-12-09",
+    checked: "2026-12-31",
     shipping:
-      "US standard shipping (3–5 business days) is free from $49 and $5.90 below that; express shipping (2–3 business days) is free from $129 and $12.90 below that. Orders take 1–3 days to process, and Ododos ships to the US only.",
+      "US standard shipping (3–5 business days) is free from $49 and $5.90 below that; express shipping (2–3 business days) is free from $129 and $12.90 below that. Orders take 1–3 days to process and may arrive in several packages; items out of stock in the US warehouse are sent from China. Ododos ships to the US only.",
     returns:
       "You have 30 days after receiving an item to ask for a return; it has to be unworn, with its tags and in its original packaging. The buyer pays return shipping unless the item is defective, and shipping costs aren't refunded.",
     ways: [
@@ -528,6 +528,7 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
       { title: "Account coupon", text: "Registering an account on the Ododos site with your email gets you a coupon code by email for your first purchase." },
       { title: "Year-end sale", text: "Ododos advertises 15% off when you buy three or more items, applied automatically. When we checked on December 29, the cart took 15% off single items too." },
       { title: "Sale", text: "Ododos keeps a Sale collection of marked-down activewear." },
+      { title: "One code per order", text: "Ododos accepts one promo code per order, and a code doesn't reduce the shipping fee." },
     ],
   },
   "official-tymo-beauty": {
