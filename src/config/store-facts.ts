@@ -101,18 +101,12 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   comenii: {
-    checked: "2026-12-11",
+    checked: "2027-01-02",
     shipping:
-      "Shipping to the US and Canada is $5 and free on orders over $50 (UK: free over £50, Australia: free over $80, Ireland: free over €48). Orders leave the warehouse in 1–2 days and arrive in 6–12 working days.",
+      "Shipping to the US and Canada is $5 and free on orders over $50 (UK: free over £50, Australia: free over $80, Ireland: free over €48). Orders leave the warehouse in 1–2 days and arrive in 6–12 working days. One discount code works per order, and it cannot be combined with another offer.",
     returns:
-      "Unworn, unwashed items with their tags and packaging can be returned within 30 days of purchase, after asking Comenii's customer service for approval. The buyer pays return shipping unless the item is faulty or wrong, and the refund reaches the original payment method in about 5–7 business days.",
+      "Unworn, unwashed items with their tags and packaging can be returned within 30 days of purchase, after asking Comenii's customer service for approval. The buyer pays return shipping unless the item is faulty or wrong, and the refund reaches the original payment method in about 5–7 business days. Final-sale and embroidered items cannot be returned.",
     ways: [
-      {
-        title: "Christmas Spin to Win",
-        text: "When we checked on December 16, Comenii's Christmas Spin to Win gave entrants 15% off and a chance at a grand prize, orders came with free Christmas gifts such as a badge reel or a gingerbread ornament, and winter compression socks were 50% off.",
-        until: "2026-12-26",
-        short: "15% off + free gifts",
-      },
       {
         title: "Student discount",
         q: "Does Comenii have a student discount?",
@@ -213,11 +207,11 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   "godiva-s-secret": {
-    checked: "2026-12-11",
+    checked: "2027-01-02",
     shipping:
-      "US orders over $99 (after discounts) can ship free by USPS Priority Mail. In-stock orders ship within 2–5 business days, in a plain package labelled Godiva's Secret. It also ships to Canada and abroad by USPS or DHL Express, but not to the EU, Brazil or Mexico.",
+      "US orders over $99 (after discounts) can ship free by USPS Priority Mail. In-stock orders ship within 2–5 business days, in a plain package labelled Godiva's Secret. It also ships to Canada and abroad by USPS or DHL Express, but not to the EU, EFTA countries, Brazil, Mexico, Saudi Arabia or the UAE.",
     returns:
-      "Unworn items in their original packaging with tags can be returned within 20 days of the day they shipped. You choose store credit for the full amount paid, or a refund minus a $10 restocking fee; US return labels cost $9.95.",
+      "Unworn items in their original packaging with tags can be returned within 20 days of the day they shipped. You choose store credit for the full amount paid, or a refund minus a $10 restocking fee; US return labels cost $9.95. Final-sale items cannot be returned, and buyers outside the US arrange and pay for their own return shipping.",
     ways: [
       {
         title: "Birthday code",
@@ -228,7 +222,22 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
         title: "Godiva's Rewards",
         text: "Earn 1 point per $1 spent; every 100 points is a $5 credit. A friend you refer gets 15% off and you get 200 points.",
       },
-      { title: "Sale page", text: "Godiva's Secret keeps a Sale page of marked-down items." },
+      {
+        title: "First order",
+        text: "The store's Special Offers page lists 10% off for new customers. Compare it with the codes on this page before you pay.",
+      },
+      {
+        title: "Weekly spotlight",
+        text: "Each week the Special Offers page puts a client favorite on sale with its own code and end date. The same page links to buy-more-and-save kits and multi-packs.",
+      },
+      {
+        title: "Sale page",
+        text: "Godiva's Secret keeps a Sale page of brand-new wigs, toppers and accessories at reduced prices. Most are marked Final Sale, so check the color and size first.",
+      },
+      {
+        title: "Free wig drawing",
+        text: "One person a month wins a wig worth up to $300. Entry is a short form on the Wig Giveaway page, one per person each month.",
+      },
     ],
   },
   "griffy-s-organics": {
@@ -270,11 +279,17 @@ export const STORE_FACTS: Record<string, StoreFacts> = {
     ],
   },
   imagix: {
-    checked: "2026-12-11",
+    checked: "2027-01-02",
     shipping:
-      "Imagix ships to all 50 US states. Orders are processed within 1–3 business days, Monday to Friday, and standard delivery takes about 3–7 business days; faster options are offered at checkout.",
+      "The Imagix Crystal Ball comes with free shipping within the US, except to California, where the store says a state law on AI toys stops it from shipping. Orders are processed within 1–3 business days, Monday to Friday, and standard delivery takes about 3–7 business days; faster options are offered at checkout.",
     returns:
       "Orders from myimagix.com can be returned like new, with all packaging and parts, within 30 days of delivery; bundles go back whole. The refund reaches the original payment method 5–10 business days after the return arrives; the buyer pays return shipping unless the item is faulty or wrong.",
+    ways: [
+      {
+        title: "First year of content included",
+        text: "The Crystal Ball comes with a year of new stories and activities and a 1-year warranty. After that year, content plans are optional.",
+      },
+    ],
   },
   "intense-oud": {
     checked: "2026-12-20",
